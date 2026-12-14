@@ -6,9 +6,9 @@
   const I18N = {
     zh: {
       ui: {
-        docTitle: '欧卡新手村 · Learn Orca',
+        docTitle: 'Orca 新手村 · Learn Orca',
         brandTag: 'Learn Orca',
-        brand: '欧卡新手村',
+        brand: 'Orca 新手村',
         sub: '3 个小关卡，3 分钟看懂 Orca 怎么干活',
         tabQuests: '闯关',
         tabCheat: '人话速查卡',
@@ -145,7 +145,7 @@
         ]
       },
       grad: {
-        kicker: '欧卡新手村毕业',
+        kicker: 'Orca 新手村毕业',
         title: '三关全通，你已经是人话 Orca 玩家了',
         sub: '下次在侧边栏里看到这些词，不用慌：它们只是帮你把桌面、记忆和节奏管好的小机关。',
         badges: ['分桌大师', '清爽管家', '淡定总控'],
