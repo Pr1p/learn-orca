@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>欧卡新手村 · Learn Orca</title>
+    <meta name="description" content="Learn Orca: a 3-quest interactive onboarding game that teaches Orca's core concepts in plain language." />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-badge" id="brandBadge" aria-hidden="true"></div>
+          <div class="brand-text">
+            <div class="brand-kicker" id="brandKicker"></div>
+            <h1 id="brandTitle"></h1>
+            <p id="brandSub"></p>
+          </div>
+        </div>
+        <div class="top-controls">
+          <button id="langBtn" class="ctl-btn" type="button"></button>
+          <button id="themeBtn" class="ctl-btn icon-btn" type="button"></button>
+        </div>
+      </header>
+      <nav class="tabs" id="tabs" role="tablist" aria-label="Learn Orca"></nav>
+      <main id="main"></main>
+      <footer class="foot" id="foot"></footer>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
