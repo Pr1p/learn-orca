@@ -2,8 +2,8 @@
   "manifestVersion": 2,
   "id": "learn-orca",
   "name": "Learn Orca",
-  "version": "0.1.0",
-  "description": "A 3-quest interactive onboarding game that teaches Orca's core concepts to non-programmers.",
+  "version": "0.2.0",
+  "description": "A 6-quest interactive onboarding game that teaches Orca's core concepts to non-programmers, with a visual cheat sheet and a shareable graduation card. Zero permissions, works offline.",
   "engines": {
     "orca": ">=1.4.246"
   },

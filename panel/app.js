@@ -9,20 +9,23 @@
         docTitle: 'Orca 新手村 · Learn Orca',
         brandTag: 'Learn Orca',
         brand: 'Orca 新手村',
-        sub: '3 个小关卡，3 分钟看懂 Orca 怎么干活',
+        sub: '6 个小关卡，3 分钟玩懂 Orca 怎么干活',
         tabQuests: '闯关',
         tabCheat: '人话速查卡',
-        gradChip: '毕业卡',
-        short: ['分桌', '记忆', '省心'],
+        gradChip: '查看毕业证',
+        gradProgress: '毕业证进度',
+        gradLeft: '再过 {n} 关解锁可分享的毕业证',
+        short: ['开箱', '分桌', '记忆', '组队', '省心', '遥控'],
         lockedTip: '先过上一关',
+        linkCopied: '链接已复制，粘到浏览器里打开就行',
         replay: '重玩本关',
         stepShort: ['翻车', '选牌', '升级'],
         step1: '第 1 步 · 先看它怎么翻车',
         step2: '第 2 步 · 挑一张牌',
         retryTitle: '这招没成，再挑一张',
-        seeGrad: '领取毕业卡',
+        seeGrad: '领取毕业证',
         takeawayLabel: '人话总结',
-        foot: '零依赖 · 离线可玩 · 进度只存在这台设备',
+        foot: '离线可玩',
         langBtn: 'EN',
         langLabel: 'Switch to English',
         themeToDark: '切换到深色',
@@ -47,7 +50,7 @@
         term: 'Worktree',
         termHuman: '独立桌面',
         takeaway: '每个并行任务独占一张物理桌面，互不覆盖、绝不串台。',
-        next: '下一关：怎么天天都要从头教',
+        next: '下一关：记忆 · 怎么天天都要从头教',
         svg: {
           sharedDesk: '同一张桌面',
           deskA: '桌面 A · 周报',
@@ -76,7 +79,7 @@
         term: 'SOUL · MEMORY · Items',
         termHuman: '长期规矩 + 偏好索引 + 任务白板',
         takeaway: '长期规矩和偏好留精简索引，临时任务丢进任务板，记忆永远不串台。',
-        next: '下一关：别吵我，也别卡死',
+        next: '下一关：组队 · 别把所有活塞进一个聊天框',
         svg: {
           memoryWall: '记忆墙',
           clutter: '杂乱度',
@@ -114,6 +117,7 @@
         term: 'Automations · Needs you · NO_REPLY',
         termHuman: '定时休眠 + 异步拍板 + 无事退场',
         takeaway: '平时休眠省心，高危异步等你拍板不卡队列，没事安静退场。',
+        next: '下一关：遥控 · 人不在电脑前也能点拍板',
         svg: {
           track1: '轨道 1 · 巡检 + 群通知',
           track2: '轨道 2 · 周报整理',
@@ -130,27 +134,146 @@
           dangerSub: '社死现场'
         }
       },
+      chat: {
+        title: '告别黑框，额度撞墙也不慌',
+        unlock: '解锁 Chat UI + 切模型 / 看额度换号',
+        sceneCap: '一个黑乎乎的命令行窗口，一篇写到一半的长稿。',
+        b1prompt: '你第一次打开 AI 助手，迎面一个黑框；稿子写到一半，额度条还亮了红灯。',
+        b1card: '硬着头皮在黑框里硬敲，撞额度干等',
+        chaosCap: '黑框报错一片红，额度冲到 100% 上锁，稿子卡在半路。',
+        b2prompt: '黑框看不懂，额度又见底，稿子还想接着写，怎么办？',
+        decoy: '干脆关掉重来，换个网页把上下文重贴一遍',
+        decoyCap: '进度条直接归零：前面聊的半小时全白干了！',
+        fix: '切进 Chat UI + 瞄一眼额度条，原地切模型 / 换账号续跑',
+        fixCap: '黑框变成清爽的聊天气泡，额度从红色模型 A 切到绿色模型 B，稿子接着写完，上下文一句没丢。',
+        badgeKicker: '获得徽章',
+        badge: '开箱顺手',
+        term: 'Chat UI · Model & Quota Switch',
+        termHuman: '聊天界面 + 切模型看额度',
+        takeaway: '不用背命令，像聊天一样下指令；额度见底就原地换模型或换号，进度接着跑。',
+        next: '下一关：分桌 · 两份稿子撞车了',
+        svg: {
+          term: '命令行',
+          err: 'Error: rate limit',
+          chat: 'Chat UI',
+          you: '帮我把周报写完',
+          bot: '好的，接着第 3 段写',
+          quota: '额度条',
+          modelA: '模型 A',
+          modelB: '模型 B · 备用号',
+          locked: '100% 额度耗尽',
+          draft: '长稿进度',
+          reset: '上下文清零'
+        }
+      },
+      fleet: {
+        title: '别把所有活塞进一个聊天框',
+        unlock: '解锁 Bot + Worker + Agent Mail',
+        sceneCap: '写稿、查资料、排版三件事，都等着同一个聊天框。',
+        b1prompt: '这周要同时搞定：写一篇稿子、查一堆资料、把格式排漂亮。',
+        b1card: '把所有杂活全塞进同一个聊天窗',
+        chaosCap: '三条话题缠成一团毛线：上下文串台警告！',
+        b2prompt: '一个聊天框扛不住三件事，怎么分？',
+        decoy: '自己同时开 8 个聊天窗来回复制粘贴',
+        decoyCap: '8 个窗口一起抖，人先被自己累晕了！',
+        fix: '养一个常驻大管家 Bot，重活装信封（Agent Mail）派给后台 Worker',
+        fixCap: '你只跟大管家说话；它把调研和排版装进信封派给两个安静的 Worker，完工回执一封封飞回来。',
+        badgeKicker: '获得徽章',
+        badge: '大管家',
+        term: 'Bot · Worker · Agent Mail',
+        termHuman: '常驻管家 + 后台帮手 + 派活信封',
+        takeaway: '你只跟一个常驻管家说话，重活装进信封派给后台帮手，各干各的不串台。',
+        next: '下一关：省心 · 别吵我，也别卡死',
+        svg: {
+          oneChat: '一个聊天框',
+          write: '写稿',
+          research: '调研',
+          format: '排版',
+          warn: '上下文串台警告',
+          tabs: '8 个窗口',
+          you: '你',
+          bot: '大管家 Bot',
+          w1: 'Worker 1 · 调研',
+          w2: 'Worker 2 · 排版',
+          mail: 'Agent Mail',
+          done: '回执'
+        }
+      },
+      mobile: {
+        title: '人不在电脑前也能点拍板',
+        unlock: '解锁 Orca Mobile + 端到端加密配对',
+        sceneCap: '你窝在沙发上，家里电脑的助手停在一张「等你拍板」卡前。',
+        b1prompt: '你出门散步了，家里电脑上的助手要发群通知，正等你点头。',
+        b1card: '尝试自己配复杂内网穿透 / VPN',
+        chaosCap: '网线缠成一团红，连接超时，拍板卡还在原地等。',
+        b2prompt: '人不在电脑前，又想马上点拍板，选哪张？',
+        decoy: '赶紧打车回家开电脑点一下确定',
+        decoyCap: '为了点个按钮跑一趟，40 分钟没了，太折腾了！',
+        fix: '扫码连上 Orca Mobile（端到端加密遥控）',
+        pairCap: '扫一下码，手机和家里电脑配对成功，中继上了锁，只负责转交看不见内容。',
+        phoneCap: '拍板卡出现在手机上了，就在手机屏幕上点「批准发送」。',
+        approvedCap: '加密小包穿过中继飞回家，电脑立刻收工变绿。',
+        approve: '批准发送',
+        badgeKicker: '获得徽章',
+        badge: '躺赢遥控',
+        term: 'Orca Mobile · E2EE Relay',
+        termHuman: '手机遥控 + 端到端加密中继',
+        takeaway: '手机扫码配对就能远程拍板，中继只转交加密小包，看不见你的内容。',
+        svg: {
+          phone: '你的手机',
+          relay: '中继看不见内容',
+          e2ee: 'E2EE',
+          pc: '家里电脑',
+          needs: '等你拍板',
+          notice: '发群通知？',
+          timeout: '连接超时',
+          taxi: '打车回家 · 40 分钟',
+          scan: '扫码配对',
+          done: '已发送'
+        }
+      },
       cheat: {
         title: '人话速查卡',
-        sub: '在 Orca 里看到这些词，回来扫一眼就行。',
-        where: '在哪会遇到',
+        sub: '6 个核心机关，一张图看懂，点一下就能回去再练一遍。',
+        where: '在 Orca 哪里看得到',
+        done: '已掌握',
+        open: '待挑战',
+        locked: '未解锁',
+        practice: '去练这关',
         items: [
-          { term: 'Worktree', human: '独立桌面', desc: '每个并行任务独占一张桌面，互不覆盖。', where: '同时让多个助手并行干活时' },
-          { term: 'SOUL.md', human: '岗位手册', desc: '长期规矩和口吻，一次写好反复用。', where: '看项目或助手的设定文件时' },
-          { term: 'MEMORY.md', human: '一页索引', desc: '一页纸装下你的偏好和习惯，不塞流水账。', where: '助手要记住你的口味和规矩时' },
-          { term: 'Items', human: '任务白板', desc: '白板只放任务指针，临时任务不污染长期记忆。', where: '查看待办或交接任务时' },
-          { term: 'Automations', human: '定时闹钟', desc: '到点自己醒来干活，不用你一直守着。', where: '设置每日巡检、定时汇报时' },
-          { term: 'Needs you', human: '等你拍板', desc: '高危动作前挂起一张拍板卡，其他任务照常跑。', where: '侧边栏提示需要你点头时' },
-          { term: 'NO_REPLY', human: '没事闭嘴', desc: '检查完没新情况就安静退场，不刷屏打扰你。', where: '定时任务什么都没发现时' }
+          { terms: ['Chat UI', 'Model & Quota'], human: '聊天界面 + 切模型看额度', desc: '像聊天一样下指令；额度快用完就原地换模型或换号，上下文不丢。', where: '主聊天窗和顶部的模型 / 额度切换处' },
+          { terms: ['Worktree'], human: '独立桌面', desc: '每个并行任务独占一张桌面，互不覆盖、绝不串台。', where: '同时让多个助手并行干活时' },
+          { terms: ['SOUL.md', 'MEMORY.md', 'Items'], human: '岗位手册 + 一页索引 + 任务白板', desc: '长期规矩写进手册，偏好留一页索引，临时任务只在白板放指针。', where: '助手的设定文件和任务白板' },
+          { terms: ['Bot', 'Worker', 'Agent Mail'], human: '常驻管家 + 后台帮手 + 派活信封', desc: '你只跟一个管家说话，重活装信封派给后台帮手，完工自动回执。', where: '编排面板和助手之间的消息里' },
+          { terms: ['Automations', 'Needs you', 'NO_REPLY'], human: '定时闹钟 + 等你拍板 + 没事闭嘴', desc: '到点自己醒，高危动作挂卡等你点头不卡队列，没新情况就安静退场。', where: '定时任务设置和侧边栏的拍板提示' },
+          { terms: ['Orca Mobile', 'E2EE'], human: '手机遥控 + 端到端加密', desc: '扫码把手机和电脑配对，在外面也能点拍板，中继看不见内容。', where: '手机 App 和桌面端的配对入口' }
         ]
       },
       grad: {
-        kicker: 'Orca 新手村毕业',
-        title: '三关全通，你已经是人话 Orca 玩家了',
-        sub: '下次在侧边栏里看到这些词，不用慌：它们只是帮你把桌面、记忆和节奏管好的小机关。',
-        badges: ['分桌大师', '清爽管家', '淡定总控'],
+        kicker: 'Orca 新手村毕业证',
+        title: '六关全通，你已经是人话 Orca 玩家了',
+        sub: '把这张毕业证存下来晒一晒，顺手给 Orca 点个 Star，让更多人 3 分钟玩懂它。',
+        badges: ['开箱顺手', '分桌大师', '清爽管家', '大管家', '淡定总控', '躺赢遥控'],
+        terms: ['Chat UI', 'Worktree', 'SOUL · MEMORY', 'Bot · Worker', 'Needs you', 'Orca Mobile'],
+        titles: { natural: '天生大管家', hunter: '防坑排雷王', calm: '淡定总控官' },
+        titleLabel: '获得称号',
+        stats: '6 关全通 · 踩坑 {n} 次',
+        nameLabel: '写上你的名字或 @ID，印在毕业证上',
+        namePh: 'Orca 新手村毕业生',
+        defaultName: 'Orca 新手村毕业生',
+        cardKicker: 'ORCA 新手村 · 毕业证',
+        cardFoot: 'Learn Orca · 3 分钟玩懂 Orca',
+        save: '保存毕业图',
+        copy: '复制分享文案',
+        copied: '已复制',
+        saved: '毕业图已生成，正在下载',
+        saveHint: '没弹出下载？在网页版打开再存，或右键预览图另存为。',
+        starLead: '顺手点个 Star：',
+        shareText: '我在 Orca 新手村 6 关全通，拿到「{title}」称号！3 分钟玩懂分桌、记忆、组队和手机遥控，你也来试试：',
         replay: '重新开始新手村',
         cheatBtn: '打开人话速查卡',
+        lockedTitle: '毕业证还差几关',
+        lockedSub: '通关全部 6 关，就能领取印着你名字的毕业分享图。',
         note: '进度只存在这台设备的浏览器里，放心随便点。'
       }
     },
@@ -159,12 +282,15 @@
         docTitle: 'Learn Orca',
         brandTag: 'Newbie Village',
         brand: 'Learn Orca',
-        sub: '3 tiny quests, 3 minutes, real Orca ideas',
+        sub: '6 tiny quests, 3 minutes, real Orca ideas',
         tabQuests: 'Quests',
         tabCheat: 'Plain Cheat Sheet',
-        gradChip: 'Grad card',
-        short: ['Desks', 'Memory', 'Quiet'],
+        gradChip: 'Share Card',
+        gradProgress: 'Graduation card',
+        gradLeft: '{n} more to unlock your shareable card',
+        short: ['Start', 'Desks', 'Memory', 'Crew', 'Quiet', 'Remote'],
         lockedTip: 'Finish the previous quest first',
+        linkCopied: 'Link copied. Paste it into your browser.',
         replay: 'Replay',
         stepShort: ['Break', 'Fix', 'Unlock'],
         step1: 'Step 1 · Watch it break',
@@ -172,7 +298,7 @@
         retryTitle: 'That one did not work. Pick another card.',
         seeGrad: 'Claim graduation card',
         takeawayLabel: 'In plain words',
-        foot: 'Zero dependencies · Works offline · Progress stays on this device',
+        foot: 'Offline ready',
         langBtn: '中文',
         langLabel: '切换到中文',
         themeToDark: 'Switch to dark',
@@ -197,7 +323,7 @@
         term: 'Worktree',
         termHuman: 'a desk of its own',
         takeaway: 'Each parallel task gets its own physical desk, so nothing overwrites or mixes.',
-        next: 'Next: Groundhog Day Amnesia',
+        next: 'Next: Memory · Groundhog Day Amnesia',
         svg: {
           sharedDesk: 'One shared desk',
           deskA: 'Desk A · Weekly Report',
@@ -226,7 +352,7 @@
         term: 'SOUL · MEMORY · Items',
         termHuman: 'handbook + index + task board',
         takeaway: 'Keep long-term rules and preferences in a short index, and drop one-off tasks on the board. Memory stops mixing things up.',
-        next: 'Next: Quiet & Unblocked',
+        next: 'Next: Crew · One Captain, Quiet Crew',
         svg: {
           memoryWall: 'Memory wall',
           clutter: 'Clutter',
@@ -264,6 +390,7 @@
         term: 'Automations · Needs you · NO_REPLY',
         termHuman: 'scheduled sleep + async approval + quiet exit',
         takeaway: 'Sleep quietly on schedule, pause risky steps for your yes without blocking the queue, and bow out silently when there is nothing to say.',
+        next: 'Next: Remote · Approve from the Couch',
         svg: {
           track1: 'Track 1 · Check + Group notice',
           track2: 'Track 2 · Weekly report',
@@ -280,37 +407,166 @@
           dangerSub: 'oh no'
         }
       },
+      chat: {
+        title: 'Ditch the Black Box & Swap Models',
+        unlock: 'Unlocks Chat UI + model & quota switch',
+        sceneCap: 'A scary black command window and a long draft, half written.',
+        b1prompt: 'You open an AI helper for the first time and get a black box. Halfway through your draft, the quota bar turns red.',
+        b1card: 'Grit your teeth, type in the black box, and wait out the quota wall',
+        chaosCap: 'Red errors everywhere, quota locks at 100%, and the draft is stuck mid-sentence.',
+        b2prompt: 'The black box makes no sense and the quota is gone. How do you keep writing?',
+        decoy: 'Close it all, open a new web page, and paste the context again',
+        decoyCap: 'Progress drops to zero. Half an hour of chatting, gone!',
+        fix: 'Switch to Chat UI, glance at the quota bar, swap model or account in place',
+        fixCap: 'The black box turns into clean chat bubbles, quota hops from red Model A to green Model B, and the draft finishes with every bit of context intact.',
+        badgeKicker: 'Badge unlocked',
+        badge: 'Smooth Starter',
+        term: 'Chat UI · Model & Quota Switch',
+        termHuman: 'chat window + model and quota swap',
+        takeaway: 'No commands to memorize: just chat. When quota runs dry, swap the model or account in place and keep going.',
+        next: 'Next: Desks · Two Drafts Collide',
+        svg: {
+          term: 'Terminal',
+          err: 'Error: rate limit',
+          chat: 'Chat UI',
+          you: 'Finish my weekly report',
+          bot: 'Sure, picking up at part 3',
+          quota: 'Quota',
+          modelA: 'Model A',
+          modelB: 'Model B · backup',
+          locked: '100% quota used',
+          draft: 'Long draft',
+          reset: 'Context wiped'
+        }
+      },
+      fleet: {
+        title: 'One Captain, Quiet Crew',
+        unlock: 'Unlocks Bot + Worker + Agent Mail',
+        sceneCap: 'Writing, research, and formatting, all waiting on one chat box.',
+        b1prompt: 'This week you need a draft written, a pile of research done, and the layout polished.',
+        b1card: 'Cram every chore into the same chat window',
+        chaosCap: 'Three topics tangle into a hairball: context crossover warning!',
+        b2prompt: 'One chat box cannot carry three jobs. How do you split them?',
+        decoy: 'Open 8 chat windows yourself and copy-paste between them',
+        decoyCap: '8 windows shaking at once. You wear yourself out first!',
+        fix: 'Keep one resident Bot and mail heavy jobs (Agent Mail) to background Workers',
+        fixCap: 'You only talk to the captain. It seals research and formatting into envelopes for two quiet Workers, and receipts fly back one by one.',
+        badgeKicker: 'Badge unlocked',
+        badge: 'Fleet Captain',
+        term: 'Bot · Worker · Agent Mail',
+        termHuman: 'resident captain + background crew + job envelopes',
+        takeaway: 'Talk to one resident captain, mail heavy jobs to background helpers, and nobody mixes up their notes.',
+        next: 'Next: Quiet · Quiet & Unblocked',
+        svg: {
+          oneChat: 'One chat box',
+          write: 'Write',
+          research: 'Research',
+          format: 'Format',
+          warn: 'Context crossover',
+          tabs: '8 windows',
+          you: 'You',
+          bot: 'Captain Bot',
+          w1: 'Worker 1 · Research',
+          w2: 'Worker 2 · Format',
+          mail: 'Agent Mail',
+          done: 'Receipt'
+        }
+      },
+      mobile: {
+        title: 'Approve from the Couch',
+        unlock: 'Unlocks Orca Mobile + end-to-end encrypted pairing',
+        sceneCap: 'You are on the couch. The helper on your home PC waits on a Needs you card.',
+        b1prompt: 'You went out for a walk. The helper at home wants to send a group notice and needs your yes.',
+        b1card: 'Try to set up your own port forwarding or VPN',
+        chaosCap: 'Red wires everywhere, the connection times out, and the card is still waiting.',
+        b2prompt: 'You are away from the PC and want to approve right now. Which card?',
+        decoy: 'Grab a taxi home and click OK on the PC',
+        decoyCap: 'A 40-minute round trip to press one button. Way too much hassle!',
+        fix: 'Scan to pair Orca Mobile (end-to-end encrypted remote)',
+        pairCap: 'One scan pairs your phone with the home PC. The relay locks up: it only passes sealed packets and cannot read them.',
+        phoneCap: 'The Needs you card is on your phone now. Tap Approve right on the phone screen.',
+        approvedCap: 'A sealed packet zips through the relay, and the home PC finishes green.',
+        approve: 'Approve',
+        badgeKicker: 'Badge unlocked',
+        badge: 'Couch Commander',
+        term: 'Orca Mobile · E2EE Relay',
+        termHuman: 'phone remote + end-to-end encrypted relay',
+        takeaway: 'Pair your phone with one scan and approve from anywhere. The relay only carries sealed packets it cannot read.',
+        svg: {
+          phone: 'Your phone',
+          relay: 'Relay cannot read it',
+          e2ee: 'E2EE',
+          pc: 'Home PC',
+          needs: 'Needs you',
+          notice: 'Send notice?',
+          timeout: 'Connection timeout',
+          taxi: 'Taxi home · 40 min',
+          scan: 'Scan to pair',
+          done: 'Sent'
+        }
+      },
       cheat: {
         title: 'Plain-language cheat sheet',
-        sub: 'See one of these words in Orca? Come back and scan one line.',
-        where: 'Where you meet it',
+        sub: 'Six core levers, one picture each. Tap to practice any of them again.',
+        where: 'Where in Orca',
+        done: 'Mastered',
+        open: 'Ready',
+        locked: 'Locked',
+        practice: 'Practice',
         items: [
-          { term: 'Worktree', human: 'Independent desk', desc: 'Each parallel task gets its own desk, so nothing overwrites.', where: 'When several helpers work at once' },
-          { term: 'SOUL.md', human: 'Role handbook', desc: 'Your long-term rules and voice, written once and reused.', where: 'In a project or helper setup file' },
-          { term: 'MEMORY.md', human: 'One-page index', desc: 'A single page of preferences and habits, not a diary.', where: 'When a helper needs to remember your style' },
-          { term: 'Items', human: 'Task board', desc: 'Holds pointers to tasks, so one-off work never pollutes memory.', where: 'When checking to-dos or handing off work' },
-          { term: 'Automations', human: 'Alarm clock', desc: 'Wakes up on schedule, no need to watch it.', where: 'Daily checks and scheduled reports' },
-          { term: 'Needs you', human: 'Approval card', desc: 'Pauses risky steps for your yes while other tasks keep moving.', where: 'When the sidebar flags something for your OK' },
-          { term: 'NO_REPLY', human: 'Quiet exit', desc: 'Finishes quietly when there is nothing new to report.', where: 'When a scheduled check finds nothing' }
+          { terms: ['Chat UI', 'Model & Quota'], human: 'Chat window + model and quota swap', desc: 'Give instructions like a chat. When quota runs low, swap model or account in place without losing context.', where: 'The main chat and the model / quota switcher' },
+          { terms: ['Worktree'], human: 'A desk of its own', desc: 'Each parallel task gets its own desk, so nothing overwrites or mixes.', where: 'When several helpers work at once' },
+          { terms: ['SOUL.md', 'MEMORY.md', 'Items'], human: 'Handbook + one-page index + task board', desc: 'Long-term rules go in the handbook, preferences in a one-page index, one-off tasks as pointers on the board.', where: 'A helper’s setup files and task board' },
+          { terms: ['Bot', 'Worker', 'Agent Mail'], human: 'Resident captain + background crew + job envelopes', desc: 'You talk to one captain. Heavy jobs go out by envelope to background helpers and come back with receipts.', where: 'The orchestration panel and messages between helpers' },
+          { terms: ['Automations', 'Needs you', 'NO_REPLY'], human: 'Alarm clock + approval card + quiet exit', desc: 'Wakes on schedule, pauses risky steps for your yes without blocking the queue, and bows out quietly when idle.', where: 'Scheduled tasks and the sidebar approval prompts' },
+          { terms: ['Orca Mobile', 'E2EE'], human: 'Phone remote + end-to-end encryption', desc: 'Pair your phone with one scan and approve from anywhere. The relay cannot read your content.', where: 'The mobile app and the desktop pairing screen' }
         ]
       },
       grad: {
-        kicker: 'Orca Newbie Village Graduate',
-        title: 'All three quests cleared. You speak fluent human Orca.',
-        sub: 'Next time these words show up in the sidebar, no panic: they are just little levers for desks, memory, and pace.',
-        badges: ['Desk Splitter', 'Tidy Mind', 'Calm Captain'],
+        kicker: 'Orca Newbie Village Diploma',
+        title: 'All six quests cleared. You speak fluent human Orca.',
+        sub: 'Save this card and show it off, then give Orca a star so more people can get it in 3 minutes.',
+        badges: ['Smooth Starter', 'Desk Splitter', 'Tidy Mind', 'Fleet Captain', 'Calm Captain', 'Couch Commander'],
+        terms: ['Chat UI', 'Worktree', 'SOUL · MEMORY', 'Bot · Worker', 'Needs you', 'Orca Mobile'],
+        titles: { natural: 'Natural Captain', hunter: 'Pitfall Hunter', calm: 'Calm Operator' },
+        titleLabel: 'Title earned',
+        stats: '6 of 6 cleared · {n} pitfalls hit',
+        nameLabel: 'Your name or @handle, printed on the card',
+        namePh: 'Orca Graduate',
+        defaultName: 'Orca Graduate',
+        cardKicker: 'LEARN ORCA · GRADUATION',
+        cardFoot: 'Learn Orca · Get Orca in 3 minutes',
+        save: 'Save card (PNG)',
+        copy: 'Copy share text',
+        copied: 'Copied',
+        saved: 'Card ready, downloading now',
+        saveHint: 'No download? Open the web version to save, or right-click the preview.',
+        starLead: 'Like it? Star it:',
+        shareText: 'I cleared all 6 quests in Orca Newbie Village and earned the "{title}" title! Desks, memory, crews and phone approvals in 3 minutes. Try it:',
         replay: 'Replay the village',
         cheatBtn: 'Open the cheat sheet',
+        lockedTitle: 'A few quests to go',
+        lockedSub: 'Clear all 6 quests to claim a share card with your name on it.',
         note: 'Progress stays in this browser only. Click around freely.'
       }
     }
   };
 
+  // Scene ids q1/q2/q3 are the original MVP scenes (now Lv.2, Lv.3, Lv.5).
+  // decoy: 'calm' plays a fake-calm beat first; otherwise { phase, mood, ms }.
+  // fix: 'needs' / 'phone' run an interactive approve sequence; else fixMs.
   const QUESTS = [
-    { id: 'q1', decoyIcon: 'chat', fixIcon: 'split' },
-    { id: 'q2', decoyIcon: 'clipboard', fixIcon: 'layers' },
-    { id: 'q3', decoyIcon: 'send', fixIcon: 'clock' }
+    { id: 'chat', decoyIcon: 'replay', fixIcon: 'chat', decoy: { phase: 'reset', mood: 'tired', ms: 1300 }, fixMs: 2800 },
+    { id: 'q1', decoyIcon: 'chat', fixIcon: 'split', decoy: 'calm', fixMs: 2400 },
+    { id: 'q2', decoyIcon: 'clipboard', fixIcon: 'layers', decoy: { phase: 'drain', mood: 'tired', ms: 1300 }, fixMs: 2700 },
+    { id: 'fleet', decoyIcon: 'tabs', fixIcon: 'mail', decoy: { phase: 'tabs', mood: 'dizzy', ms: 1300 }, fixMs: 3000 },
+    { id: 'q3', decoyIcon: 'send', fixIcon: 'clock', decoy: { phase: 'danger', mood: 'dizzy', ms: 1200 }, fix: 'needs' },
+    { id: 'mobile', decoyIcon: 'car', fixIcon: 'phone', decoy: { phase: 'taxi', mood: 'tired', ms: 1400 }, fix: 'phone' }
   ];
+  const N = QUESTS.length;
+  const STAR_ORCA = 'https://github.com/stablyai/orca';
+  const STAR_PLUGIN = 'https://github.com/Pr1p/learn-orca';
+  const SHARE_URL_DEFAULT = 'https://pr1p.github.io/learn-orca/';
 
   const inOrca = (function () {
     try {
@@ -346,12 +602,15 @@
     theme: saved.theme === 'dark' || saved.theme === 'light' ? saved.theme : prefersDark ? 'dark' : 'light',
     tab: 'quests',
     view: 0,
-    completed: [false, false, false],
-    qs: [freshQuest(), freshQuest(), freshQuest()]
+    completed: QUESTS.map(function () { return false; }),
+    qs: [],
+    decoyHits: Number.isFinite(saved.decoyHits) && saved.decoyHits > 0 ? Math.floor(saved.decoyHits) : 0,
+    nickname: typeof saved.nickname === 'string' ? Array.from(saved.nickname).slice(0, 24).join('') : ''
   };
 
-  if (Array.isArray(saved.completed)) {
-    for (let i = 0; i < 3; i++) state.completed[i] = !!saved.completed[i];
+  // ponytail: progress saved by the 3-quest build has a different shape; it is ignored (lang/theme kept).
+  if (Array.isArray(saved.completed) && saved.completed.length === N) {
+    for (let i = 0; i < N; i++) state.completed[i] = !!saved.completed[i];
   }
   if (state.completed.every(Boolean)) {
     state.view = 'grad';
@@ -359,10 +618,18 @@
     state.view = state.completed.findIndex(function (done) { return !done; });
     if (state.view < 0) state.view = 0;
   }
-  state.qs = [0, 1, 2].map(function (i) {
+  state.qs = QUESTS.map(function (q, i) {
     if (!state.completed[i]) return freshQuest();
-    return { beat: 3, phase: 'fix', mood: 'happy', captionKey: 'fixCap', feedback: null, busy: false };
+    return doneQuest(q);
   });
+
+  function doneQuest(q) {
+    return { beat: 3, phase: q.fix ? 'approved' : 'fix', mood: 'happy', captionKey: q.fix ? 'approvedCap' : 'fixCap', feedback: null, busy: false };
+  }
+
+  function isUnlocked(i) {
+    return i === 0 || state.completed[i - 1] || state.completed[i];
+  }
 
   // Inside Orca, adopt host colors but normalize any token that would be
   // unreadable on the host surface (for example a very faint border).
@@ -472,7 +739,9 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         completed: state.completed,
         lang: state.lang,
-        theme: state.theme
+        theme: state.theme,
+        decoyHits: state.decoyHits,
+        nickname: state.nickname
       }));
     } catch (error) {
       // Sandboxed iframes or private mode can block storage; the game still works.
@@ -495,6 +764,13 @@
       send: '<path d="M2 8 14 2 10 14 7.4 9.2 2 8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m7.4 9.2 3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
       clock: '<circle cx="8" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 5.5v3.2l2 1.3M5.5 2.5 4.5 1M10.5 2.5 11.5 1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
       replay: '<path d="M3 8a5 5 0 1 0 1.6-3.7M3 3.2v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+      tabs: '<rect x="1.5" y="5" width="9" height="8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4 5V3.5h8.5V11H10.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.5 3.5V2h8v7.5h-2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>',
+      mail: '<rect x="1.8" y="3.5" width="12.4" height="9" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m2.4 4.4 5.6 4.4 5.6-4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+      car: '<path d="M2 10.5V8.2l1.6-3.4a1 1 0 0 1 .9-.6h7a1 1 0 0 1 .9.6L14 8.2v2.3a.8.8 0 0 1-.8.8H2.8a.8.8 0 0 1-.8-.8ZM2.4 8h11.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="4.8" cy="11.6" r="1.4" fill="currentColor"/><circle cx="11.2" cy="11.6" r="1.4" fill="currentColor"/>',
+      phone: '<rect x="4" y="1.5" width="8" height="13" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 12.3h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6.4 6.8V5.6a1.6 1.6 0 0 1 3.2 0v1.2M6 6.8h4v3H6z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>',
+      download: '<path d="M8 2v8M4.8 7 8 10.2 11.2 7M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+      copy: '<rect x="5" y="5" width="8.5" height="9" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 10.5V3a1 1 0 0 1 1-1h6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+      star: '<path d="m8 2.2 1.75 3.55 3.9.57-2.83 2.76.67 3.89L8 11.13l-3.49 1.84.67-3.89-2.83-2.76 3.9-.57L8 2.2Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>',
       moon: '<path d="M12.8 10.2A5.8 5.8 0 0 1 5.8 3.2a5.9 5.9 0 1 0 7 7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
       sun: '<circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'
     };
@@ -836,13 +1112,274 @@
       '</svg>';
   }
 
+  // ---------------------------------------------------------------- scene: Lv.1 chat UI + quota
+
+  function sceneChat() {
+    const s = L().chat.svg;
+    return '<svg viewBox="0 0 600 300" aria-hidden="true">' +
+      '<g class="term-box">' +
+        '<rect x="24" y="22" width="300" height="206" rx="14" class="term-body"/>' +
+        '<path d="M24 50V36a14 14 0 0 1 14-14h272a14 14 0 0 1 14 14v14Z" class="term-bar"/>' +
+        '<circle cx="44" cy="36" r="5" class="term-dot d1"/><circle cx="60" cy="36" r="5" class="term-dot d2"/><circle cx="76" cy="36" r="5" class="term-dot d3"/>' +
+        '<text x="308" y="41" text-anchor="end" class="term-title">' + s.term + '</text>' +
+        '<text x="42" y="82" class="term-line">$ agent --run weekly.md</text>' +
+        '<text x="42" y="106" class="term-line">&gt; loading context...</text>' +
+        '<text x="42" y="130" class="term-line">&gt; writing part 3 ...</text>' +
+        '<text x="42" y="162" class="term-err">x ' + s.err + '</text>' +
+        '<rect x="42" y="178" width="10" height="16" class="term-cursor"/>' +
+      '</g>' +
+      '<g class="chat-box">' +
+        '<rect x="24" y="22" width="300" height="206" rx="14" class="chat-body"/>' +
+        '<text x="42" y="46" class="svg-label">' + s.chat + '</text>' +
+        '<line x1="24" y1="58" x2="324" y2="58" class="doc-rule"/>' +
+        '<g class="cb cb1"><rect x="120" y="70" width="190" height="34" rx="14" class="bubble-you"/><text x="296" y="92" text-anchor="end" class="bubble-txt you-txt">' + s.you + '</text></g>' +
+        '<g class="cb cb2"><rect x="38" y="114" width="210" height="34" rx="14" class="bubble-bot"/><text x="52" y="136" class="bubble-txt">' + s.bot + '</text></g>' +
+        '<g class="cb cb3"><rect x="38" y="162" width="170" height="9" rx="4.5" class="doc-line ok-line"/><rect x="38" y="180" width="128" height="9" rx="4.5" class="doc-line ok-line"/><rect x="38" y="198" width="150" height="9" rx="4.5" class="doc-line ok-line"/></g>' +
+      '</g>' +
+      '<g class="reset-plate"><rect x="74" y="102" width="200" height="46" rx="14" class="bad-plate"/><text x="174" y="131" text-anchor="middle" class="bad-txt">' + s.reset + '</text></g>' +
+      '<rect x="344" y="22" width="232" height="132" rx="14" class="quota-panel"/>' +
+      '<text x="360" y="46" class="svg-label">' + s.quota + '</text>' +
+      '<g class="qa">' +
+        '<text x="360" y="74" class="svg-mini">' + s.modelA + '</text>' +
+        '<g class="qa-lock"><text x="560" y="74" text-anchor="end" class="svg-mini bad-mini">' + s.locked + '</text></g>' +
+        '<rect x="360" y="82" width="200" height="12" rx="6" class="bar-track"/>' +
+        '<rect x="360" y="82" width="200" height="12" rx="6" class="bar-fill qa-fill"/>' +
+      '</g>' +
+      '<g class="qb">' +
+        '<text x="360" y="120" class="svg-mini">' + s.modelB + '</text>' +
+        '<g class="qb-check"><circle cx="552" cy="116" r="8" class="check-bg"/><path d="m548 116 3 3 5-6" class="check-path" style="stroke-width:2"/></g>' +
+        '<rect x="360" y="128" width="200" height="12" rx="6" class="bar-track"/>' +
+        '<rect x="360" y="128" width="200" height="12" rx="6" class="bar-fill qb-fill"/>' +
+      '</g>' +
+      '<g transform="translate(476 160) scale(0.8)">' + mascotSvg() + '</g>' +
+      '<text x="24" y="259" class="svg-mini">' + s.draft + '</text>' +
+      '<rect x="112" y="249" width="396" height="12" rx="6" class="bar-track"/>' +
+      '<rect x="112" y="249" width="396" height="12" rx="6" class="bar-fill draft-fill"/>' +
+      '<text id="draftPct" x="576" y="260" text-anchor="end" class="svg-mini">40%</text>' +
+      '</svg>';
+  }
+
+  // ---------------------------------------------------------------- scene: Lv.4 bot + workers + mail
+
+  function humanSvg(x, y) {
+    return '<g transform="translate(' + x + ' ' + y + ')"><circle cy="-22" r="12" class="human-head"/><path d="M-21 22q0-27 21-27t21 27Z" class="human-body"/></g>';
+  }
+
+  function workerSvg(x, y) {
+    return '<g transform="translate(' + x + ' ' + y + ')"><path d="M0-15v-6" class="worker-antenna"/><circle cy="-23" r="2.8" class="worker-dot"/>' +
+      '<rect x="-17" y="-15" width="34" height="30" rx="9" class="worker-body"/>' +
+      '<circle cx="-6" cy="-2" r="2.8" class="worker-eye"/><circle cx="6" cy="-2" r="2.8" class="worker-eye"/><path d="M-5 7h10" class="worker-mouth"/></g>';
+  }
+
+  function sceneFleet() {
+    const s = L().fleet.svg;
+    function topic(cls, y, label) {
+      return '<g class="topic ' + cls + '"><rect x="168" y="' + y + '" width="160" height="32" rx="10" class="topic-chip"/>' +
+        '<circle cx="186" cy="' + (y + 16) + '" r="5" class="topic-dot"/><text x="200" y="' + (y + 21) + '" class="topic-txt">' + label + '</text></g>';
+    }
+    let tabs = '';
+    [[24, 30], [160, 22], [300, 38], [450, 26], [52, 160], [192, 172], [330, 156], [470, 168]].forEach(function (p, i) {
+      tabs += '<g transform="translate(' + p[0] + ' ' + p[1] + ')"><g class="tab-win" style="--i:' + i + '">' +
+        '<rect width="104" height="72" rx="9" class="tab-paper"/>' +
+        '<path d="M0 9a9 9 0 0 1 9-9h86a9 9 0 0 1 9 9v7H0Z" class="tab-head"/>' +
+        '<rect x="12" y="28" width="64" height="6" rx="3" class="doc-line"/><rect x="12" y="42" width="46" height="6" rx="3" class="doc-line"/><rect x="12" y="56" width="56" height="6" rx="3" class="doc-line"/>' +
+        '</g></g>';
+    });
+    function env(cls) {
+      return '<g transform="translate(214 150)"><g class="env ' + cls + '"><rect x="-15" y="-10" width="30" height="20" rx="3" class="env-paper"/><path d="m-14-9 14 10 14-10" class="env-flap"/></g></g>';
+    }
+    function lane(y, label, cls) {
+      return '<rect x="336" y="' + y + '" width="242" height="104" rx="14" class="w-lane"/>' +
+        '<text x="352" y="' + (y + 22) + '" class="svg-label">' + label + '</text>' +
+        workerSvg(372, y + 66) +
+        '<rect x="404" y="' + (y + 64) + '" width="156" height="9" rx="4.5" class="bar-track"/>' +
+        '<rect x="404" y="' + (y + 64) + '" width="156" height="9" rx="4.5" class="bar-fill w-fill ' + cls + '"/>' +
+        '<g class="w-check ' + cls + '"><circle cx="556" cy="' + (y + 40) + '" r="11" class="check-bg"/><path d="m550 ' + (y + 40) + ' 4 4 8-9" class="check-path" style="stroke-width:2.4"/></g>';
+    }
+    return '<svg viewBox="0 0 600 300" aria-hidden="true">' +
+      '<g class="one-chat">' +
+        humanSvg(76, 156) +
+        '<rect x="150" y="24" width="300" height="214" rx="16" class="chat-body"/>' +
+        '<text x="168" y="50" class="svg-label">' + s.oneChat + '</text>' +
+        '<line x1="150" y1="62" x2="450" y2="62" class="doc-rule"/>' +
+        '<g class="topics">' + topic('t1', 76, s.write) + topic('t2', 118, s.research) + topic('t3', 160, s.format) + '</g>' +
+        '<g class="knot">' +
+          '<path d="M172 100c60-30 120 70 160 20s-90-40-110 30 80 70 120 30" class="knot-a"/>' +
+          '<path d="M172 140c40 40 110-70 150-20s-60 80-120 40 40-90 140-50" class="knot-b"/>' +
+          '<path d="M172 180c70-10 60-90 130-60s-30 90-90 60 20-70 120-30" class="knot-c"/>' +
+        '</g>' +
+        '<g transform="translate(352 74) scale(0.95)">' + mascotSvg() + '</g>' +
+        '<g class="warn-plate"><rect x="184" y="196" width="232" height="34" rx="11" class="bad-plate"/><text x="300" y="219" text-anchor="middle" class="bad-txt">' + s.warn + '</text></g>' +
+      '</g>' +
+      '<g class="tabs-storm">' + tabs +
+        '<rect x="226" y="254" width="148" height="34" rx="11" class="bad-plate"/><text x="300" y="277" text-anchor="middle" class="bad-txt">' + s.tabs + '</text>' +
+      '</g>' +
+      '<g class="topo">' +
+        humanSvg(48, 162) +
+        '<text x="48" y="208" text-anchor="middle" class="svg-mini">' + s.you + '</text>' +
+        '<path d="M74 156h52" class="route"/>' +
+        '<g transform="translate(132 106)">' + mascotSvg() + '</g>' +
+        '<text x="172" y="212" text-anchor="middle" class="svg-label">' + s.bot + '</text>' +
+        '<path d="M212 140q56-62 124-64" class="route dashed"/>' +
+        '<path d="M212 162q56 58 124 62" class="route dashed"/>' +
+        '<text x="268" y="155" text-anchor="middle" class="svg-mini mail-label">' + s.mail + '</text>' +
+        lane(24, s.w1, 'w1') +
+        lane(170, s.w2, 'w2') +
+        env('env1') + env('env2') +
+        '<g class="receipt"><rect x="118" y="44" width="108" height="30" rx="10" class="ok-plate"/><text x="172" y="64" text-anchor="middle" class="ok-txt">✓ ✓ ' + s.done + '</text></g>' +
+      '</g>' +
+      '</svg>';
+  }
+
+  // ---------------------------------------------------------------- scene: Lv.6 mobile + E2EE relay
+
+  function sceneMobile() {
+    const s = L().mobile.svg;
+    const c = L().mobile;
+    let qr = '';
+    ['1110111', '1010101', '1110111', '0001000', '1101011', '0110110', '1011101'].forEach(function (row, r) {
+      row.split('').forEach(function (bit, col) {
+        if (bit === '1') qr += '<rect x="' + (64 + col * 10) + '" y="' + (100 + r * 10) + '" width="9" height="9" rx="1.5" class="qr-bit"/>';
+      });
+    });
+    return '<svg viewBox="0 0 600 300" aria-hidden="true">' +
+      '<path d="M176 150Q214 112 250 118" class="link-line"/>' +
+      '<path d="M350 118Q392 110 428 112" class="link-line"/>' +
+      '<rect x="24" y="22" width="150" height="264" rx="24" class="phone-frame"/>' +
+      '<rect x="34" y="40" width="130" height="232" rx="14" class="phone-screen"/>' +
+      '<rect x="78" y="28" width="42" height="6" rx="3" class="phone-notch"/>' +
+      '<text x="99" y="64" text-anchor="middle" class="svg-mini">' + s.phone + '</text>' +
+      '<g class="ph-idle"><path d="M108 128a24 24 0 1 1-22-30 18 18 0 0 0 22 30Z" class="ph-moon"/><text x="99" y="182" text-anchor="middle" class="ph-clock">21:30</text></g>' +
+      '<g class="ph-err"><circle cx="99" cy="140" r="22" class="ph-err-ring"/><path d="m90 131 18 18M108 131l-18 18" class="ph-err-x"/><text x="99" y="190" text-anchor="middle" class="svg-mini bad-mini">' + s.timeout + '</text></g>' +
+      '<g class="ph-qr">' + qr + '<text x="99" y="192" text-anchor="middle" class="svg-mini">' + s.scan + '</text></g>' +
+      '<g class="ph-needs"><rect x="44" y="86" width="110" height="104" rx="12" class="needs-plate"/>' +
+        '<circle cx="99" cy="108" r="5" class="pulse-dot"/>' +
+        '<text x="99" y="138" text-anchor="middle" class="needs-svg-title">' + s.needs + '</text>' +
+        '<text x="99" y="164" text-anchor="middle" class="needs-svg-body">' + s.notice + '</text></g>' +
+      '<g class="ph-done"><circle cx="99" cy="140" r="24" class="check-bg"/><path d="m88 140 8 8 15-17" class="check-path"/><text x="99" y="190" text-anchor="middle" class="svg-mini ok-mini">' + s.done + '</text></g>' +
+      '<g class="relay">' +
+        '<path d="M262 138h76a22 22 0 0 0 0-44 30 30 0 0 0-56-10 24 24 0 0 0-20 54Z" class="cloud"/>' +
+        '<path d="M293 104v-7a7 7 0 0 1 14 0v7" class="shackle shackle-closed"/>' +
+        '<path d="M293 98v-7a7 7 0 0 1 14 0" class="shackle shackle-open"/>' +
+        '<rect x="288" y="104" width="24" height="20" rx="4" class="padlock-body"/>' +
+        '<text x="300" y="164" text-anchor="middle" class="svg-mini">' + s.relay + '</text>' +
+        '<rect x="276" y="172" width="48" height="20" rx="10" class="e2ee-pill"/><text x="300" y="186" text-anchor="middle" class="e2ee-txt">' + s.e2ee + '</text>' +
+      '</g>' +
+      '<g class="wires">' +
+        '<path d="M176 140c40-60 60 80 100 10s50-70 70 30 40-50 80-20" class="wire"/>' +
+        '<path d="M176 170c50 30 40-90 90-40s30 80 80 20 30-40 80-50" class="wire"/>' +
+        '<path d="M176 120c30 50 90 40 110-20s40 40 60 70 60-60 80-30" class="wire"/>' +
+        '<rect x="222" y="214" width="156" height="34" rx="11" class="bad-plate"/><text x="300" y="237" text-anchor="middle" class="bad-txt">' + s.timeout + '</text>' +
+      '</g>' +
+      '<g class="taxi-run">' +
+        '<line x1="196" y1="274" x2="414" y2="274" class="road"/>' +
+        '<text x="305" y="236" text-anchor="middle" class="svg-label">' + s.taxi + '</text>' +
+        '<g transform="translate(210 228)"><circle r="11" class="clock-face"/><path d="M0 0v-7" class="clock-hand taxi-hand"/></g>' +
+        '<g class="taxi"><path d="M196 268v-8l8-12h34l10 12h6v8Z" class="taxi-body"/><circle cx="208" cy="270" r="5" class="taxi-wheel"/><circle cx="240" cy="270" r="5" class="taxi-wheel"/></g>' +
+      '</g>' +
+      '<rect x="428" y="50" width="148" height="112" rx="12" class="pc-frame"/>' +
+      '<rect x="438" y="60" width="128" height="88" rx="6" class="pc-screen"/>' +
+      '<path d="M490 162h24l6 20h-36Z" class="pc-stand"/><rect x="470" y="182" width="64" height="7" rx="3.5" class="pc-stand"/>' +
+      '<text x="502" y="210" text-anchor="middle" class="svg-mini">' + s.pc + '</text>' +
+      '<g class="pc-wait"><rect x="448" y="70" width="108" height="68" rx="9" class="needs-plate"/><text x="502" y="98" text-anchor="middle" class="needs-svg-title sm">' + s.needs + '</text><text x="502" y="120" text-anchor="middle" class="needs-svg-body sm">' + s.notice + '</text></g>' +
+      '<g class="pc-done"><circle cx="502" cy="104" r="22" class="check-bg"/><path d="m491 104 8 8 15-17" class="check-path"/></g>' +
+      '<g transform="translate(476 222) scale(0.7)">' + mascotSvg() + '</g>' +
+      '<g class="packet"><rect x="-14" y="-10" width="28" height="22" rx="5" class="packet-body"/><path d="M-5-10v-4a5 5 0 0 1 10 0v4" class="packet-shackle"/></g>' +
+      '</svg>' +
+      '<button type="button" class="phone-approve" id="phoneApproveBtn" data-action="approve-phone" disabled>' + c.approve + '</button>';
+  }
+
+  const SCENES = { chat: sceneChat, q1: sceneQ1, q2: sceneQ2, fleet: sceneFleet, q3: sceneQ3, mobile: sceneMobile };
+
   function sceneSvg(id) {
-    if (id === 'q1') return sceneQ1();
-    if (id === 'q2') return sceneQ2();
-    return sceneQ3();
+    return SCENES[id]();
+  }
+
+  // ---------------------------------------------------------------- cheat sheet mini diagrams
+
+  function cheatDiagram(id) {
+    const open = '<svg viewBox="0 0 240 92" class="mini-diagram" aria-hidden="true">';
+    const arrow = function (x1, y1, x2, y2) {
+      return '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" class="md-arrow"/>';
+    };
+    if (id === 'chat') {
+      return open +
+        '<rect x="8" y="8" width="112" height="76" rx="10" class="md-box"/>' +
+        '<rect x="50" y="18" width="62" height="16" rx="8" class="md-accent"/>' +
+        '<rect x="16" y="40" width="70" height="16" rx="8" class="md-soft"/>' +
+        '<rect x="16" y="64" width="54" height="6" rx="3" class="md-line"/>' +
+        '<text x="134" y="22" class="md-txt">A</text><rect x="146" y="14" width="86" height="10" rx="5" class="md-bad"/>' +
+        '<text x="134" y="62" class="md-txt">B</text><rect x="146" y="54" width="86" height="10" rx="5" class="md-track"/><rect x="146" y="54" width="34" height="10" rx="5" class="md-ok"/>' +
+        '<path d="M224 30q10 10 0 20" class="md-arrow"/>' +
+        '<text x="146" y="84" class="md-txt">Model / Quota</text>' +
+        '</svg>';
+    }
+    if (id === 'q1') {
+      const deskLane = function (x, label) {
+        return '<rect x="' + x + '" y="8" width="106" height="76" rx="10" class="md-box"/>' +
+          '<text x="' + (x + 10) + '" y="24" class="md-txt">' + label + '</text>' +
+          '<rect x="' + (x + 12) + '" y="32" width="40" height="34" rx="5" class="md-paper"/>' +
+          '<rect x="' + (x + 18) + '" y="42" width="26" height="4" rx="2" class="md-line"/><rect x="' + (x + 18) + '" y="51" width="20" height="4" rx="2" class="md-line"/>' +
+          '<circle cx="' + (x + 82) + '" cy="48" r="10" class="md-ok"/><path d="m' + (x + 77) + ' 48 3.5 3.5 6-7" class="md-check"/>' +
+          '<rect x="' + (x + 12) + '" y="72" width="82" height="5" rx="2.5" class="md-ok"/>';
+      };
+      return open + deskLane(8, 'Desk A') + deskLane(126, 'Desk B') + '</svg>';
+    }
+    if (id === 'q2') {
+      const tray = function (x, label, cls) {
+        return '<rect x="' + x + '" y="26" width="70" height="58" rx="9" class="md-box"/>' +
+          '<path d="M' + x + ' 38v-3a9 9 0 0 1 9-9h52a9 9 0 0 1 9 9v3Z" class="' + cls + '"/>' +
+          '<text x="' + (x + 35) + '" y="20" text-anchor="middle" class="md-txt">' + label + '</text>' +
+          '<rect x="' + (x + 10) + '" y="46" width="22" height="14" rx="3" class="md-note"/><rect x="' + (x + 38) + '" y="46" width="22" height="14" rx="3" class="md-note n2"/>' +
+          '<rect x="' + (x + 10) + '" y="66" width="22" height="12" rx="3" class="md-note n3"/>';
+      };
+      return open + tray(6, 'SOUL', 'md-accent') + tray(85, 'MEMORY', 'md-gold') + tray(164, 'Items', 'md-coral') + '</svg>';
+    }
+    if (id === 'fleet') {
+      return open +
+        '<circle cx="18" cy="38" r="8" class="md-ink"/><path d="M5 62q0-16 13-16t13 16Z" class="md-ink"/>' +
+        arrow(36, 50, 60, 50) +
+        '<circle cx="82" cy="50" r="20" class="md-accent"/><text x="82" y="54" text-anchor="middle" class="md-txt md-on">Bot</text>' +
+        '<path d="M104 42q24-24 52-26" class="md-dash"/><path d="M104 58q24 24 52 26" class="md-dash"/>' +
+        '<g transform="translate(124 26)"><rect x="-8" y="-6" width="16" height="12" rx="2" class="md-paper"/><path d="m-7-5 7 5 7-5" class="md-flap"/></g>' +
+        '<g transform="translate(124 74)"><rect x="-8" y="-6" width="16" height="12" rx="2" class="md-paper"/><path d="m-7-5 7 5 7-5" class="md-flap"/></g>' +
+        '<rect x="158" y="4" width="76" height="28" rx="8" class="md-box"/><text x="196" y="22" text-anchor="middle" class="md-txt">Worker</text>' +
+        '<rect x="158" y="60" width="76" height="28" rx="8" class="md-box"/><text x="196" y="78" text-anchor="middle" class="md-txt">Worker</text>' +
+        '<text x="128" y="54" text-anchor="middle" class="md-txt sm">Mail</text>' +
+        '</svg>';
+    }
+    if (id === 'q3') {
+      return open +
+        '<path d="M40 32a16 16 0 1 1-14-20 12 12 0 0 0 14 20Z" class="md-ink"/>' +
+        '<text x="40" y="18" class="md-txt">z Z</text>' +
+        '<text x="10" y="72" class="md-txt">Automations</text>' +
+        arrow(70, 44, 86, 44) +
+        '<rect x="90" y="22" width="68" height="44" rx="9" class="md-warn"/>' +
+        '<circle cx="104" cy="36" r="4" class="md-warn-dot"/><text x="124" y="58" text-anchor="middle" class="md-txt md-strong">Needs you</text>' +
+        arrow(162, 44, 176, 44) +
+        '<rect x="180" y="32" width="54" height="24" rx="12" class="md-dim"/><text x="207" y="48" text-anchor="middle" class="md-txt sm">NO_REPLY</text>' +
+        '</svg>';
+    }
+    return open +
+      '<rect x="10" y="8" width="38" height="76" rx="8" class="md-ink"/><rect x="15" y="16" width="28" height="56" rx="4" class="md-paper"/>' +
+      '<rect x="19" y="44" width="20" height="10" rx="3" class="md-accent"/>' +
+      '<path d="M50 46h50" class="md-dash"/><path d="M140 46h44" class="md-dash"/>' +
+      '<path d="M104 58h32a12 12 0 0 0 0-24 16 16 0 0 0-30-4 12 12 0 0 0-2 28Z" class="md-box"/>' +
+      '<path d="M115 44v-4a5 5 0 0 1 10 0v4" class="md-shackle"/><rect x="112" y="44" width="16" height="11" rx="2.5" class="md-gold"/>' +
+      '<text x="120" y="76" text-anchor="middle" class="md-txt">E2EE</text>' +
+      '<rect x="186" y="18" width="48" height="36" rx="5" class="md-box"/><rect x="192" y="24" width="36" height="24" rx="3" class="md-ok-soft"/>' +
+      '<path d="M204 54h12l3 10h-18Z" class="md-ink"/>' +
+      '<text x="210" y="82" text-anchor="middle" class="md-txt">PC</text>' +
+      '</svg>';
   }
 
   // ---------------------------------------------------------------- chrome & views
+
+  function starLinksHtml(cls) {
+    return [[STAR_ORCA, 'stablyai/orca'], [STAR_PLUGIN, 'Pr1p/learn-orca']].map(function (link) {
+      return '<span class="dot" aria-hidden="true">·</span><a class="' + cls + '" href="' + link[0] + '" target="_blank" rel="noopener noreferrer" data-action="star">' + icon('star') + link[1] + '</a>';
+    }).join('');
+  }
 
   function renderChrome() {
     const ui = L().ui;
@@ -863,7 +1400,9 @@
       langBtn.title = ui.langLabel;
     }
     const foot = el('foot');
-    if (foot) foot.textContent = ui.foot;
+    if (foot) {
+      foot.innerHTML = '<span>' + ui.foot + '</span>' + starLinksHtml('foot-link');
+    }
     applyTheme();
   }
 
@@ -902,25 +1441,34 @@
     else renderQuestsView();
   }
 
+  const LOCK_SVG = '<svg viewBox="0 0 16 16" class="ico" aria-hidden="true"><path d="M4.5 7.5h7v6h-7zM6 7.5V5.5a2 2 0 0 1 4 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+
   function levelChipsHtml() {
     const ui = L().ui;
-    const allDone = state.completed.every(Boolean);
+    const doneCount = state.completed.filter(Boolean).length;
     let html = QUESTS.map(function (q, i) {
-      const locked = i > 0 && !state.completed[i - 1];
+      const locked = !isUnlocked(i);
       const done = state.completed[i];
       const active = state.view === i;
       return '<button type="button" class="level-chip' + (active ? ' active' : '') + (done ? ' done' : '') + (locked ? ' locked' : '') +
         '" data-action="chip" data-quest="' + i + '"' + (locked ? ' disabled' : '') +
-        ' title="' + (locked ? ui.lockedTip : '') + '" aria-pressed="' + active + '">' +
-        '<span class="lv-num">Lv.' + (i + 1) + '</span>' +
-        (done ? '<span class="chip-check" aria-hidden="true">✓</span>' : '') +
+        ' title="' + (locked ? ui.lockedTip : L()[q.id].title) + '" aria-pressed="' + active + '">' +
+        '<span class="lv-row"><span class="lv-num">Lv.' + (i + 1) + '</span>' +
+        (done ? '<span class="chip-check" aria-hidden="true">✓</span>' : locked ? '<span class="chip-lock">' + LOCK_SVG + '</span>' : '') +
+        '</span>' +
         '<span class="lv-name">' + ui.short[i] + '</span>' +
         '</button>';
     }).join('');
-    if (allDone) {
+    if (doneCount === N) {
       const active = state.view === 'grad';
       html += '<button type="button" class="level-chip grad-chip' + (active ? ' active' : '') + '" data-action="chip" data-quest="grad" aria-pressed="' + active + '">' +
         '<span class="lv-num">★</span><span class="lv-name">' + ui.gradChip + '</span></button>';
+    } else {
+      html += '<div class="grad-progress">' +
+        '<span class="gp-label">★ ' + ui.gradProgress + ' ' + doneCount + '/' + N + '</span>' +
+        '<span class="gp-bar" aria-hidden="true"><span style="width:' + Math.round((doneCount / N) * 100) + '%"></span></span>' +
+        '<span class="gp-left">' + ui.gradLeft.replace('{n}', String(N - doneCount)) + '</span>' +
+        '</div>';
     }
     return html;
   }
@@ -963,7 +1511,7 @@
         '<div class="stage" id="stage" data-scene="' + q.id + '" data-phase="' + qs.phase + '" data-mood="' + qs.mood + '">' +
           sceneSvg(q.id) +
         '</div>' +
-        (q.id === 'q3' ? needsDockHtml() : '') +
+        (q.fix === 'needs' ? needsDockHtml() : '') +
         '<p class="stage-caption" id="stageCaption" aria-live="polite">' + (c[qs.captionKey] || '') + '</p>' +
       '</div>' +
       '<div class="beat-area" id="beatArea"></div>' +
@@ -973,11 +1521,12 @@
   function renderQuestsView() {
     const main = el('main');
     if (!main) return;
-    main.innerHTML = '<div class="level-strip" id="levelStrip"></div><div id="questBody"></div>';
+    main.innerHTML = '<div class="quest-map" id="levelStrip"></div><div id="questBody"></div>';
     renderLevelStrip();
     const body = el('questBody');
     if (state.view === 'grad') {
       body.innerHTML = gradHtml();
+      afterGradRender();
       return;
     }
     body.innerHTML = questHtml(state.view);
@@ -1002,7 +1551,7 @@
   }
 
   function unlockHtml(i, c, ui) {
-    const nextLabel = i < 2 ? c.next : ui.seeGrad;
+    const nextLabel = i < N - 1 ? c.next : ui.seeGrad;
     return '<div class="unlock-panel">' +
         '<div class="unlock-medal">' + medalSvg() + '</div>' +
         '<div class="unlock-copy">' +
@@ -1070,24 +1619,351 @@
     area.innerHTML = html;
   }
 
+  // ---------------------------------------------------------------- graduation & share card
+
+  function funTitle() {
+    const t = L().grad.titles;
+    if (state.decoyHits === 0) return t.natural;
+    return state.decoyHits >= 2 ? t.hunter : t.calm;
+  }
+
+  function displayName() {
+    const n = state.nickname.trim();
+    return n || L().grad.defaultName;
+  }
+
+  function shareUrl() {
+    try {
+      if (/\.github\.io$/i.test(location.hostname)) return location.origin + location.pathname.replace(/index\.html$/, '');
+    } catch (error) {
+      // fall through
+    }
+    return SHARE_URL_DEFAULT;
+  }
+
   function gradHtml() {
     const g = L().grad;
-    const medals = g.badges.map(function (b, i) {
-      return '<div class="grad-medal">' + medalSvg() + '<strong>' + b + '</strong><em>Lv.' + (i + 1) + '</em></div>';
-    }).join('');
     return '<section class="grad-card">' +
       '<div class="grad-mascot">' + standaloneMascotSvg() + '</div>' +
       '<span class="kicker">' + g.kicker + '</span>' +
       '<h2>' + g.title + '</h2>' +
       '<p class="grad-sub">' + g.sub + '</p>' +
-      '<div class="grad-medals">' + medals + '</div>' +
+      '<div class="grad-title-row">' +
+        '<span class="title-label">' + g.titleLabel + '</span>' +
+        '<strong class="fun-title" id="funTitle">' + funTitle() + '</strong>' +
+        '<span class="grad-stats">' + g.stats.replace('{n}', String(state.decoyHits)) + '</span>' +
+      '</div>' +
+      '<label class="name-field"><span>' + g.nameLabel + '</span>' +
+        '<input id="nickInput" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="' + g.namePh + '" />' +
+      '</label>' +
+      '<div class="share-preview"><canvas id="shareCanvas" width="1200" height="900" role="img" aria-label="' + g.kicker + '"></canvas></div>' +
+      '<div class="share-actions">' +
+        '<button type="button" class="btn primary" data-action="save-png">' + icon('download') + '<span>' + g.save + '</span></button>' +
+        '<button type="button" class="btn secondary" id="copyShareBtn" data-action="copy-share">' + icon('copy') + '<span>' + g.copy + '</span></button>' +
+      '</div>' +
+      '<p class="star-strip"><span>' + g.starLead + '</span>' + starLinksHtml('star-link') + '</p>' +
+      '<p class="share-hint" id="shareHint" aria-live="polite"></p>' +
       '<div class="grad-actions">' +
-        '<button type="button" class="btn primary wide" data-action="grad-cheat">' + g.cheatBtn + '</button>' +
+        '<button type="button" class="btn ghost" data-action="grad-cheat">' + g.cheatBtn + '</button>' +
         '<button type="button" class="btn ghost" data-action="grad-replay">' + g.replay + '</button>' +
       '</div>' +
       '<p class="grad-note">' + g.note + '</p>' +
       '</section>';
   }
+
+  function afterGradRender() {
+    const input = el('nickInput');
+    if (input) input.value = state.nickname;
+    drawShareCard(el('shareCanvas'));
+  }
+
+  function chars(text) {
+    return Array.from(text);
+  }
+
+  // Trim by whole code points so emoji and CJK never split mid-character.
+  function fitText(ctx, text, maxW) {
+    if (ctx.measureText(text).width <= maxW) return text;
+    const cp = chars(text);
+    while (cp.length > 1 && ctx.measureText(cp.join('') + '…').width > maxW) cp.pop();
+    return cp.join('') + '…';
+  }
+
+  function rr(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function spacing(ctx, px) {
+    if ('letterSpacing' in ctx) ctx.letterSpacing = px + 'px';
+  }
+
+  function drawMascot(ctx, C) {
+    ctx.fillStyle = '#d9ecf0';
+    ctx.beginPath(); ctx.arc(40, 44, 37, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = C.teal; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+    ctx.stroke(new Path2D('M45 14q-2-8 4-10M50 16q0-9 8-9M55 18q4-6 10-2'));
+    ctx.fillStyle = C.teal;
+    ctx.beginPath(); ctx.arc(39, 9, 2.4, 0, Math.PI * 2); ctx.arc(58, 6, 2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#1b2a33';
+    ctx.fill(new Path2D('M34 26q5-16 16-15-3 10-1 19Z'));
+    ctx.beginPath(); ctx.ellipse(40, 46, 28, 23, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fill(new Path2D('M58 54q10 4 9 13-8-1-13-6Z'));
+    ctx.fillStyle = '#fdf8ec';
+    ctx.beginPath(); ctx.ellipse(36, 58, 17, 10.5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fdf8ec'; ctx.lineWidth = 2.6;
+    ctx.stroke(new Path2D('M48 42q4-5 8 0'));
+    ctx.fillStyle = 'rgba(224,101,60,0.6)';
+    ctx.beginPath(); ctx.arc(61, 49, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = C.gold;
+    ctx.fill(new Path2D('m14 16 2.5 5 5 2.5-5 2.5L14 31l-2.5-5-5-2.5 5-2.5Z'));
+    ctx.fill(new Path2D('m70 12 2 4 4 2-4 2-2 4-2-4-4-2 4-2Z'));
+  }
+
+  function drawShareCard(canvas) {
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const g = L().grad;
+    const W = 1200;
+    const H = 900;
+    const FONT = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", system-ui, sans-serif';
+    const MONO = '"SF Mono", "Cascadia Mono", Consolas, monospace';
+    const C = { paper: '#f6efe1', card: '#fffaf0', ink: '#1d242c', muted: '#6d675a', line: '#dccfb6', dot: '#dccfb3', coral: '#e0653c', teal: '#0f7a88', gold: '#dca640', green: '#2f9e72' };
+
+    ctx.save();
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = C.paper;
+    ctx.fillRect(0, 0, W, H);
+    let wash = ctx.createRadialGradient(140, 80, 0, 140, 80, 620);
+    wash.addColorStop(0, 'rgba(15,122,136,0.16)');
+    wash.addColorStop(1, 'rgba(15,122,136,0)');
+    ctx.fillStyle = wash;
+    ctx.fillRect(0, 0, W, H);
+    wash = ctx.createRadialGradient(1100, 860, 0, 1100, 860, 640);
+    wash.addColorStop(0, 'rgba(224,101,60,0.16)');
+    wash.addColorStop(1, 'rgba(224,101,60,0)');
+    ctx.fillStyle = wash;
+    ctx.fillRect(0, 0, W, H);
+
+    rr(ctx, 48, 48, W - 96, H - 96, 36);
+    ctx.fillStyle = 'rgba(255,250,240,0.92)';
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = C.line;
+    ctx.stroke();
+    ctx.save();
+    rr(ctx, 48, 48, W - 96, H - 96, 36);
+    ctx.clip();
+    ctx.fillStyle = C.dot;
+    for (let y = 70; y < H - 40; y += 28) {
+      for (let x = 70; x < W - 40; x += 28) {
+        ctx.beginPath();
+        ctx.arc(x, y, 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+    ctx.setLineDash([10, 9]);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(15,122,136,0.35)';
+    rr(ctx, 66, 66, W - 132, H - 132, 26);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // mascot badge
+    ctx.save();
+    ctx.translate(92, 92);
+    ctx.scale(2.3, 2.3);
+    drawMascot(ctx, C);
+    ctx.restore();
+
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = C.teal;
+    ctx.font = '800 26px ' + FONT;
+    spacing(ctx, 4);
+    ctx.fillText(g.cardKicker, 302, 134);
+    spacing(ctx, 0);
+
+    ctx.fillStyle = C.ink;
+    ctx.font = '900 74px ' + FONT;
+    ctx.fillText(fitText(ctx, displayName(), 590), 300, 216);
+
+    const title = funTitle();
+    ctx.font = '900 38px ' + FONT;
+    const tw = ctx.measureText('★ ' + title).width;
+    rr(ctx, 300, 246, tw + 48, 64, 32);
+    ctx.fillStyle = C.coral;
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText('★ ' + title, 324, 291);
+    ctx.fillStyle = C.muted;
+    ctx.font = '700 24px ' + FONT;
+    ctx.fillText(fitText(ctx, g.stats.replace('{n}', String(state.decoyHits)), 1040 - (tw + 372)), tw + 372, 288);
+
+    // stamp
+    ctx.save();
+    ctx.translate(1018, 168);
+    ctx.rotate(-0.2);
+    ctx.strokeStyle = C.coral;
+    ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(0, 0, 78, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, 0, 66, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = C.coral;
+    ctx.textAlign = 'center';
+    ctx.font = '900 50px ' + FONT;
+    ctx.fillText('6/6', 0, 14);
+    ctx.font = '800 17px ' + FONT;
+    spacing(ctx, 3);
+    ctx.fillText('LEARN ORCA', 0, -30);
+    ctx.fillText('PASS', 0, 44);
+    spacing(ctx, 0);
+    ctx.restore();
+
+    // six badge chips, 3 x 2
+    const badgeW = 320;
+    const badgeH = 132;
+    for (let i = 0; i < N; i++) {
+      const x = 96 + (i % 3) * (badgeW + 24);
+      const y = 368 + Math.floor(i / 3) * (badgeH + 22);
+      rr(ctx, x, y, badgeW, badgeH, 22);
+      ctx.fillStyle = '#fffdf7';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = C.line;
+      ctx.stroke();
+      ctx.fillStyle = i % 2 ? C.teal : C.gold;
+      ctx.beginPath(); ctx.arc(x + 58, y + 66, 34, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fffaf0';
+      ctx.save();
+      ctx.translate(x + 58, y + 66);
+      ctx.scale(1.5, 1.5);
+      ctx.translate(-8, -8);
+      ctx.fill(new Path2D('m8 1.8 1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6L8 1.8Z'));
+      ctx.restore();
+      ctx.textAlign = 'left';
+      ctx.fillStyle = C.teal;
+      ctx.font = '800 19px ' + FONT;
+      ctx.fillText('Lv.' + (i + 1) + '  ✓', x + 108, y + 42);
+      ctx.fillStyle = C.ink;
+      ctx.font = '900 29px ' + FONT;
+      ctx.fillText(fitText(ctx, g.badges[i], badgeW - 124), x + 108, y + 82);
+      ctx.fillStyle = C.muted;
+      ctx.font = '600 18px ' + MONO;
+      ctx.fillText(fitText(ctx, g.terms[i], badgeW - 124), x + 108, y + 112);
+    }
+
+    // footer
+    ctx.strokeStyle = C.line;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(96, 724); ctx.lineTo(W - 96, 724); ctx.stroke();
+    ctx.textAlign = 'left';
+    ctx.fillStyle = C.ink;
+    ctx.font = '900 30px ' + FONT;
+    ctx.fillText(g.cardFoot, 96, 782);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = C.teal;
+    ctx.font = '800 28px ' + FONT;
+    ctx.fillText(shareUrl().replace(/^https?:\/\//, '').replace(/\/$/, ''), W - 96, 782);
+    ctx.fillStyle = C.muted;
+    ctx.font = '600 19px ' + FONT;
+    ctx.fillText('github.com/stablyai/orca  ·  github.com/Pr1p/learn-orca', W - 96, 816);
+    ctx.restore();
+  }
+
+  function setShareHint(text) {
+    const hint = el('shareHint');
+    if (hint) hint.textContent = text;
+  }
+
+  function copyText(text) {
+    function fallback() {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none;';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+      } catch (error) {
+        return false;
+      }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }, fallback);
+      }
+    } catch (error) {
+      // clipboard API blocked by the sandbox
+    }
+    return Promise.resolve(fallback());
+  }
+
+  let toastTimer = 0;
+  function showToast(msg) {
+    let t = el('toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'toast';
+      t.className = 'toast';
+      t.setAttribute('role', 'status');
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+
+  function savePng() {
+    const g = L().grad;
+    const canvas = el('shareCanvas');
+    if (!canvas) return;
+    drawShareCard(canvas);
+    let url;
+    try {
+      url = canvas.toDataURL('image/png');
+    } catch (error) {
+      setShareHint(g.saveHint);
+      return;
+    }
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'learn-orca-graduate.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setShareHint(inOrca ? g.saved + ' · ' + g.saveHint : g.saved);
+  }
+
+  function copyShare() {
+    const g = L().grad;
+    const text = g.shareText.replace('{title}', funTitle()) + '\n' + shareUrl();
+    copyText(text).then(function (ok) {
+      const btn = el('copyShareBtn');
+      if (ok) {
+        if (btn) {
+          btn.classList.add('is-done');
+          btn.querySelector('span').textContent = g.copied;
+        }
+        setShareHint('');
+      } else {
+        setShareHint(text);
+      }
+    });
+  }
+
+  // ---------------------------------------------------------------- cheat sheet
 
   function renderCheat() {
     const main = el('main');
@@ -1096,11 +1972,18 @@
     main.innerHTML = '<section class="cheat">' +
       '<div class="cheat-head"><h2>' + c.title + '</h2><p>' + c.sub + '</p></div>' +
       '<div class="cheat-grid">' +
-      c.items.map(function (it, idx) {
-        return '<article class="cheat-card tone-' + (idx % 4) + '">' +
-          '<div class="cheat-top"><code class="cheat-term">' + it.term + '</code><h3>' + it.human + '</h3></div>' +
+      c.items.map(function (it, i) {
+        const unlocked = isUnlocked(i);
+        const status = state.completed[i] ? 'done' : unlocked ? 'open' : 'locked';
+        return '<article class="cheat-card tone-' + (i % 4) + '">' +
+          '<div class="cheat-diagram">' + cheatDiagram(QUESTS[i].id) + '</div>' +
+          '<div class="cheat-top"><span class="lv-tag">Lv.' + (i + 1) + '</span><h3>' + it.human + '</h3><span class="status-pill ' + status + '">' + c[status] + '</span></div>' +
+          '<div class="cheat-terms">' + it.terms.map(function (t) { return '<code class="cheat-term">' + t + '</code>'; }).join('') + '</div>' +
           '<p class="cheat-desc">' + it.desc + '</p>' +
           '<p class="cheat-where"><span class="where-label">' + c.where + '</span>' + it.where + '</p>' +
+          '<button type="button" class="btn practice-btn" data-action="practice" data-quest="' + i + '"' + (unlocked ? '' : ' disabled') + '>' +
+            (unlocked ? c.practice + ' <span aria-hidden="true">→</span>' : c.locked) +
+          '</button>' +
           '</article>';
       }).join('') +
       '</div></section>';
@@ -1114,14 +1997,22 @@
       const map = { idle: '18%', chaos: '99%', drain: '99%', fix: '8%' };
       pct.textContent = map[phase] || '18%';
     }
+    const draft = el('draftPct');
+    if (draft) {
+      const map = { idle: '40%', chaos: '62%', reset: '0%', fix: '100%' };
+      draft.textContent = map[phase] || '40%';
+    }
     syncDock();
   }
 
   function syncDock() {
-    const btn = el('approveBtn');
-    if (!btn) return;
-    const active = state.view === 2 && state.qs[2] && state.qs[2].phase === 'awaiting';
-    btn.disabled = !active;
+    const i = state.view;
+    const qs = typeof i === 'number' ? state.qs[i] : null;
+    const awaiting = !!qs && qs.phase === 'awaiting';
+    ['approveBtn', 'phoneApproveBtn'].forEach(function (id) {
+      const btn = el(id);
+      if (btn) btn.disabled = !awaiting;
+    });
   }
 
   function setPhase(phase, mood) {
@@ -1173,98 +2064,105 @@
   function chooseCard(which) {
     const i = state.view;
     if (typeof i !== 'number') return;
+    const q = QUESTS[i];
     const qs = state.qs[i];
     if (!qs || qs.beat !== 2 || qs.busy) return;
+    const alive = function () { return state.qs[i] === qs; };
+    const rerender = function () {
+      if (state.view === i && state.tab === 'quests') renderBeat();
+    };
+    qs.busy = true;
+    qs.feedback = null;
 
     if (which === 'decoy') {
-      qs.busy = true;
-      qs.feedback = null;
-      if (i === 0) {
+      // Practice runs on cleared quests do not change the share-card title.
+      if (!state.completed[i]) {
+        state.decoyHits += 1;
+        saveProgress();
+      }
+      if (q.decoy === 'calm') {
         setPhase('calm', 'working');
         setCaption('calmCap');
         renderBeat();
         schedule(function () {
-          if (state.qs[i] !== qs) return;
+          if (!alive()) return;
           setPhase('chaos', 'dizzy');
           setCaption('decoyFail');
-          qs.feedback = { tone: 'bad', key: 'decoyFail', choice: 'decoy' };
+          qs.feedback = { key: 'decoyFail', choice: 'decoy' };
           qs.busy = false;
-          if (state.view === i && state.tab === 'quests') renderBeat();
+          rerender();
         }, 950);
       } else {
-        if (i === 1) {
-          setPhase('drain', 'tired');
-        } else {
-          setPhase('danger', 'dizzy');
-        }
+        setPhase(q.decoy.phase, q.decoy.mood);
         setCaption('decoyCap');
-        qs.feedback = { tone: 'bad', key: 'decoyCap', choice: 'decoy' };
+        qs.feedback = { key: 'decoyCap', choice: 'decoy' };
         renderBeat();
         schedule(function () {
-          if (state.qs[i] !== qs) return;
+          if (!alive()) return;
           qs.busy = false;
-          if (state.view === i && state.tab === 'quests') renderBeat();
-        }, i === 1 ? 1300 : 1200);
+          rerender();
+        }, q.decoy.ms);
       }
       return;
     }
 
-    // correct card
-    qs.busy = true;
-    qs.feedback = null;
-    if (i === 0) {
-      setPhase('fix', 'happy');
-      setCaption('fixCap');
-      renderBeat();
-      schedule(function () {
-        if (state.qs[i] !== qs) return;
-        completeQuest(0);
-      }, 2400);
-    } else if (i === 1) {
-      setPhase('fix', 'happy');
-      setCaption('fixCap');
-      renderBeat();
-      schedule(function () {
-        if (state.qs[i] !== qs) return;
-        completeQuest(1);
-      }, 2700);
-    } else {
+    if (q.fix === 'needs') {
       setPhase('sleep', 'sleep');
       setCaption('sleepCap');
       renderBeat();
       schedule(function () {
-        if (state.qs[2] !== qs) return;
+        if (!alive()) return;
         setPhase('waking', 'working');
         setCaption('wakeCap');
       }, 1300);
       schedule(function () {
-        if (state.qs[2] !== qs) return;
+        if (!alive()) return;
         setPhase('awaiting', 'working');
         setCaption('needsCap');
       }, 2600);
+    } else if (q.fix === 'phone') {
+      setPhase('pairing', 'working');
+      setCaption('pairCap');
+      renderBeat();
+      schedule(function () {
+        if (!alive()) return;
+        setPhase('awaiting', 'working');
+        setCaption('phoneCap');
+      }, 1700);
+    } else {
+      setPhase('fix', 'happy');
+      setCaption('fixCap');
+      renderBeat();
+      schedule(function () {
+        if (!alive()) return;
+        completeQuest(i);
+      }, q.fixMs);
     }
   }
 
-  function approveNeeds() {
-    if (state.view !== 2) return;
-    const qs = state.qs[2];
-    if (!qs || !qs.busy || qs.phase !== 'awaiting') return;
+  function approve(kind) {
+    const i = state.view;
+    if (typeof i !== 'number') return;
+    const q = QUESTS[i];
+    const qs = state.qs[i];
+    if (q.fix !== kind || !qs || !qs.busy || qs.phase !== 'awaiting') return;
     setPhase('approved', 'happy');
     setCaption('approvedCap');
     schedule(function () {
-      if (state.qs[2] !== qs) return;
-      completeQuest(2);
-    }, 2400);
+      if (state.qs[i] !== qs) return;
+      completeQuest(i);
+    }, kind === 'phone' ? 2300 : 2400);
   }
 
   function completeQuest(i) {
+    const q = QUESTS[i];
     const qs = state.qs[i];
     if (!qs) return;
     qs.beat = 3;
     qs.busy = false;
     qs.feedback = null;
     qs.mood = 'happy';
-    if (i === 0 || i === 1) qs.phase = 'fix';
+    if (!q.fix) qs.phase = 'fix';
     state.completed[i] = true;
     saveProgress();
     if (state.view === i && state.tab === 'quests') {
@@ -1279,6 +2177,24 @@
     }
   }
 
+  // Leaving a quest mid-animation resets it so it never sticks in a busy state.
+  function leaveCurrent() {
+    clearTimers();
+    const i = state.view;
+    if (typeof i !== 'number') return;
+    const qs = state.qs[i];
+    if (qs && qs.busy) state.qs[i] = state.completed[i] ? doneQuest(QUESTS[i]) : freshQuest();
+  }
+
+  function goTo(view) {
+    leaveCurrent();
+    state.view = view;
+    state.tab = 'quests';
+    renderTabs();
+    renderQuestsView();
+    scrollTop();
+  }
+
   function replayQuest() {
     const i = state.view;
     if (typeof i !== 'number') return;
@@ -1287,31 +2203,25 @@
     renderQuestsView();
   }
 
+  function practiceQuest(i) {
+    if (!(i >= 0 && i < N) || !isUnlocked(i)) return;
+    leaveCurrent();
+    state.qs[i] = freshQuest();
+    goTo(i);
+  }
+
   function replayAll() {
-    clearTimers();
-    state.completed = [false, false, false];
-    state.qs = [freshQuest(), freshQuest(), freshQuest()];
-    state.view = 0;
-    state.tab = 'quests';
+    leaveCurrent();
+    state.completed = QUESTS.map(function () { return false; });
+    state.qs = QUESTS.map(freshQuest);
+    state.decoyHits = 0;
     saveProgress();
-    renderTabs();
-    renderQuestsView();
-    scrollTop();
+    goTo(0);
   }
 
   function nextQuest() {
     const i = state.view;
-    if (typeof i !== 'number' || i >= 2) {
-      state.view = 'grad';
-      state.tab = 'quests';
-      renderTabs();
-      renderQuestsView();
-      scrollTop();
-      return;
-    }
-    state.view = i + 1;
-    renderQuestsView();
-    scrollTop();
+    goTo(typeof i !== 'number' || i >= N - 1 ? 'grad' : i + 1);
   }
 
   function scrollTop() {
@@ -1356,24 +2266,12 @@
     if (action === 'chip') {
       const q = actionEl.dataset.quest;
       if (q === 'grad') {
-        if (state.completed.every(Boolean)) {
-          state.view = 'grad';
-          renderQuestsView();
-          scrollTop();
-        }
+        if (state.completed.every(Boolean) && state.view !== 'grad') goTo('grad');
         return;
       }
       const idx = Number(q);
-      if (idx === state.view) return;
-      if (idx > 0 && !state.completed[idx - 1]) return;
-      if (typeof state.view === 'number') {
-        const prev = state.qs[state.view];
-        if (prev.busy && !state.completed[state.view]) state.qs[state.view] = freshQuest();
-      }
-      clearTimers();
-      state.view = idx;
-      renderQuestsView();
-      scrollTop();
+      if (idx === state.view || !isUnlocked(idx)) return;
+      goTo(idx);
     } else if (action === 'replay') {
       replayQuest();
     } else if (action === 'beat1') {
@@ -1383,12 +2281,35 @@
     } else if (action === 'next') {
       nextQuest();
     } else if (action === 'approve') {
-      approveNeeds();
+      approve('needs');
+    } else if (action === 'approve-phone') {
+      approve('phone');
+    } else if (action === 'practice') {
+      practiceQuest(Number(actionEl.dataset.quest));
+    } else if (action === 'save-png') {
+      savePng();
+    } else if (action === 'copy-share') {
+      copyShare();
+    } else if (action === 'star') {
+      // Sandboxed panels may block new windows; hand over the link as well.
+      if (inOrca) {
+        const href = actionEl.getAttribute('href');
+        copyText(href).then(function (ok) {
+          showToast(ok ? L().ui.linkCopied : href);
+        });
+      }
     } else if (action === 'grad-replay') {
       replayAll();
     } else if (action === 'grad-cheat') {
       setTab('cheat');
     }
+  });
+
+  document.addEventListener('input', function (event) {
+    if (event.target.id !== 'nickInput') return;
+    state.nickname = chars(event.target.value).slice(0, 24).join('');
+    saveProgress();
+    drawShareCard(el('shareCanvas'));
   });
 
   const langBtn = el('langBtn');
