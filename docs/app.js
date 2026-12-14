@@ -240,13 +240,16 @@
         open: '待挑战',
         locked: '未解锁',
         practice: '去练这关',
+        zoom: '点击看位置',
+        zoomAria: '放大看位置',
+        close: '关闭',
         items: [
-          { terms: ['Chat UI', 'Model & Quota'], human: '聊天界面 + 切模型看额度', desc: '像聊天一样下指令；额度快用完就原地换模型或换号，上下文不丢。', where: '主聊天窗和顶部的模型 / 额度切换处' },
-          { terms: ['Worktree'], human: '独立桌面', desc: '每个并行任务独占一张桌面，互不覆盖、绝不串台。', where: '同时让多个助手并行干活时' },
-          { terms: ['SOUL.md', 'MEMORY.md', 'Items'], human: '岗位手册 + 一页索引 + 任务白板', desc: '长期规矩写进手册，偏好留一页索引，临时任务只在白板放指针。', where: '助手的设定文件和任务白板' },
-          { terms: ['Bot', 'Worker', 'Agent Mail'], human: '常驻管家 + 后台帮手 + 派活信封', desc: '你只跟一个管家说话，重活装信封派给后台帮手，完工自动回执。', where: '编排面板和助手之间的消息里' },
-          { terms: ['Automations', 'Needs you', 'NO_REPLY'], human: '定时闹钟 + 等你拍板 + 没事闭嘴', desc: '到点自己醒，高危动作挂卡等你点头不卡队列，没新情况就安静退场。', where: '定时任务设置和侧边栏的拍板提示' },
-          { terms: ['Orca Mobile', 'E2EE'], human: '手机遥控 + 端到端加密', desc: '扫码把手机和电脑配对，在外面也能点拍板，中继看不见内容。', where: '手机 App 和桌面端的配对入口' }
+          { terms: ['Chat UI', 'Model & Quota'], human: '聊天界面 + 切模型看额度', desc: '像聊天一样下指令；额度快用完就原地换模型或换号，上下文不丢。', where: '主窗口顶部的 Chat 切换和模型 / 额度胶囊', steps: ['看主窗口顶部：点「Chat」切到聊天界面，告别黑框终端。', '旁边的模型 / 额度胶囊显示当前模型和剩余额度，快见底就点它换模型或换号。'] },
+          { terms: ['Worktree'], human: '独立桌面', desc: '每个并行任务独占一张桌面，互不覆盖、绝不串台。', where: '左侧栏项目下面的 Worktree 行', steps: ['左侧栏的项目下面，每个并行任务各占一行，这一行就是它自己的桌面。', '每行右边的小圆点是它自己的状态灯，一个在忙一个完工，互不影响。'] },
+          { terms: ['SOUL.md', 'MEMORY.md', 'Items'], human: '岗位手册 + 一页索引 + 任务白板', desc: '长期规矩写进手册，偏好留一页索引，临时任务只在白板放指针。', where: '助手主页的 SOUL.md / MEMORY.md 和 Items 列', steps: ['打开助手主页，顶部就是 SOUL.md（岗位手册）和 MEMORY.md（一页索引）。', '右边的 Items 列是任务白板，临时的活只在这里放一张卡。'] },
+          { terms: ['Bot', 'Worker', 'Agent Mail'], human: '常驻管家 + 后台帮手 + 派活信封', desc: '你只跟一个管家说话，重活装信封派给后台帮手，完工自动回执。', where: '左侧栏 Bots 和挂在下面的 Worker', steps: ['左侧栏 Bots 里的常驻管家，就是你平时聊天的那一个。', '它下面挂着后台 Worker，派活和回执都装在 Agent Mail 信封里来回走。'] },
+          { terms: ['Automations', 'Needs you', 'NO_REPLY'], human: '定时闹钟 + 等你拍板 + 没事闭嘴', desc: '到点自己醒，高危动作挂卡等你点头不卡队列，没新情况就安静退场。', where: '左侧栏 Automations 和琥珀色 Needs you 卡', steps: ['左侧栏 Automations 里是定时任务：几点醒、多久跟进一次，都在这一行。', '需要你点头时会冒出琥珀色的 Needs you 卡，其余没事的任务安静不出声。'] },
+          { terms: ['Orca Mobile', 'E2EE'], human: '手机遥控 + 端到端加密', desc: '扫码把手机和电脑配对，在外面也能点拍板，中继看不见内容。', where: '桌面端右上角的配对图标 + 手机 App', steps: ['点桌面端右上角的配对图标，弹出一张二维码。', '用手机上的 Orca Mobile 扫一下就配好了，中继全程加密，看不见内容。'] }
         ]
       },
       grad: {
@@ -513,13 +516,16 @@
         open: 'Ready',
         locked: 'Locked',
         practice: 'Practice',
+        zoom: 'Zoom',
+        zoomAria: 'Zoom in on where it lives in Orca',
+        close: 'Close',
         items: [
-          { terms: ['Chat UI', 'Model & Quota'], human: 'Chat window + model and quota swap', desc: 'Give instructions like a chat. When quota runs low, swap model or account in place without losing context.', where: 'The main chat and the model / quota switcher' },
-          { terms: ['Worktree'], human: 'A desk of its own', desc: 'Each parallel task gets its own desk, so nothing overwrites or mixes.', where: 'When several helpers work at once' },
-          { terms: ['SOUL.md', 'MEMORY.md', 'Items'], human: 'Handbook + one-page index + task board', desc: 'Long-term rules go in the handbook, preferences in a one-page index, one-off tasks as pointers on the board.', where: 'A helper’s setup files and task board' },
-          { terms: ['Bot', 'Worker', 'Agent Mail'], human: 'Resident captain + background crew + job envelopes', desc: 'You talk to one captain. Heavy jobs go out by envelope to background helpers and come back with receipts.', where: 'The orchestration panel and messages between helpers' },
-          { terms: ['Automations', 'Needs you', 'NO_REPLY'], human: 'Alarm clock + approval card + quiet exit', desc: 'Wakes on schedule, pauses risky steps for your yes without blocking the queue, and bows out quietly when idle.', where: 'Scheduled tasks and the sidebar approval prompts' },
-          { terms: ['Orca Mobile', 'E2EE'], human: 'Phone remote + end-to-end encryption', desc: 'Pair your phone with one scan and approve from anywhere. The relay cannot read your content.', where: 'The mobile app and the desktop pairing screen' }
+          { terms: ['Chat UI', 'Model & Quota'], human: 'Chat window + model and quota swap', desc: 'Give instructions like a chat. When quota runs low, swap model or account in place without losing context.', where: 'The Chat switch and model / quota pill at the top', steps: ['Look at the top of the main window and pick "Chat" to leave the black terminal behind.', 'The model / quota pill next to it shows the current model and what is left. Running low? Click it to swap model or account.'] },
+          { terms: ['Worktree'], human: 'A desk of its own', desc: 'Each parallel task gets its own desk, so nothing overwrites or mixes.', where: 'Worktree rows under your project in the left sidebar', steps: ['In the left sidebar, every parallel task gets its own row under your project. That row is its own desk.', 'The dot on each row is its own status light. One can be busy while the other is already done.'] },
+          { terms: ['SOUL.md', 'MEMORY.md', 'Items'], human: 'Handbook + one-page index + task board', desc: 'Long-term rules go in the handbook, preferences in a one-page index, one-off tasks as pointers on the board.', where: 'SOUL.md / MEMORY.md and the Items column on a helper home', steps: ['Open the helper home. SOUL.md (the handbook) and MEMORY.md (the one-page index) sit right at the top.', 'The Items column on the right is the task board. One-off jobs live there as cards.'] },
+          { terms: ['Bot', 'Worker', 'Agent Mail'], human: 'Resident captain + background crew + job envelopes', desc: 'You talk to one captain. Heavy jobs go out by envelope to background helpers and come back with receipts.', where: 'Bots in the left sidebar and the Workers under them', steps: ['The resident Bot under Bots in the left sidebar is the one you chat with.', 'Background Workers hang underneath it. Jobs and receipts travel back and forth as Agent Mail.'] },
+          { terms: ['Automations', 'Needs you', 'NO_REPLY'], human: 'Alarm clock + approval card + quiet exit', desc: 'Wakes on schedule, pauses risky steps for your yes without blocking the queue, and bows out quietly when idle.', where: 'Automations in the left sidebar and the amber Needs you card', steps: ['Automations in the left sidebar hold the schedules: when to wake and how often to follow up.', 'When a step needs your yes, an amber Needs you card shows up. Tasks with nothing new stay quiet.'] },
+          { terms: ['Orca Mobile', 'E2EE'], human: 'Phone remote + end-to-end encryption', desc: 'Pair your phone with one scan and approve from anywhere. The relay cannot read your content.', where: 'The pairing icon at the top right, plus the phone app', steps: ['Click the pairing icon in the top-right corner of the desktop app to show a QR code.', 'Scan it with Orca Mobile on your phone. The relay is end-to-end encrypted and cannot read anything.'] }
         ]
       },
       grad: {
@@ -771,6 +777,8 @@
       download: '<path d="M8 2v8M4.8 7 8 10.2 11.2 7M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
       copy: '<rect x="5" y="5" width="8.5" height="9" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 10.5V3a1 1 0 0 1 1-1h6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
       star: '<path d="m8 2.2 1.75 3.55 3.9.57-2.83 2.76.67 3.89L8 11.13l-3.49 1.84.67-3.89-2.83-2.76 3.9-.57L8 2.2Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>',
+      zoom: '<circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.3 10.3 3.6 3.6M5.1 7h3.8M7 5.1v3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+      close: '<path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
       moon: '<path d="M12.8 10.2A5.8 5.8 0 0 1 5.8 3.2a5.9 5.9 0 1 0 7 7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
       sun: '<circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'
     };
@@ -1371,6 +1379,187 @@
       '<path d="M204 54h12l3 10h-18Z" class="md-ink"/>' +
       '<text x="210" y="82" text-anchor="middle" class="md-txt">PC</text>' +
       '</svg>';
+  }
+
+  // ---------------------------------------------------------------- cheat sheet "where in Orca" locator maps
+
+  // One 260x145 wireframe of the Orca desktop window (sidebar, chat, cards pane).
+  // Each quest swaps a few panes and rings the zone to look at; numbered pins
+  // only appear in the zoomed dialog. pins: [pinX, pinY, targetX, targetY].
+  const LOCATOR = {
+    chat: { rings: [[69, 16.5, 40, 10], [132, 16.5, 57, 10]], beacon: [176, 21.5], pins: [[88, 36, 88, 26.5], [160, 36, 160, 26.5]] },
+    q1: { rings: [[3, 34, 62, 19]], beacon: [60, 39], pins: [[78, 38, 65, 39], [78, 54, 61, 48]] },
+    q2: { rings: [[70, 39.5, 88, 13], [193, 17, 64, 82]], beacon: [113, 46], pins: [[113, 62, 113, 52.5], [225, 106, 225, 99]] },
+    fleet: { rings: [[3, 63, 62, 19.5]], beacon: [9, 68], pins: [[78, 66, 65, 68], [78, 80, 65, 77]] },
+    q3: { rings: [[3, 86, 62, 28], [193, 48, 64, 22]], beacon: [252, 52], pins: [[78, 100, 65, 100], [184, 59, 193, 59]] },
+    mobile: { rings: [[219.5, 2.5, 14, 11], [94, 26, 96, 92]], beacon: [226.5, 8], pins: [[210, 8, 219.5, 8], [94, 26, 94, 26]] }
+  };
+
+  function locatorSvg(i, big) {
+    const id = QUESTS[i].id;
+    const spec = LOCATOR[id];
+    const T = function (x, y, str, cls, mid) {
+      return '<text x="' + x + '" y="' + y + '" class="' + (cls || 'lw-t') + '"' + (mid ? ' text-anchor="middle"' : '') + '>' + str + '</text>';
+    };
+    const R = function (x, y, w, h, rx, cls) {
+      return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + rx + '" class="' + cls + '"/>';
+    };
+    const card = function (y, title, dot, extra) {
+      return '<g' + (extra ? ' class="' + extra + '"' : '') + '>' + R(195, y, 60, 18, 3.5, 'lw-card') +
+        '<circle cx="200" cy="' + (y + 5.5) + '" r="1.5" class="' + dot + '"/>' + T(204, y + 7.2, title, 'lw-t xs b') +
+        R(199, y + 11, 44, 2.4, 1.2, 'lw-line') + '</g>';
+    };
+    let out = '<svg viewBox="0 0 260 145" class="loc-map"' +
+      (big ? ' role="img" aria-label="' + L().cheat.items[i].where + '"' : ' aria-hidden="true"') + '>';
+
+    // window, title bar, pairing + settings controls (top right)
+    out += R(1, 1, 258, 143, 8, 'lw-win') +
+      '<path d="M1 15V9a8 8 0 0 1 8-8h242a8 8 0 0 1 8 8v6Z" class="lw-bar"/>' +
+      '<circle cx="9" cy="8" r="2" class="lw-dot d1"/><circle cx="16" cy="8" r="2" class="lw-dot d2"/><circle cx="23" cy="8" r="2" class="lw-dot d3"/>' +
+      T(130, 10, 'Orca', 'lw-title', true) +
+      R(222, 3.5, 9, 9, 1.6, 'lw-ico') + R(223.8, 5.3, 2.4, 2.4, 0.4, 'lw-ink') + R(226.8, 5.3, 2.4, 2.4, 0.4, 'lw-ink') +
+      R(223.8, 8.3, 2.4, 2.4, 0.4, 'lw-ink') + R(227.4, 8.9, 1.4, 1.4, 0.2, 'lw-ink') +
+      '<circle cx="246" cy="8" r="3.2" class="lw-ico"/><circle cx="246" cy="8" r="1.1" class="lw-ink"/>';
+
+    // left sidebar: projects / worktrees, bots, automations
+    out += '<path d="M1 15h65v129H9a8 8 0 0 1-8-8Z" class="lw-side"/>' +
+      '<path d="M1 15h258M66 15v129M191 15v129M66 27h125" class="lw-sep"/>' +
+      T(6, 23, 'PROJECTS', 'lw-h') +
+      '<path d="M6 26.8h2.8l1 1H14v4H6Z" class="lw-ico"/>' + T(17, 31, 'team-docs', 'lw-t b') +
+      '<path d="M9 33.5V48M9 39h2.5M9 48h2.5" class="lw-tree"/>' +
+      T(13, 40.7, 'weekly-report') + '<circle cx="60" cy="39" r="1.7" class="lw-ok"/>' +
+      T(13, 49.7, 'event-plan') + '<circle cx="60" cy="48" r="1.7" class="lw-busy"/>' +
+      T(6, 61, 'BOTS', 'lw-h') +
+      '<circle cx="8.5" cy="68" r="2.4" class="lw-ink"/>' + T(13, 69.7, 'Home', 'lw-t b') +
+      '<path d="M8.5 70.5V77h3" class="lw-tree"/>' + T(13, 78.7, 'Worker') +
+      (id === 'fleet' ? R(36, 74, 27, 6.4, 3.2, 'lw-file') + T(49.5, 78.4, 'Agent Mail', 'lw-t xs b', true) : '') +
+      T(6, 92, 'AUTOMATIONS', 'lw-h') +
+      '<circle cx="8" cy="99" r="2.2" class="lw-ico"/><path d="M8 97.6V99l1 .7" class="lw-ico"/>' + T(13, 100.7, 'Daily 09:00') +
+      '<path d="M6 108h4M8.4 106.4 10 108l-1.6 1.6" class="lw-ico"/>' + T(13, 109.7, 'Follow-up') +
+      '<circle cx="9" cy="135" r="3" class="lw-bub"/>' + T(15, 136.7, 'You', 'lw-t mu');
+
+    // center top bar: Chat / CLI switch + model & quota pill
+    out += R(71, 18, 36, 7, 3.5, 'lw-seg') + R(71.6, 18.6, 18, 5.8, 2.9, 'lw-on') +
+      T(80.6, 22.9, 'Chat', 'lw-t xs on', true) + T(98.3, 22.9, 'CLI', 'lw-t xs mu', true) +
+      R(134, 18, 53, 7, 3.5, 'lw-pill') + '<circle cx="138.4" cy="21.5" r="1.5" class="lw-ok"/>' +
+      T(141.5, 22.9, 'Model B', 'lw-t xs b') + R(167, 20, 16, 3, 1.5, 'lw-track') + R(167, 20, 10, 3, 1.5, 'lw-ok');
+
+    // center body
+    if (id === 'q2') {
+      out += T(72, 36, 'Bot Home', 'lw-t b lg') +
+        R(72, 42, 34, 9, 4.5, 'lw-file') + T(89, 48, 'SOUL.md', 'lw-t xs b', true) +
+        R(109, 42, 46, 9, 4.5, 'lw-file') + T(132, 48, 'MEMORY.md', 'lw-t xs b', true) +
+        R(72, 59, 100, 2.6, 1.3, 'lw-line') + R(72, 65, 84, 2.6, 1.3, 'lw-line') +
+        R(72, 71, 92, 2.6, 1.3, 'lw-line') + R(72, 81, 60, 2.6, 1.3, 'lw-line');
+    } else {
+      out += R(128, 33, 58, 11, 5, 'lw-me') + R(133, 37.3, 44, 2.4, 1.2, 'lw-line') +
+        R(71, 49, 82, 18, 5, 'lw-bub') + R(76, 54, 66, 2.4, 1.2, 'lw-line') + R(76, 59.5, 50, 2.4, 1.2, 'lw-line') +
+        R(140, 72, 46, 11, 5, 'lw-me') + R(145, 76.3, 32, 2.4, 1.2, 'lw-line');
+      out += id === 'fleet'
+        ? R(71, 88, 82, 12, 6, 'lw-file') + '<path d="M76 91.5h6v5h-6Zm0 0 3 2.4 3-2.4" class="lw-ico"/>' + T(85, 95.6, 'Agent Mail → Worker', 'lw-t xs b')
+        : R(71, 88, 70, 14, 5, 'lw-bub') + R(76, 92.5, 54, 2.4, 1.2, 'lw-line') + R(76, 97, 36, 2.4, 1.2, 'lw-line');
+    }
+
+    // composer with its own model pill
+    out += R(71, 116, 116, 22, 5, 'lw-comp') + R(76, 121, 46, 2.6, 1.3, 'lw-line') +
+      R(76, 129, 28, 6, 3, 'lw-pill') + '<circle cx="79" cy="132" r="1.2" class="lw-ok"/>' + T(82, 133.4, 'Model B', 'lw-t xs') +
+      '<circle cx="180" cy="131" r="4" class="lw-on"/><path d="M178.2 131h3.6M180.4 129.6l1.4 1.4-1.4 1.4" class="lw-send"/>';
+
+    // right pane: cards, or the Items board on the helper home
+    if (id === 'q2') {
+      out += T(196, 23, 'ITEMS', 'lw-h');
+      [['Draft weekly', 'n1'], ['Book venue', 'n2'], ['Send recap', 'n3']].forEach(function (it, k) {
+        const y = 28 + k * 19;
+        out += R(195, y, 60, 16, 3, 'lw-card') + R(195, y, 3, 16, 1.5, 'lw-stripe ' + it[1]) +
+          T(201, y + 6.5, it[0], 'lw-t xs b') + R(201, y + 10, 36, 2.2, 1.1, 'lw-line');
+      });
+      out += R(195, 85, 60, 10, 3, 'lw-dashbox') + T(225, 91.6, '+', 'lw-t mu', true);
+    } else if (id === 'q3') {
+      out += T(196, 23, 'CARDS', 'lw-h') +
+        '<g class="lw-quiet">' + R(195, 28, 60, 18, 3.5, 'lw-card') + '<circle cx="200" cy="33.5" r="1.5" class="lw-ok"/>' +
+        T(204, 35.2, 'Daily check', 'lw-t xs b') + T(199, 42.4, 'NO_REPLY', 'lw-t xs mu') + '</g>' +
+        R(195, 50, 60, 18, 3.5, 'lw-needs') + '<circle cx="200" cy="55.5" r="1.5" class="lw-warn-dot"/>' +
+        T(204, 57.2, 'Needs you', 'lw-t xs b warn') + T(199, 64.2, 'Send notice', 'lw-t xs') +
+        R(236, 59.5, 15, 6, 3, 'lw-on') + T(243.5, 63.6, 'OK', 'lw-t xs on', true) +
+        card(72, 'Weekly report', 'lw-ok', 'lw-quiet');
+    } else {
+      out += T(196, 23, 'CARDS', 'lw-h') + card(28, 'Weekly report', 'lw-ok') + card(50, 'Event plan', 'lw-busy') + card(72, 'Daily check', 'lw-ok');
+    }
+
+    // pairing sheet opened from the top-right icon
+    if (id === 'mobile') {
+      out += '<path d="M66 15h193v121a8 8 0 0 1-8 8H66Z" class="lw-scrim"/>' +
+        R(97, 29, 90, 86, 6, 'lw-sheet') + T(103, 38, 'Pair Orca Mobile', 'lw-t b') +
+        R(103, 43, 30, 30, 2, 'lw-qrbg');
+      [[103, 43], [124, 43], [103, 64]].forEach(function (f) {
+        out += R(f[0] + 1, f[1] + 1, 7, 7, 1, 'lw-qrf') + R(f[0] + 3, f[1] + 3, 3, 3, 0.5, 'lw-qr');
+      });
+      [[113, 45], [117, 47], [113, 50], [119, 52], [115, 54], [111, 57], [117, 57], [121, 59], [125, 55], [129, 56],
+        [113, 62], [117, 64], [121, 66], [125, 62], [129, 66], [125, 70], [119, 70], [113, 69]].forEach(function (m) {
+        out += R(m[0], m[1], 2.2, 2.2, 0.3, 'lw-qr');
+      });
+      out += '<path d="M136 58h10" class="lw-dash"/>' +
+        R(149, 43, 18, 30, 3, 'lw-phone') + R(151.5, 47, 13, 20, 1.5, 'lw-phone-screen') +
+        '<path d="m154.5 57 2.5 2.5 4.5-5" class="lw-check"/>' + R(155, 69.5, 6, 1.2, 0.6, 'lw-ink') +
+        '<path d="M104.3 83v-1.6a1.7 1.7 0 0 1 3.4 0V83" class="lw-shackle"/>' + R(103, 83, 6, 5, 1, 'lw-lock') +
+        T(112, 87.6, 'End-to-end encrypted', 'lw-t xs b') + T(112, 93.6, 'Relay cannot read it', 'lw-t xs mu') +
+        R(103, 100, 78, 9, 4.5, 'lw-pill') + T(142, 105.8, 'Waiting for scan…', 'lw-t xs mu', true) +
+        '<path d="M226.5 13.5V22q0 7-7 7H187" class="lw-dash"/>';
+    }
+
+    // highlight rings, pulsing beacon, then numbered pins (zoomed view only)
+    spec.rings.forEach(function (r) {
+      out += R(r[0], r[1], r[2], r[3], 3.5, 'lw-ring-glow') + R(r[0], r[1], r[2], r[3], 3.5, 'lw-ring');
+    });
+    out += '<circle cx="' + spec.beacon[0] + '" cy="' + spec.beacon[1] + '" r="2.6" class="lw-pulse"/>' +
+      '<circle cx="' + spec.beacon[0] + '" cy="' + spec.beacon[1] + '" r="1.8" class="lw-beacon"/>';
+    if (big) {
+      spec.pins.forEach(function (pin, k) {
+        out += '<path d="M' + pin[0] + ' ' + pin[1] + 'L' + pin[2] + ' ' + pin[3] + '" class="lw-lead"/>' +
+          '<g class="lw-pin" data-pin="' + (k + 1) + '"><circle cx="' + pin[0] + '" cy="' + pin[1] + '" r="5.2"/>' +
+          '<text x="' + pin[0] + '" y="' + (pin[1] + 2.1) + '" text-anchor="middle">' + (k + 1) + '</text></g>';
+      });
+    }
+    return out + '</svg>';
+  }
+
+  let locReturnFocus = null;
+
+  function openLocator(i) {
+    if (!(i >= 0 && i < N)) return;
+    closeLocator(true);
+    const c = L().cheat;
+    const it = c.items[i];
+    const unlocked = isUnlocked(i);
+    const wrap = document.createElement('div');
+    wrap.className = 'loc-modal';
+    wrap.id = 'locModal';
+    wrap.innerHTML = '<div class="loc-dialog" role="dialog" aria-modal="true" aria-labelledby="locTitle">' +
+      '<div class="loc-head"><div class="loc-head-text"><span class="where-label">' + c.where + '</span>' +
+        '<h2 id="locTitle"><span class="lv-tag">Lv.' + (i + 1) + '</span>' + it.human + '</h2></div>' +
+        '<button type="button" class="loc-close" data-action="loc-close" aria-label="' + c.close + '" title="' + c.close + '">' + icon('close') + '</button></div>' +
+      '<div class="loc-big">' + locatorSvg(i, true) + '</div>' +
+      '<ol class="loc-steps">' + it.steps.map(function (step, k) {
+        return '<li><span class="loc-num" aria-hidden="true">' + (k + 1) + '</span><span>' + step + '</span></li>';
+      }).join('') + '</ol>' +
+      '<div class="loc-foot"><button type="button" class="btn primary loc-practice" data-action="practice" data-quest="' + i + '"' + (unlocked ? '' : ' disabled') + '>' +
+        (unlocked ? c.practice + ' <span aria-hidden="true">→</span>' : c.locked) + '</button></div>' +
+      '</div>';
+    locReturnFocus = document.activeElement;
+    document.body.appendChild(wrap);
+    document.documentElement.classList.add('loc-open');
+    const closeBtn = wrap.querySelector('.loc-close');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeLocator(silent) {
+    const modal = el('locModal');
+    if (!modal) return;
+    modal.remove();
+    document.documentElement.classList.remove('loc-open');
+    const back = locReturnFocus;
+    locReturnFocus = null;
+    if (!silent && back && document.contains(back)) back.focus();
   }
 
   // ---------------------------------------------------------------- chrome & views
@@ -1981,6 +2170,9 @@
           '<div class="cheat-terms">' + it.terms.map(function (t) { return '<code class="cheat-term">' + t + '</code>'; }).join('') + '</div>' +
           '<p class="cheat-desc">' + it.desc + '</p>' +
           '<p class="cheat-where"><span class="where-label">' + c.where + '</span>' + it.where + '</p>' +
+          '<button type="button" class="loc-thumb" data-action="locate" data-quest="' + i + '" aria-haspopup="dialog" aria-label="Lv.' + (i + 1) + ' · ' + c.zoomAria + '">' +
+            locatorSvg(i, false) + '<span class="loc-zoom" aria-hidden="true">' + icon('zoom') + c.zoom + '</span>' +
+          '</button>' +
           '<button type="button" class="btn practice-btn" data-action="practice" data-quest="' + i + '"' + (unlocked ? '' : ' disabled') + '>' +
             (unlocked ? c.practice + ' <span aria-hidden="true">→</span>' : c.locked) +
           '</button>' +
@@ -2204,6 +2396,7 @@
   }
 
   function practiceQuest(i) {
+    closeLocator(true);
     if (!(i >= 0 && i < N) || !isUnlocked(i)) return;
     leaveCurrent();
     state.qs[i] = freshQuest();
@@ -2255,6 +2448,10 @@
   // ---------------------------------------------------------------- events & boot
 
   document.addEventListener('click', function (event) {
+    if (event.target.id === 'locModal') {
+      closeLocator();
+      return;
+    }
     const tabBtn = event.target.closest('[data-tab]');
     if (tabBtn) {
       setTab(tabBtn.dataset.tab);
@@ -2302,6 +2499,32 @@
       replayAll();
     } else if (action === 'grad-cheat') {
       setTab('cheat');
+    } else if (action === 'locate') {
+      openLocator(Number(actionEl.dataset.quest));
+    } else if (action === 'loc-close') {
+      closeLocator();
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    const modal = el('locModal');
+    if (!modal) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeLocator();
+    } else if (event.key === 'Tab') {
+      // Keep focus inside the dialog while it is open.
+      const items = Array.prototype.filter.call(modal.querySelectorAll('button'), function (b) { return !b.disabled; });
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
     }
   });
 
