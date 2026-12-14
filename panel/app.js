@@ -16,7 +16,6 @@
         gradProgress: '毕业证进度',
         gradLeft: '再过 {n} 关解锁可分享的毕业证',
         short: ['开箱', '分桌', '记忆', '组队', '省心', '遥控'],
-        lockedTip: '先过上一关',
         linkCopied: '链接已复制，粘到浏览器里打开就行',
         replay: '重玩本关',
         stepShort: ['翻车', '选牌', '升级'],
@@ -238,7 +237,6 @@
         where: '在 Orca 哪里看得到',
         done: '已掌握',
         open: '待挑战',
-        locked: '未解锁',
         practice: '去练这关',
         zoom: '点击看位置',
         zoomAria: '放大看位置',
@@ -292,7 +290,6 @@
         gradProgress: 'Graduation card',
         gradLeft: '{n} more to unlock your shareable card',
         short: ['Start', 'Desks', 'Memory', 'Crew', 'Quiet', 'Remote'],
-        lockedTip: 'Finish the previous quest first',
         linkCopied: 'Link copied. Paste it into your browser.',
         replay: 'Replay',
         stepShort: ['Break', 'Fix', 'Unlock'],
@@ -514,7 +511,6 @@
         where: 'Where in Orca',
         done: 'Mastered',
         open: 'Ready',
-        locked: 'Locked',
         practice: 'Practice',
         zoom: 'Zoom',
         zoomAria: 'Zoom in on where it lives in Orca',
@@ -633,8 +629,8 @@
     return { beat: 3, phase: q.fix ? 'approved' : 'fix', mood: 'happy', captionKey: q.fix ? 'approvedCap' : 'fixCap', feedback: null, busy: false };
   }
 
-  function isUnlocked(i) {
-    return i === 0 || state.completed[i - 1] || state.completed[i];
+  function isQuestIndex(i) {
+    return Number.isInteger(i) && i >= 0 && i < N;
   }
 
   // Inside Orca, adopt host colors but normalize any token that would be
@@ -1530,7 +1526,6 @@
     closeLocator(true);
     const c = L().cheat;
     const it = c.items[i];
-    const unlocked = isUnlocked(i);
     const wrap = document.createElement('div');
     wrap.className = 'loc-modal';
     wrap.id = 'locModal';
@@ -1542,8 +1537,8 @@
       '<ol class="loc-steps">' + it.steps.map(function (step, k) {
         return '<li><span class="loc-num" aria-hidden="true">' + (k + 1) + '</span><span>' + step + '</span></li>';
       }).join('') + '</ol>' +
-      '<div class="loc-foot"><button type="button" class="btn primary loc-practice" data-action="practice" data-quest="' + i + '"' + (unlocked ? '' : ' disabled') + '>' +
-        (unlocked ? c.practice + ' <span aria-hidden="true">→</span>' : c.locked) + '</button></div>' +
+      '<div class="loc-foot"><button type="button" class="btn primary loc-practice" data-action="practice" data-quest="' + i + '">' +
+        c.practice + ' <span aria-hidden="true">→</span></button></div>' +
       '</div>';
     locReturnFocus = document.activeElement;
     document.body.appendChild(wrap);
@@ -1630,20 +1625,16 @@
     else renderQuestsView();
   }
 
-  const LOCK_SVG = '<svg viewBox="0 0 16 16" class="ico" aria-hidden="true"><path d="M4.5 7.5h7v6h-7zM6 7.5V5.5a2 2 0 0 1 4 0v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
-
   function levelChipsHtml() {
     const ui = L().ui;
     const doneCount = state.completed.filter(Boolean).length;
     let html = QUESTS.map(function (q, i) {
-      const locked = !isUnlocked(i);
       const done = state.completed[i];
       const active = state.view === i;
-      return '<button type="button" class="level-chip' + (active ? ' active' : '') + (done ? ' done' : '') + (locked ? ' locked' : '') +
-        '" data-action="chip" data-quest="' + i + '"' + (locked ? ' disabled' : '') +
-        ' title="' + (locked ? ui.lockedTip : L()[q.id].title) + '" aria-pressed="' + active + '">' +
+      return '<button type="button" class="level-chip' + (active ? ' active' : '') + (done ? ' done' : '') +
+        '" data-action="chip" data-quest="' + i + '" title="' + L()[q.id].title + '" aria-pressed="' + active + '">' +
         '<span class="lv-row"><span class="lv-num">Lv.' + (i + 1) + '</span>' +
-        (done ? '<span class="chip-check" aria-hidden="true">✓</span>' : locked ? '<span class="chip-lock">' + LOCK_SVG + '</span>' : '') +
+        (done ? '<span class="chip-check" aria-hidden="true">✓</span>' : '') +
         '</span>' +
         '<span class="lv-name">' + ui.short[i] + '</span>' +
         '</button>';
@@ -2162,8 +2153,7 @@
       '<div class="cheat-head"><h2>' + c.title + '</h2><p>' + c.sub + '</p></div>' +
       '<div class="cheat-grid">' +
       c.items.map(function (it, i) {
-        const unlocked = isUnlocked(i);
-        const status = state.completed[i] ? 'done' : unlocked ? 'open' : 'locked';
+        const status = state.completed[i] ? 'done' : 'open';
         return '<article class="cheat-card tone-' + (i % 4) + '">' +
           '<div class="cheat-diagram">' + cheatDiagram(QUESTS[i].id) + '</div>' +
           '<div class="cheat-top"><span class="lv-tag">Lv.' + (i + 1) + '</span><h3>' + it.human + '</h3><span class="status-pill ' + status + '">' + c[status] + '</span></div>' +
@@ -2173,8 +2163,8 @@
           '<button type="button" class="loc-thumb" data-action="locate" data-quest="' + i + '" aria-haspopup="dialog" aria-label="Lv.' + (i + 1) + ' · ' + c.zoomAria + '">' +
             locatorSvg(i, false) + '<span class="loc-zoom" aria-hidden="true">' + icon('zoom') + c.zoom + '</span>' +
           '</button>' +
-          '<button type="button" class="btn practice-btn" data-action="practice" data-quest="' + i + '"' + (unlocked ? '' : ' disabled') + '>' +
-            (unlocked ? c.practice + ' <span aria-hidden="true">→</span>' : c.locked) +
+          '<button type="button" class="btn practice-btn" data-action="practice" data-quest="' + i + '">' +
+            c.practice + ' <span aria-hidden="true">→</span>' +
           '</button>' +
           '</article>';
       }).join('') +
@@ -2397,7 +2387,7 @@
 
   function practiceQuest(i) {
     closeLocator(true);
-    if (!(i >= 0 && i < N) || !isUnlocked(i)) return;
+    if (!isQuestIndex(i)) return;
     leaveCurrent();
     state.qs[i] = freshQuest();
     goTo(i);
@@ -2467,7 +2457,7 @@
         return;
       }
       const idx = Number(q);
-      if (idx === state.view || !isUnlocked(idx)) return;
+      if (idx === state.view || !isQuestIndex(idx)) return;
       goTo(idx);
     } else if (action === 'replay') {
       replayQuest();

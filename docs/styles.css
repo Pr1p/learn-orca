@@ -297,12 +297,6 @@ button:focus-visible {
   color: var(--success);
 }
 
-.level-chip.locked {
-  opacity: 0.5;
-  cursor: not-allowed;
-  box-shadow: none;
-}
-
 .level-chip.grad-chip {
   flex: 1 1 100%;
   background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 13%, var(--surface)), var(--surface));
@@ -2295,12 +2289,6 @@ button:focus-visible {
   line-height: 1.2;
 }
 
-.chip-lock .ico {
-  display: block;
-  width: 11px;
-  height: 11px;
-}
-
 .quest-map .grad-chip {
   grid-column: 1 / -1;
   flex-direction: row;
@@ -3081,11 +3069,6 @@ button:focus-visible {
   color: var(--accent);
 }
 
-.status-pill.locked {
-  background: var(--surface-2);
-  color: var(--muted);
-}
-
 .cheat-terms {
   display: flex;
   flex-wrap: wrap;
@@ -3103,14 +3086,6 @@ button:focus-visible {
   background: var(--accent-soft);
   color: var(--accent);
   border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
-}
-
-.practice-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-  background: var(--surface-2);
-  color: var(--muted);
-  border-color: var(--border);
 }
 
 /* ------------------------------------------------------------ share card */
@@ -3701,11 +3676,6 @@ html.loc-open body {
 .loc-foot {
   display: flex;
   justify-content: flex-end;
-}
-
-.loc-practice:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
 }
 
 @keyframes locFade {
