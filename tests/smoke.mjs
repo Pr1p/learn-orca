@@ -578,7 +578,7 @@ async function runBrowserChecks() {
         text: document.querySelector('.grad-badge-list').textContent
       }))()`);
       assert.equal(summary.items, 6);
-      for (const term of ['开箱顺手', '分桌大师', '清爽管家', '大管家', '淡定总控', '躺赢遥控']) {
+      for (const term of ['续命大师', '分桌高手', '整理达人', '派活总管', '淡定值班', '远程拍板']) {
         assert.ok(summary.text.includes(term), 'summary missing ' + term);
       }
 

@@ -11,13 +11,13 @@
         docTitle: 'Orca 新手村 · Learn Orca',
         brandTag: 'Learn Orca',
         brand: 'Orca 新手村',
-        sub: '6 个小关卡，3 分钟玩懂 Orca 怎么干活',
+        sub: '6 个互动小关卡，3 分钟把 Orca 玩明白',
         tabQuests: '闯关',
-        tabCheat: '人话速查卡',
+        tabCheat: '速查卡',
         gradChip: '查看毕业证',
         gradProgress: '毕业证进度',
         gradLeft: '再过 {n} 关解锁可分享的毕业证',
-        short: ['开箱', '分桌', '记忆', '组队', '省心', '遥控'],
+        short: ['切模型', '分桌', '记忆', '派活', '省心', '遥控'],
         linkCopied: '链接已复制，粘到浏览器里打开就行',
         linkCancelled: '已取消打开链接',
         storageBlocked: '当前环境禁用了本地存储，进度只在本次打开期间保留。',
@@ -27,7 +27,7 @@
         step2: '第 2 步 · 挑一张牌',
         retryTitle: '这招没成，再挑一张',
         seeGrad: '领取毕业证',
-        takeawayLabel: '人话总结',
+        takeawayLabel: '一句话记住',
         foot: '离线可玩',
         langBtn: 'EN',
         langLabel: 'Switch to English',
@@ -40,7 +40,7 @@
         sceneCap: '两位助手已经待命，两份稿子只差一张桌面。',
         b1prompt: '你让两位助手同时开工：一位写《周报》，一位做《活动方案》。',
         b1card: '直接在同一个桌面开干',
-        b1cap: '同一张桌面，两份稿子一起落盘，谁覆盖谁全看手速。',
+        b1cap: '同一张桌面，两份稿子挤在一起写，谁把谁覆盖全看手速。',
         chaosCap: '啪！两份稿子互相覆盖，合体成了《周报活动方案_v2_冲突.doc》。',
         b2prompt: '两位助手还在抢同一支笔，现在怎么办？',
         decoy: '口头嘱咐两个助手小心点，别碰彼此的文件',
@@ -49,7 +49,7 @@
         fix: '开张独立新桌面（分桌干活）',
         fixCap: '桌面一分为二：桌面 A 写周报，桌面 B 做方案，两条进度同时跑满。',
         badgeKicker: '获得徽章',
-        badge: '分桌大师',
+        badge: '分桌高手',
         term: 'Worktree',
         termHuman: '独立桌面',
         takeaway: '每个并行任务独占一张物理桌面，互不覆盖、绝不串台。',
@@ -75,21 +75,21 @@
         b2prompt: '记忆墙快炸了，怎么让它记得稳又不串台？',
         decoy: '每天早上手动把长提示词再复制粘贴一遍',
         decoyCap: '它照做了，你的电量也见底了。累死人，这不是省心！',
-        fix: '拆成三件套：岗位手册 + 一页索引 + 任务白板',
-        fixCap: '便签磁吸归位：SOUL.md 管长期规矩，MEMORY.md 是一页偏好索引，Items 白板只放任务指针。',
+        fix: '拆成三件套：长期规矩手册 + 一页偏好备忘 + 任务板',
+        fixCap: '便签各回各家：SOUL.md 管长期规矩，MEMORY.md 记个人偏好，Items 任务板只放临时待办。',
         badgeKicker: '获得徽章',
-        badge: '清爽管家',
+        badge: '整理达人',
         term: 'SOUL · MEMORY · Items',
-        termHuman: '长期规矩 + 偏好索引 + 任务白板',
-        takeaway: '长期规矩和偏好留精简索引，临时任务丢进任务板，记忆永远不串台。',
-        next: '下一关：组队 · 别把所有活塞进一个聊天框',
+        termHuman: '长期规矩 + 个人偏好 + 任务板',
+        takeaway: '长期规矩写进手册，个人偏好留一页备忘，临时待办放任务板，干完就清，记忆不串台。',
+        next: '下一关：派活 · 别把所有活塞进一个聊天框',
         svg: {
           memoryWall: '记忆墙',
           clutter: '杂乱度',
           energy: '你的电量',
           soul: 'SOUL.md · 长期规矩',
-          memory: 'MEMORY.md · 一页索引',
-          items: 'Items · 任务白板',
+          memory: 'MEMORY.md · 个人偏好',
+          items: 'Items · 任务板',
           hall1: '上周取消的聚餐',
           hall2: '怎么混进来了？',
           docTitle: '周报'
@@ -108,7 +108,7 @@
         decoyCap: '红警报！真发错大群就社死了，高危动作必须人拍板。',
         fix: '定时休眠 + 关键步挂『等你拍板』卡 + 无事闭嘴',
         sleepCap: '助手定时休眠，闹钟一响才醒来干活。',
-        wakeCap: '闹钟响了，它醒来先跑巡检，走到「发群通知」前停下挂号。',
+        wakeCap: '闹钟响了，它醒来先跑巡检，走到「发群通知」前停下来等你确认。',
         needsTitle: '等你拍板',
         needsBody: '要往全员大群发通知，现在发吗？',
         needsMeta: '高危动作 · 你点头才执行',
@@ -116,7 +116,7 @@
         needsCap: '拍板卡挂在这儿，助手没干等：它转身把轨道 2 的周报整理完了。',
         approvedCap: '你一点批准，群通知发出，轨道 1 收工。没事的巡检安静退场：NO_REPLY。',
         badgeKicker: '获得徽章',
-        badge: '淡定总控',
+        badge: '淡定值班',
         term: 'Automations · Needs you · NO_REPLY',
         termHuman: '定时休眠 + 异步拍板 + 无事退场',
         takeaway: '平时休眠省心，高危异步等你拍板不卡队列，没事安静退场。',
@@ -150,7 +150,7 @@
         fix: '切进 Chat UI + 瞄一眼额度条，原地切模型 / 换账号续跑',
         fixCap: '黑框变成清爽的聊天气泡，额度从红色模型 A 切到绿色模型 B，稿子接着写完，上下文一句没丢。',
         badgeKicker: '获得徽章',
-        badge: '开箱顺手',
+        badge: '续命大师',
         term: 'Chat UI · Model & Quota Switch',
         termHuman: '聊天界面 + 切模型看额度',
         takeaway: '不用背命令，像聊天一样下指令；额度见底就原地换模型或换号，进度接着跑。',
@@ -182,10 +182,10 @@
         fix: '养一个常驻大管家 Bot，重活装信封（Agent Mail）派给后台 Worker',
         fixCap: '你只跟大管家说话；它把调研和排版装进信封派给两个安静的 Worker，完工回执一封封飞回来。',
         badgeKicker: '获得徽章',
-        badge: '大管家',
+        badge: '派活总管',
         term: 'Bot · Worker · Agent Mail',
-        termHuman: '常驻管家 + 后台帮手 + 派活信封',
-        takeaway: '你只跟一个常驻管家说话，重活装进信封派给后台帮手，各干各的不串台。',
+        termHuman: '常驻大管家 + 后台帮手 + 派活信封',
+        takeaway: '你只跟一个常驻大管家说话，重活装进信封派给后台帮手，各干各的不串台。',
         next: '下一关：省心 · 别吵我，也别卡死',
         svg: {
           oneChat: '一个聊天框',
@@ -213,18 +213,18 @@
         decoy: '赶紧打车回家开电脑点一下确定',
         decoyCap: '为了点个按钮跑一趟，40 分钟没了，太折腾了！',
         fix: '扫码连上 Orca Mobile（端到端加密遥控）',
-        pairCap: '扫一下码，手机和家里电脑配对成功，中继上了锁，只负责转交看不见内容。',
-        phoneCap: '拍板卡出现在手机上了，就在手机屏幕上点「批准发送」。',
-        approvedCap: '加密小包穿过中继飞回家，电脑立刻收工变绿。',
+        pairCap: '扫码配对成功！中转通道全程加密，服务器看不见你的任何内容。',
+        phoneCap: '拍板卡已经弹出到手机上了，就在手机屏幕上点「批准发送」。',
+        approvedCap: '指令加密传回家里电脑，群通知立刻发出收工。',
         approve: '批准发送',
         badgeKicker: '获得徽章',
-        badge: '躺赢遥控',
+        badge: '远程拍板',
         term: 'Orca Mobile · E2EE Relay',
-        termHuman: '手机遥控 + 端到端加密中继',
-        takeaway: '手机扫码配对就能远程拍板，中继只转交加密小包，看不见你的内容。',
+        termHuman: '手机遥控 + 端到端加密中转',
+        takeaway: '手机扫码配对就能远程拍板，中转全程端到端加密，服务器看不见内容。',
         svg: {
           phone: '你的手机',
-          relay: '中继看不见内容',
+          relay: '中转看不见内容',
           e2ee: 'E2EE',
           pc: '家里电脑',
           needs: '等你拍板',
@@ -236,34 +236,34 @@
         }
       },
       cheat: {
-        title: '人话速查卡',
-        sub: '6 个核心机关，一张图看懂，点一下就能回去再练一遍。',
-        where: '在 Orca 哪里看得到',
+        title: '功能速查卡',
+        sub: '6 个核心功能，一张图看懂，点一下就能重练。',
+        where: '在 Orca 里在哪找',
         done: '已掌握',
         open: '待挑战',
-        practice: '去练这关',
-        zoom: '点击看位置',
+        practice: '再练这关',
+        zoom: '点开看位置',
         zoomAria: '放大看位置',
         close: '关闭',
         items: [
-          { terms: ['Chat UI', 'Model & Quota'], human: '聊天界面 + 切模型看额度', desc: '像聊天一样下指令；额度快用完就原地换模型或换号，上下文不丢。', where: '主窗口顶部的 Chat 切换和模型 / 额度胶囊', steps: ['看主窗口顶部：点「Chat」切到聊天界面，告别黑框终端。', '旁边的模型 / 额度胶囊显示当前模型和剩余额度，快见底就点它换模型或换号。'] },
+          { terms: ['Chat UI', 'Model & Quota'], human: '聊天界面 + 切模型看额度', desc: '像聊天一样下指令；额度快用完就原地换模型或换号，上下文不丢。', where: '主窗口顶部的 Chat 切换和模型 / 额度条', steps: ['看主窗口顶部：点「Chat」切到聊天界面，告别黑框终端。', '旁边的模型 / 额度条显示当前模型和剩余额度，快见底就点它原地换模型或换号。'] },
           { terms: ['Worktree'], human: '独立桌面', desc: '每个并行任务独占一张桌面，互不覆盖、绝不串台。', where: '左侧栏项目下面的 Worktree 行', steps: ['左侧栏的项目下面，每个并行任务各占一行，这一行就是它自己的桌面。', '每行右边的小圆点是它自己的状态灯，一个在忙一个完工，互不影响。'] },
-          { terms: ['SOUL.md', 'MEMORY.md', 'Items'], human: '岗位手册 + 一页索引 + 任务白板', desc: '长期规矩写进手册，偏好留一页索引，临时任务只在白板放指针。', where: '助手主页的 SOUL.md / MEMORY.md 和 Items 列', steps: ['打开助手主页，顶部就是 SOUL.md（岗位手册）和 MEMORY.md（一页索引）。', '右边的 Items 列是任务白板，临时的活只在这里放一张卡。'] },
-          { terms: ['Bot', 'Worker', 'Agent Mail'], human: '常驻管家 + 后台帮手 + 派活信封', desc: '你只跟一个管家说话，重活装信封派给后台帮手，完工自动回执。', where: '左侧栏 Bots 和挂在下面的 Worker', steps: ['左侧栏 Bots 里的常驻管家，就是你平时聊天的那一个。', '它下面挂着后台 Worker，派活和回执都装在 Agent Mail 信封里来回走。'] },
+          { terms: ['SOUL.md', 'MEMORY.md', 'Items'], human: '长期规矩 + 个人偏好 + 任务板', desc: '长期规矩写进手册，个人偏好留一页备忘，临时待办单独放任务板，干完就清。', where: '助手主页的 SOUL.md / MEMORY.md 和 Items 列', steps: ['打开助手主页，顶部就是 SOUL.md（长期规矩）和 MEMORY.md（偏好备忘）。', '右边的 Items 列是任务板，临时待办单独放这里，干完就清，不会污染长期记忆。'] },
+          { terms: ['Bot', 'Worker', 'Agent Mail'], human: '常驻大管家 + 后台帮手 + 派活信封', desc: '你只跟大管家说话，重活装信封派给后台帮手，完工自动回执。', where: '左侧栏 Bots 和挂在下面的 Worker', steps: ['左侧栏 Bots 里的常驻大管家，就是你平时聊天的那一个。', '它下面挂着后台 Worker，派活和回执都装在 Agent Mail 信封里来回走。'] },
           { terms: ['Automations', 'Needs you', 'NO_REPLY'], human: '定时闹钟 + 等你拍板 + 没事闭嘴', desc: '到点自己醒，高危动作挂卡等你点头不卡队列，没新情况就安静退场。', where: '左侧栏 Automations 和琥珀色 Needs you 卡', steps: ['左侧栏 Automations 里是定时任务：几点醒、多久跟进一次，都在这一行。', '需要你点头时会冒出琥珀色的 Needs you 卡，其余没事的任务安静不出声。'] },
-          { terms: ['Orca Mobile', 'E2EE'], human: '手机遥控 + 端到端加密', desc: '扫码把手机和电脑配对，在外面也能点拍板，中继看不见内容。', where: '桌面端右上角的配对图标 + 手机 App', steps: ['点桌面端右上角的配对图标，弹出一张二维码。', '用手机上的 Orca Mobile 扫一下就配好了，中继全程加密，看不见内容。'] }
+          { terms: ['Orca Mobile', 'E2EE'], human: '手机遥控 + 端到端加密', desc: '扫码把手机和电脑配对，在外面也能点拍板，服务器看不见内容。', where: '桌面端右上角的配对图标 + 手机 App', steps: ['点桌面端右上角的配对图标，扫一下二维码就能连上手机。', '远程点批准时全程端到端加密，中转服务器只传密文，看不到任何内容。'] }
         ]
       },
       grad: {
         kicker: 'Orca 新手村毕业证',
-        title: '六关全通，你已经是人话 Orca 玩家了',
-        sub: '把这张毕业证存下来晒一晒，顺手给 Orca 点个 Star，让更多人 3 分钟玩懂它。',
-        badges: ['开箱顺手', '分桌大师', '清爽管家', '大管家', '淡定总控', '躺赢遥控'],
+        title: '六关全通，Orca 你已经玩明白了',
+        sub: '存张毕业证晒一晒，觉得顺手也点个 Star，让更多人 3 分钟上手 Orca。',
+        badges: ['续命大师', '分桌高手', '整理达人', '派活总管', '淡定值班', '远程拍板'],
         terms: ['Chat UI', 'Worktree', 'SOUL · MEMORY', 'Bot · Worker', 'Needs you', 'Orca Mobile'],
         titles: { natural: '天生大管家', hunter: '防坑排雷王', calm: '淡定总控官' },
         titleLabel: '获得称号',
         stats: '6 关全通 · 踩坑 {n} 次',
-        nameLabel: '写上你的名字或 @ID，印在毕业证上',
+        nameLabel: '填上你的名字或 @ID，印在毕业证上',
         namePh: 'Orca 新手村毕业生',
         defaultName: 'Orca 新手村毕业生',
         cardKicker: 'ORCA 新手村 · 毕业证',
@@ -279,10 +279,10 @@
         badgeListLabel: '已获得的 6 枚徽章',
         fallbackLabel: '文字版毕业证',
         starLead: '顺手点个 Star：',
-        shareText: '我在 Orca 新手村 6 关全通，拿到「{title}」称号！3 分钟玩懂分桌、记忆、组队和手机遥控，你也来试试：',
-        shareTextNamed: '我是 {name}，在 Orca 新手村 6 关全通，拿到「{title}」称号！3 分钟玩懂分桌、记忆、组队和手机遥控，你也来试试：',
+        shareText: '我在 Orca 新手村 6 关全通，拿到「{title}」称号！3 分钟摸透分桌、记忆、派活和手机遥控，你也来试试：',
+        shareTextNamed: '我是 {name}，在 Orca 新手村 6 关全通，拿到「{title}」称号！3 分钟摸透分桌、记忆、派活和手机遥控，你也来试试：',
         replay: '重新开始新手村',
-        cheatBtn: '打开人话速查卡',
+        cheatBtn: '打开功能速查卡',
         lockedTitle: '毕业证还差几关',
         lockedSub: '通关全部 6 关，就能领取印着你名字的毕业分享图。',
         note: '进度只存在这台设备的浏览器里，放心随便点。'
@@ -575,7 +575,7 @@
   const V4 = {
     zh: {
       ui: {
-        sub: '6 个真动手小关卡，3 分钟玩懂 Orca 怎么干活',
+        sub: '6 个互动小关卡，3 分钟把 Orca 玩明白',
         stepShort: ['上手', '救场', '解锁'],
         toneChill: '正常',
         toneChaos: '咆哮',
@@ -587,18 +587,18 @@
         soundOffTitle: '音效：关'
       },
       juice: {
-        zen: '……行，真安静。舒服了。',
-        danmakuMistake: ['？？？', '拍桌.gif', '午夜凶铃', '哥们？？', '这也能错？'],
-        danmakuClear: ['这波舒服了', '丝滑', '好活', 'W']
+        zen: '……行吧，确实丝滑，没得喷。',
+        danmakuMistake: ['？？？', '不是哥们？', '救命', '红温了', '别乱点啊', '寄了'],
+        danmakuClear: ['这波稳了', '丝滑', '666', '舒服了']
       },
       chat: {
         sceneCap: '一个黑乎乎的命令行窗口，一篇写到一半的长稿。先点下面卡片切进 Chat UI。',
         startCard: '切进 Chat UI 开始写长稿',
-        runningCap: '稿子在写了，盯住右上角模型胶囊，额度见红就点它换满血号！',
-        haltedCap: '撞额度红灯了！快点上面模型胶囊换满血号',
-        haltedChaos: '哥们你在干嘛啊！！额度撞红了还干等？上面胶囊点一下换号啊！！',
+        runningCap: '稿子在写了，盯住右上角模型条，额度见红就点它换满血号！',
+        haltedCap: '额度撞红灯了！快点右上角模型条换个满血号',
+        haltedChaos: '不是哥们？！额度都见红了还干等着？点右上角换号啊！！',
         switcherHint: '选一个模型续命',
-        switchedCap: '丝滑零中断！切到满血号，稿子接着写，上下文一句没丢。',
+        switchedCap: '丝滑零中断！切到满血号，稿子接着往下写，上下文一句没丢。',
         resumedCap: '满血号接上了，从刚才那一段接着写，上下文一句没丢。',
         fixCap: '黑框变成清爽的聊天界面，额度见底就原地换号，稿子写完，上下文全在。',
         pillA: '模型 A · {n}%',
@@ -611,21 +611,21 @@
         draftLabel: '长稿进度'
       },
       q1: {
-        sceneCap: '桌面 1 已经开好，任务 A 和任务 B 等着上桌。',
+        sceneCap: '桌面 1 已经开好，任务 A 和任务 B 正等着开工。',
         hint: '每个任务独占一张桌面。分错桌会互相覆盖，先分好再让它们同时开写。',
         deskLabel: '桌面 {n}',
         addDesk: '+ 开一张新桌面',
         desksOpened: '桌面 2 已开',
         taskA: '任务 A · 周报',
         taskB: '任务 B · 活动方案',
-        assignTo: '放 桌面 {n}',
+        assignTo: '放进桌面 {n}',
         pendingLabel: '待分桌',
         deskEmpty: '空着等任务',
         runningCap: '两条进度并排开跑，互不覆盖。',
-        partialCap: '第一份落桌了，把另一份也分到自己的桌面。',
+        partialCap: '第一份放好了，把另一份也挪到它自己的桌面。',
         addCap: '桌面 2 开好了！把活动方案放到新桌面去。',
-        crashCap: '挤在一张桌上互相覆盖了！先点「+ 开一张新桌面」把方案挪过去。',
-        crashChaos: '哥们你在干嘛啊！！俩人挤一张桌把周报涂成浆糊了啊！！',
+        crashCap: '两份活挤在一张桌上互相覆盖了！先点「+ 开一张新桌面」，把活动方案挪过去。',
+        crashChaos: '停手停手！！俩人挤一张桌把周报涂成浆糊了啊！！',
         fixCap: '桌面一分，两条进度同时跑满：周报归周报，方案归方案。',
         writingLabel: '写稿中',
         doneLabel: '完成',
@@ -639,41 +639,41 @@
         comboLabel: '连对 x{n}',
         progressLabel: '{n}/4',
         sortedLabel: '已归位',
-        bins: { soul: 'SOUL · 长期规矩', memory: 'MEMORY · 一页偏好', items: 'Items · 任务白板', trash: '🗑️ 直接扔掉' },
+        bins: { soul: 'SOUL · 长期规矩', memory: 'MEMORY · 个人偏好', items: 'Items · 任务板', trash: '🗑️ 直接扔掉' },
         reportTitle: '今日周报',
         reportBullets: ['3 条重点已列好，官话清零', '大白话短句，顺手避开破折号', '明天 15:00 活动 PPT 单独挂在 Items'],
-        sortGoodCap: '啪，归位！记忆墙清爽了一点。',
+        sortGoodCap: '归位！记忆墙清爽了不少。',
         fixCap: '四张便签各归各位：SOUL 管规矩，MEMORY 管偏好，Items 管临时任务，废稿直接扔。',
         notes: [
           {
             text: '写周报别用官话，先列 3 条重点',
             bin: 'soul',
             wrong: '这是长期规矩，应该放进 SOUL 长期规矩。',
-            wrongChaos: '哥们你在干嘛啊！！写周报的规矩往别处拍？这是长期规矩啊！！'
+            wrongChaos: '？？？写周报的规矩往哪拍呢？那是长期规矩 SOUL 啊！！'
           },
           {
             text: '老板讨厌破折号，偏爱大白话短句',
             bin: 'memory',
-            wrong: '这是老板的长期偏好，放进 MEMORY 一页偏好。',
-            wrongChaos: '哥们你在干嘛啊！！老板的口味怎么能塞错格子？！'
+            wrong: '这是老板的个人偏好，应该放进 MEMORY 个人偏好。',
+            wrongChaos: '求你了看一眼！！老板讨厌破折号是个人偏好，放 MEMORY 啊！！'
           },
           {
             text: '明天下午 3 点要交的活动 PPT',
             bin: 'items',
-            wrong: '日历翻到了下周：助手把「明天交活动 PPT」写进了下周周报！',
-            wrongChaos: '哥们你在干嘛啊！！明天的活动 PPT 被你埋进长期规矩了？！'
+            wrong: '助手把「明天交活动 PPT」当成了长期任务，下周周报里又写了一遍！',
+            wrongChaos: '完蛋！！明天交的 PPT 被你刻进长期规矩了，以后每周都要交一遍？！'
           },
           {
             text: '上周已经取消的聚餐草稿',
             bin: 'trash',
             wrong: '助手抬头问：「今晚聚餐订几桌？」',
-            wrongChaos: '兄弟把上周聚餐塞进记忆墙，助手今晚真去订桌了啊！！'
+            wrongChaos: '救命啊！！上周取消的聚餐你留着干嘛，助手今晚真去订桌了！！'
           }
         ]
       },
       fleet: {
-        sceneCap: '三件事排队找大管家报销：先看该谁开口，再看该派给谁。',
-        hint: '汇报类留给大管家直接说，重活装进 Agent Mail 派给后台 Worker。',
+        sceneCap: '三件事排队找大管家，先想清楚该谁接手。',
+        hint: '结论汇报留给大管家直接说，费劲的重活装进 Agent Mail 派给后台 Worker。',
         taskProgress: '任务 {n}/3',
         comboLabel: '连对 x{n}',
         mainTitle: '大管家 Bot',
@@ -686,34 +686,34 @@
         mailLabel: 'Agent Mail',
         mainContext: '主上下文',
         overflow: '串台警告！',
-        toMain: '留给主 Bot 直接说',
-        toWorker: '装 Agent Mail 派后台 Worker',
-        dispatchCap: '装进 Agent Mail 信封，飞到后台 Worker 去干！',
-        mainCap: '这句话留在主 Bot，直接汇报给老板。',
+        toMain: '直接让大管家说',
+        toWorker: '派给后台 Worker (Agent Mail)',
+        dispatchCap: '装进 Agent Mail 信封，已经派给后台 Worker 去干了！',
+        mainCap: '这个留给大管家，直接当面汇报给你。',
         nextCap: '下一件来了，看看该谁干。',
         doneCap: '大管家只聊重点，重活全装信封派给后台 Worker，各干各的不串台。',
-        reportedBubble: '刚出炉的结论，马上向老板汇报',
+        reportedBubble: '结论整理好了，这就发给你。',
         tasks: [
           {
             text: '给老板汇报刚出炉的结论',
-            wrongWorker: '结论还得主管家来汇报呀！',
-            chaosWrong: '哥们你在干嘛啊！！给老板的结论派给后台搬运工了？！'
+            wrongWorker: '这种汇报直接让大管家说就行，不用外包给后台。',
+            chaosWrong: '不是吧老铁！！汇报结论这种事还外包给后台？大管家自己说啊！！'
           },
           {
             text: '后台翻 20 份资料做竞品整理',
             wrongMain: '主聊天框被 20 份资料撑爆了，串台警告！',
-            chaosWrong: '哥们你在干嘛啊！！20 份资料倒进主聊天框，上下文直接串台啦！！'
+            chaosWrong: '别倒了别倒了！！20 份竞品资料全塞主聊天框，上下文直接炸了！！'
           },
           {
             text: '把 30 页文档批量统一改格式',
             wrongMain: '30 页排版也塞进主聊天框，大管家要冒烟了！',
-            chaosWrong: '大哥 30 页排版也往主聊天框塞？！大管家要冒烟了！！'
+            chaosWrong: '大哥 30 页排版也往主聊天框怼？！大管家 CPU 要冒烟了！！'
           }
         ]
       },
       q3: {
-        sceneCap: '凌晨值班台：四件事会一件件冒出来，选对处理方式，别吵醒老板。',
-        hint: '没事就 NO_REPLY，高危件事挂 Needs you 拍板卡，写成的好活直接发。',
+        sceneCap: '凌晨值班台：四件事一件件冒出来，选对处理方式，别大半夜吵醒老板。',
+        hint: '没异常就 NO_REPLY，高危动作挂 Needs you 等拍板，写好的周报直接发。',
         bossMeter: '老板清静值',
         bossSleep: '老板在睡觉',
         bossGrumpy: '大半夜两点没事别叫我！',
@@ -729,41 +729,41 @@
         needsMeta: '高危动作 · 你点头才执行',
         approve: '批准发送',
         approvedBadge: '已批准 ✓',
-        bNoreply: 'NO_REPLY 闭嘴',
-        bNeeds: '挂 Needs you 拍板卡',
+        bNoreply: '安静闭嘴 (NO_REPLY)',
+        bNeeds: '留卡等拍板 (Needs you)',
         bMsg: '直接发消息',
         noreplyCap: '没事的巡检安静退场：NO_REPLY，老板继续睡。',
         needsCap: '拍板卡挂上去了，Worker 一刻没干等，继续跑去干下一件。',
         msgCap: '周报润色完直接交付，干净利落。',
-        returnCap: '2 小时后，老板点开了刚才那张 Needs you 卡片。点卡片上的「批准发送」。',
-        approvedCap: '你一点批准，加密会话醒来把群通知发出去，全部收工变绿。',
-        fixCap: '平时休眠省心，高危异步等你拍板不卡队列，没事安静退场。',
-        alertDanger: '直发全员大群 · 差点社死',
-        alertSwallow: '重要通知被吞',
-        alertHidden: '好活藏起来了',
+        returnCap: '2 小时后，老板点开了刚才那张 Needs you 卡片。现在点卡片上的「批准发送」。',
+        approvedCap: '你一点批准，助手马上把群通知发出去，全员收工。',
+        fixCap: '平时休眠省心，高危动作异步等你拍板不卡队列，没事安静退场。',
+        alertDanger: '没确认直发大群 · 差点社死',
+        alertSwallow: '重要通知被静音吞了',
+        alertHidden: '写好的周报忘发了',
         events: [
           {
             tag: '定时巡检',
             text: '凌晨 02:10 定时巡检：一切正常，无异常',
             wrongMsg: '大半夜两点没事别叫我！',
             wrongNeeds: '这点小事也挂拍板卡？老板被叮醒了！',
-            chaosWrong: '大哥凌晨两点跟我说一切正常？！让我睡会吧！！'
+            chaosWrong: '大哥凌晨两点跟我汇报一切正常？！让我睡会儿吧！！'
           },
           {
             tag: '高危通知',
             text: '准备往 200 人全员大群发正式通知（高危）',
             wrongMsg: '没经确认直发全员大群，差点社死！',
             wrongNoreply: '这么重要的通知怎么直接吞掉了？',
-            chaosWrongMsg: '哥们你在干嘛啊！！200 人大群说发就发？！社死热搜预定！！',
-            chaosWrongNoreply: '大哥全员通知你 NO_REPLY 吞了？200 个人还在等消息呢！！'
+            chaosWrongMsg: '快撤回！！200 人全员大群你不问我就发？！社死热搜预定！！',
+            chaosWrongNoreply: '不是哥们，全员通知你直接静音吞了？200 个人还在干等呢！！'
           },
           {
             tag: '周报成果',
             text: '日常周报已按模板润色完毕',
-            wrongNoreply: '写完的好活别藏着呀！',
+            wrongNoreply: '写好的周报别藏着呀，直接发！',
             wrongNeeds: '周报成果不用再挂拍板卡，直接交付就好。',
-            chaosWrongNoreply: '哥们你在干嘛啊！！写完的周报 NO_REPLY 吞了？白干了？！',
-            chaosWrongNeeds: '周报都写完了还挂拍板卡？直接发啊！！'
+            chaosWrongNoreply: '？？写好的周报你怎么也静音了，合着白干一晚上？！',
+            chaosWrongNeeds: '周报都写好了还等我审批？直接发给我看啊！！'
           },
           {
             tag: '老板回来啦',
@@ -774,19 +774,19 @@
         ]
       },
       mobile: {
-        sceneCap: '你窝在沙发上，家里电脑的助手停在一张「等你拍板」卡前。先选连接方式。',
-        hint: '别自己缠网线，扫码配对 Orca Mobile 最省事。',
+        sceneCap: '人在外面散步，家里电脑上的助手停在一张「等你拍板」卡前。先选怎么连回去。',
+        hint: '别自己折腾内网穿透，扫码配对 Orca Mobile 最省事。',
         vpnLabel: '自己折腾内网穿透 / VPN',
         qrLabel: '扫码配对 Orca Mobile',
-        vpnFail: '网线缠成一团红，连接超时，拍板卡还在原地等。',
-        vpnChaos: '哥们你在干嘛啊！！大晚上自己缠一身网线？直接扫码啊！！',
-        pairCap: '扫一下码，手机和家里电脑配对成功，中继上了锁，只负责转交看不见内容。',
-        phoneCap: '拍板卡出现在手机上了，就在手机屏幕上点「批准发送」。',
-        approvedCap: '加密小包穿过中继飞回家，电脑立刻收工变绿。',
-        fixCap: '手机扫码配对就能远程拍板，中继只转交加密小包，看不见你的内容。',
+        vpnFail: '折腾半天连不上，超时报错，家里电脑还在原地干等。',
+        vpnChaos: '大晚上出门散步你搁那折腾内网穿透？！直接扫码配对啊！！',
+        pairCap: '扫码配对成功！中转通道全程加密，服务器看不见你的任何内容。',
+        phoneCap: '拍板卡已经弹出到手机上了，就在手机屏幕上点「批准发送」。',
+        approvedCap: '指令加密传回家里电脑，群通知立刻发出收工。',
+        fixCap: '手机扫码配对就能远程拍板，中转全程端到端加密，服务器看不见内容。',
         approve: '批准发送',
-        padlockHint: '点一下中继上的锁，看看它能看到什么',
-        cipher: '0x9fA3…🔒 中继只看见乱码'
+        padlockHint: '点一下中间的锁，看看服务器眼里长啥样',
+        cipher: '0x9fA3…🔒 服务器只看到乱码'
       },
       grad: {
         titles: {
@@ -808,8 +808,8 @@
         durationHour: '{h} 小时 {m} 分',
         durationCap: '6 小时+',
         statsSep: ' · ',
-        shareText: '我在 Orca 新手村 6 关全通，拿到「{title}」称号！{stats}。3 分钟玩懂分桌、记忆、组队和手机遥控，你也来试试：',
-        shareTextNamed: '我是 {name}，在 Orca 新手村 6 关全通，拿到「{title}」称号！{stats}。3 分钟玩懂分桌、记忆、组队和手机遥控，你也来试试：'
+        shareText: '我在 Orca 新手村 6 关全通，拿到「{title}」称号！{stats}。3 分钟摸透分桌、记忆、派活和手机遥控，你也来试试：',
+        shareTextNamed: '我是 {name}，在 Orca 新手村 6 关全通，拿到「{title}」称号！{stats}。3 分钟摸透分桌、记忆、派活和手机遥控，你也来试试：'
       }
     },
     en: {
