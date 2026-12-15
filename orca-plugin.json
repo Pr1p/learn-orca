@@ -2,8 +2,8 @@
   "manifestVersion": 2,
   "id": "learn-orca",
   "name": "Learn Orca",
-  "version": "0.3.0",
-  "description": "A 6-quest interactive onboarding game that teaches Orca's core concepts to non-programmers, with a visual cheat sheet and a shareable graduation card. Zero permissions, works offline.",
+  "version": "0.4.0",
+  "description": "A 6-quest hands-on onboarding game that teaches Orca's core concepts to non-programmers with tiny interactive stages, earned stats, a visual cheat sheet and a shareable graduation card. Zero permissions, works offline.",
   "license": "MIT",
   "repository": "https://github.com/Pr1p/learn-orca",
   "engines": {

@@ -8,7 +8,7 @@ Play online: **https://pr1p.github.io/learn-orca/**
 
 ## 中文
 
-Learn Orca 是一个 6 关的互动闯关小游戏，专门给不写代码的人：写手、运营行政、产品经理、家长、独立创作者。不用敲任何命令，点卡片、看小舞台上的虎鲸助手翻车再修好，3 分钟玩懂 Orca 的核心机关。默认中文，一键切换 EN。
+Learn Orca 是一个 6 关的互动闯关小游戏，专门给不写代码的人：写手、运营行政、产品经理、家长、独立创作者。不用敲任何命令，真的动手拖便签、分桌面、派 Worker、按批准键，看小舞台上的虎鲸助手翻车再修好，3 分钟玩懂 Orca 的核心机关。默认中文，一键切换 EN。
 
 它同时是两样东西，内容完全一致：
 
@@ -28,7 +28,13 @@ Learn Orca 是一个 6 关的互动闯关小游戏，专门给不写代码的人
 
 6 关可以按任意顺序点开，也可以随时从速查卡重练任何一关。
 
-每关三拍：先看它怎么翻车，再挑一张牌（选错有好笑的失败），最后看修好的动画、拿徽章、揭晓真实术语和一句人话总结。
+每关都是真动手的小游戏：Lv.1 点卡片切进 Chat UI，盯住模型胶囊在额度见红时原地换满血号；Lv.2 开新桌面、把任务 A/B 分桌放好；Lv.3 把四张便签归类到 SOUL、MEMORY、Items 或扔掉；Lv.4 判断哪件事留给主 Bot、哪件装 Agent Mail 派后台 Worker；Lv.5 在凌晨值班台按 NO_REPLY、挂 Needs you 拍板卡、直接发消息，最后点卡片批准；Lv.6 扫码配对手机、点中继上的金锁看密文，再在手机屏幕上按批准。做错会翻车、有音效和震动反馈，做对会拿徽章、揭晓真实术语和一句人话总结。
+
+顶部可以切换「正常 / 咆哮」（Chill / Chaos）语气和音效开关：咆哮模式里翻车会收获红温拍桌虎鲸、更抖的舞台、弹幕吐槽和突然安静下来的禅意收尾。所有音效都在本地用 Web Audio 合成，零外部文件、零网络请求。
+
+### 挣来的成绩
+
+每关的翻车都会记进本机存档：撞额度、文件撞车、便签错投、派错 Worker、凌晨吵醒老板、自己缠 VPN。6 关全通后按真实表现给你一个称号：零失误是「天生大管家」，吵醒老板是「凌晨两点叫醒老板专业户」，撞车在咆哮模式还会变成「红温拍桌幸存者」，另有「便签墙考古学家」「卡点续命大师」「淡定总控官」。毕业证上会写出「6 关全通 · 零失误 · 吵醒老板 0 次」这样的成绩单和通关用时。
 
 ### 人话速查卡
 
@@ -36,7 +42,7 @@ Learn Orca 是一个 6 关的互动闯关小游戏，专门给不写代码的人
 
 ### 毕业证分享图
 
-6 关全通后领取毕业证：根据你踩坑的次数得到一个称号（天生大管家 / 淡定总控官 / 防坑排雷王），写上你的名字或 @ID，实时生成一张 1200×900 的 PNG 分享图。图片完全在本地用 Canvas 绘制，不上传任何东西。可以保存 PNG、复制分享文案；喜欢的话顺手给 [stablyai/orca](https://github.com/stablyai/orca) 和 [Pr1p/learn-orca](https://github.com/Pr1p/learn-orca) 点个 Star。
+6 关全通后领取毕业证：根据你真实踩过的坑得到称号（天生大管家 / 凌晨两点叫醒老板专业户 / 文件撞车见证者 / 红温拍桌幸存者 / 便签墙考古学家 / 卡点续命大师 / 淡定总控官），写上你的名字或 @ID，实时生成一张 1200×900 的 PNG 分享图，图上写着你的成绩单和用时。图片完全在本地用 Canvas 绘制，不上传任何东西。可以保存 PNG、复制带成绩的分享文案；喜欢的话顺手给 [stablyai/orca](https://github.com/stablyai/orca) 和 [Pr1p/learn-orca](https://github.com/Pr1p/learn-orca) 点个 Star。
 
 ### 部署网页版（GitHub Pages，$0）
 
@@ -50,13 +56,13 @@ Learn Orca 是一个 6 关的互动闯关小游戏，专门给不写代码的人
 2. 在 Orca 右侧边栏打开 **Learn Orca**。
 3. 面板不申请任何权限、不发任何网络请求，会自动跟随 Orca 的主题颜色。
 
-进度、昵称和语言只存在本机 `localStorage`（键名 `learn-orca:v2`，会自动迁移旧版 `learn-orca-v1` 记录；沙箱禁用存储时改用内存兜底并显示一条不打扰的提示，不会报错）。
+进度、成绩、语气/音效设置、昵称和语言只存在本机 `localStorage`（键名 `learn-orca:v3`，会自动迁移旧版记录；沙箱禁用存储时改用内存兜底并显示一条不打扰的提示，不会报错）。
 
 ---
 
 ## English
 
-Learn Orca is a 6-quest interactive onboarding game for people who do not write code. No commands to type: click action cards, watch a tiny orca helper break things and fix them on a live stage, and get Orca's core ideas in about 3 minutes. Chinese is the default, with a one-click EN toggle.
+Learn Orca is a 6-quest interactive onboarding game for people who do not write code. No commands to type: really drag notes into bins, open desks, dispatch Workers, hit approve, watch a tiny orca helper break things and fix them on a live stage, and get Orca's core ideas in about 3 minutes. Chinese is the default, with a one-click EN toggle.
 
 It ships as two identical things:
 
@@ -76,7 +82,13 @@ It ships as two identical things:
 
 All six quests are playable in any order, and any quest can be practiced again from the cheat sheet.
 
-Every quest has three beats: watch it break, pick a card (the wrong one fails in a funny, realistic way), then see the fix, earn a badge, and learn the real term with a one-line takeaway.
+Every quest is a tiny hands-on game: swap models on the live pill when quota hits red in Lv.1, open a second desk and split two tasks in Lv.2, sort four sticky notes into SOUL, MEMORY, Items or trash in Lv.3, route jobs between Captain Bot and Agent Mail Workers in Lv.4, run the 2 AM triage desk with NO_REPLY, Needs you cards and direct sends in Lv.5, then scan-pair your phone, tap the relay padlock for ciphertext and approve from the couch in Lv.6. Mistakes bounce back with sound and screen shake; fixes earn a badge, the real term and a one-line takeaway.
+
+The top bar has a **Chill / Chaos** tone toggle and a sound switch. In Chaos mode mistakes bring an angry desk-slamming orca, punchier shakes, clipped danmaku commentary and an abrupt zen calm on the fix. All audio is synthesized locally with Web Audio: no audio files, no network requests.
+
+### Earned stats
+
+Every slip is tracked in the local save: quota hits, desk crashes, misfiled notes, delegation mistakes, waking the boss at 2 AM and DIY VPN tangles. Clear all six quests and your title comes from what actually happened: zero mistakes earns Natural Captain, waking the boss earns 2 AM Boss Waker, crashes earn Crash Test Survivor (or Desk-Slam Survivor in Chaos), plus Sticky-Note Archaeologist, Clutch Quota Saver and Calm Operator. The diploma shows a stats line such as "6/6 cleared · zero mistakes · boss woken 0×" plus your clear time.
 
 ### Visual cheat sheet
 
@@ -84,7 +96,7 @@ Six cards, each with a mini diagram, a plain-language line, a "Where in Orca" hi
 
 ### Graduation share card
 
-Clear all six quests to claim a diploma. Your title depends on how many decoy cards you picked (Natural Captain / Calm Operator / Pitfall Hunter). Add your name or @handle and a 1200×900 PNG card is drawn live, fully on your device with Canvas. Nothing is uploaded. Save the PNG, copy the share text, and if you like it, star [stablyai/orca](https://github.com/stablyai/orca) and [Pr1p/learn-orca](https://github.com/Pr1p/learn-orca).
+Clear all six quests to claim a diploma. Your title depends on your real in-game mistakes (Natural Captain / 2 AM Boss Waker / Crash Test Survivor / Desk-Slam Survivor / Sticky-Note Archaeologist / Clutch Quota Saver / Calm Operator). Add your name or @handle and a 1200×900 PNG card is drawn live with your earned stats and clear time, fully on your device with Canvas. Nothing is uploaded. Save the PNG, copy the share text with your stats, and if you like it, star [stablyai/orca](https://github.com/stablyai/orca) and [Pr1p/learn-orca](https://github.com/Pr1p/learn-orca).
 
 ### Deploy the web version (GitHub Pages, $0)
 
@@ -98,7 +110,7 @@ Clear all six quests to claim a diploma. Your title depends on how many decoy ca
 2. Open **Learn Orca** from Orca's right sidebar.
 3. The panel asks for no permissions, makes no network requests, and follows Orca's theme colors.
 
-Progress, nickname, and language live only in this device's `localStorage` under `learn-orca:v2` (older `learn-orca-v1` saves migrate automatically). Storage access is wrapped in `try/catch`, with an in-memory fallback and a subtle notice when a sandbox blocks storage.
+Progress, earned stats, tone/sound settings, nickname, and language live only in this device's `localStorage` under `learn-orca:v3` (older saves migrate automatically). Storage access is wrapped in `try/catch`, with an in-memory fallback and a subtle notice when a sandbox blocks storage.
 
 ### Desktop panel vs web version
 

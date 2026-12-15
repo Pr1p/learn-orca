@@ -98,9 +98,9 @@ await check('zero banned strings and local/private paths in repo text files', as
   assert.deepEqual(hits, []);
 });
 
-await check('manifest v0.3.0 hygiene keeps sandboxed-ui and zero capabilities', () => {
+await check('manifest v0.4.0 hygiene keeps sandboxed-ui and zero capabilities', () => {
   const manifest = JSON.parse(readFileSync(path.join(root, 'orca-plugin.json'), 'utf8'));
-  assert.equal(manifest.version, '0.3.0');
+  assert.equal(manifest.version, '0.4.0');
   assert.equal(manifest.license, 'MIT');
   assert.equal(manifest.repository, 'https://github.com/Pr1p/learn-orca');
   assert.equal(manifest.execution, 'sandboxed-ui');
@@ -371,57 +371,156 @@ async function runBrowserChecks() {
       assert.equal(info.pressed, 'true');
     });
 
+    await check('fresh boot: tabs, controls and hands-on default state', async () => {
+      const info = await page.eval(`(() => ({
+        chaos: document.documentElement.dataset.chaos,
+        chaosText: document.getElementById('chaosBtn').textContent,
+        chaosPressed: document.getElementById('chaosBtn').getAttribute('aria-pressed'),
+        soundPressed: document.getElementById('soundBtn').getAttribute('aria-pressed'),
+        hasSoundIcon: !!document.querySelector('#soundBtn svg'),
+        startCard: !!document.querySelector('[data-action="chat-start"]'),
+        stageScene: document.getElementById('stage').dataset.scene
+      }))()`);
+      assert.equal(info.chaos, 'off');
+      assert.equal(info.chaosText, '正常');
+      assert.equal(info.chaosPressed, 'false');
+      assert.equal(info.soundPressed, 'true');
+      assert.equal(info.hasSoundIcon, true);
+      assert.equal(info.startCard, true);
+      assert.equal(info.stageScene, 'chat');
+    });
+
     await check('rapid clicks and leaving mid-animation cancel timers cleanly', async () => {
       await page.eval(`(() => {
+        const b = document.querySelector('[data-action="chat-start"]');
+        b.click();
+        b.click();
         document.querySelector('[data-action="chip"][data-quest="1"]').click();
-        const b = document.querySelector('[data-action="beat1"]');
-        b.click();
-        b.click();
-        return true;
-      })()`);
-      await waitFor(page, '!!document.querySelector(\'[data-action="card"][data-card="fix"]:not([disabled])\')', 'Lv.2 beat 2 after double click');
-      assert.equal(await page.eval('!!document.querySelector(".feedback")'), false);
-      await page.eval(`(() => {
-        document.querySelector('[data-action="chip"][data-quest="2"]').click();
-        document.querySelector('[data-action="beat1"]').click();
         document.querySelector('[data-action="chip"][data-quest="0"]').click();
         return true;
       })()`);
-      await sleep(300);
-      await page.eval('document.querySelector(\'[data-action="chip"][data-quest="2"]\').click(); true');
+      await waitFor(page, '!!document.querySelector(\'[data-action="chat-start"]:not([disabled])\')', 'Lv.1 reset after mid-run leave');
+      await sleep(150);
       const state = await page.eval(`(() => ({
-        beat1: !!document.querySelector('[data-action="beat1"]:not([disabled])'),
-        cards: !!document.querySelector('[data-action="card"]'),
-        busy: document.querySelector('.card-grid.is-busy') !== null
+        phase: document.getElementById('stage').dataset.phase,
+        startCard: !!document.querySelector('[data-action="chat-start"]'),
+        pct: document.getElementById('draftPct') ? document.getElementById('draftPct').textContent : ''
       }))()`);
-      assert.equal(state.beat1, true);
-      assert.equal(state.cards, false);
-      assert.equal(state.busy, false);
+      assert.equal(state.phase, 'idle');
+      assert.equal(state.startCard, true);
+      assert.equal(state.pct, '0%');
       await page.send('Page.reload');
       await waitFor(page, APP_BOOT, 'fresh reload before quest-order run');
     });
 
-    await check('all 6 quests playable in arbitrary order (Lv.5 and Lv.6 approve clicks)', async () => {
+    await check('chaos toggle + sound toggle persist and update chrome', async () => {
+      await page.eval('document.getElementById("chaosBtn").click(); true');
+      const chaos = await page.eval(`(() => ({
+        attr: document.documentElement.dataset.chaos,
+        text: document.getElementById('chaosBtn').textContent,
+        pressed: document.getElementById('chaosBtn').getAttribute('aria-pressed')
+      }))()`);
+      assert.equal(chaos.attr, 'on');
+      assert.equal(chaos.text, '咆哮');
+      assert.equal(chaos.pressed, 'true');
+      await page.eval('document.getElementById("soundBtn").click(); true');
+      assert.equal(await page.eval('document.getElementById("soundBtn").getAttribute("aria-pressed")'), 'false');
+      await page.eval('document.getElementById("soundBtn").click(); true');
+      assert.equal(await page.eval('document.getElementById("soundBtn").getAttribute("aria-pressed")'), 'true');
+    });
+
+    await check('all 6 quests playable in arbitrary order with intentional mistakes, recovery and juice', async () => {
       const order = [3, 5, 0, 4, 1, 2];
       for (const i of order) {
         await page.eval('document.querySelector(\'[data-action="chip"][data-quest="' + i + '"]\').click(); true');
-        await waitFor(page, '!!document.querySelector(\'[data-action="beat1"]:not([disabled])\')', 'Lv.' + (i + 1) + ' beat 1');
-        await page.eval('document.querySelector(\'[data-action="beat1"]\').click(); true');
-        await waitFor(page, '!!document.querySelector(\'[data-action="card"][data-card="fix"]:not([disabled])\')', 'Lv.' + (i + 1) + ' beat 2');
-        if (i === 0) {
-          await page.eval('document.querySelector(\'[data-action="card"][data-card="decoy"]\').click(); true');
-          await waitFor(page, '!!document.querySelector(".feedback") && !!document.querySelector(\'[data-action="card"][data-card="fix"]:not([disabled])\')', 'decoy retry');
-          assert.equal(await page.eval('document.querySelectorAll(".feedback").length'), 1);
-        }
-        await page.eval('document.querySelector(\'[data-action="card"][data-card="fix"]\').click(); true');
-        if (i === 4) {
-          await waitFor(page, '!!document.querySelector("#approveBtn:not([disabled])")', 'Lv.5 approve enabled');
-          assert.equal(await page.eval('document.getElementById("stage").dataset.phase'), 'awaiting');
-          await page.eval('document.getElementById("approveBtn").click(); true');
+        if (i === 3) {
+          // Lv.4 fleet: wrong worker on task 1, then correct main; wrong main on task 2, then workers
+          await waitFor(page, '!!document.querySelector(\'[data-action="delegate"][data-target="worker"]:not([disabled])\')', 'Lv.4 task 1');
+          await page.eval('document.querySelector(\'[data-action="delegate"][data-target="worker"]\').click(); true');
+          assert.equal(await page.eval('document.getElementById("stage").dataset.mood'), 'angry');
+          assert.ok((await page.eval('document.getElementById("stageCaption").textContent')).length > 0);
+          assert.equal(await page.eval('document.querySelectorAll(".danmaku-item").length > 0'), true);
+          await page.eval('document.querySelector(\'[data-action="delegate"][data-target="main"]\').click(); true');
+          await waitFor(page, 'document.getElementById("delegationTask").textContent.includes("竞品")', 'Lv.4 task 2');
+          await page.eval('document.querySelector(\'[data-action="delegate"][data-target="main"]\').click(); true');
+          await waitFor(page, '!!document.getElementById("fleetOverflow")', 'Lv.4 overflow warning');
+          await page.eval('document.querySelector(\'[data-action="delegate"][data-target="worker"]\').click(); true');
+          await waitFor(page, 'document.getElementById("delegationTask").textContent.includes("30 页")', 'Lv.4 task 3');
+          await page.eval('document.querySelector(\'[data-action="delegate"][data-target="worker"]\').click(); true');
         } else if (i === 5) {
+          // Lv.6 mobile: VPN tangle, QR pairing, padlock ciphertext, phone approve
+          await waitFor(page, '!!document.querySelector(\'[data-action="connect"][data-method="qr"]\')', 'Lv.6 connect cards');
+          await page.eval('document.querySelector(\'[data-action="connect"][data-method="vpn"]\').click(); true');
+          assert.equal(await page.eval('document.getElementById("stage").dataset.mood'), 'angry');
+          await page.eval('document.querySelector(\'[data-action="connect"][data-method="qr"]\').click(); true');
+          await waitFor(page, '!!document.getElementById("phoneApproveBtn")', 'Lv.6 phone rendered');
+          await page.eval('document.getElementById("padlockBtn").click(); true');
+          const cipher = await waitFor(page, 'document.getElementById("cipherBubble") && document.getElementById("cipherBubble").textContent', 'Lv.6 ciphertext');
+          assert.ok(cipher.includes('0x9fA3'), 'cipher bubble missing payload: ' + cipher);
           await waitFor(page, '!!document.querySelector("#phoneApproveBtn:not([disabled])")', 'Lv.6 approve enabled');
           assert.equal(await page.eval('document.getElementById("stage").dataset.phase'), 'awaiting');
           await page.eval('document.getElementById("phoneApproveBtn").click(); true');
+        } else if (i === 0) {
+          // Lv.1 chat: quota hits 100, halt red flash, swap to model B and finish
+          await waitFor(page, '!!document.querySelector(\'[data-action="chat-start"]:not([disabled])\')', 'Lv.1 start card');
+          await page.eval('document.querySelector(\'[data-action="chat-start"]\').click(); true');
+          await waitFor(page, 'document.getElementById("stage").dataset.phase === "halted"', 'Lv.1 quota halt');
+          assert.equal(await page.eval('document.getElementById("stage").dataset.mood'), 'angry');
+          assert.ok((await page.eval('document.getElementById("quotaPct").textContent')).includes('100'));
+          await page.eval('document.getElementById("modelPill").click(); true');
+          await waitFor(page, '!!document.querySelector(\'[data-action="model-pick"][data-model="B"]\')', 'Lv.1 model switcher');
+          await page.eval('document.querySelector(\'[data-action="model-pick"][data-model="B"]\').click(); true');
+        } else if (i === 4) {
+          // Lv.5 2 AM triage: wrong NO_REPLY/message paths, needs card, boss approval
+          await waitFor(page, '!!document.querySelector(\'[data-action="triage"][data-choice="noreply"]\')', 'Lv.5 event 1');
+          await page.eval('document.querySelector(\'[data-action="triage"][data-choice="msg"]\').click(); true');
+          assert.ok((await page.eval('document.getElementById("stageCaption").textContent')).includes('两点'));
+          await page.eval('document.querySelector(\'[data-action="triage"][data-choice="noreply"]\').click(); true');
+          await waitFor(page, 'document.getElementById("eventProgress").textContent.includes("2/4")', 'Lv.5 event 2');
+          await page.eval('document.querySelector(\'[data-action="triage"][data-choice="msg"]\').click(); true');
+          await waitFor(page, '!!document.querySelector(".q3-alert")', 'Lv.5 dangerous send warning');
+          await page.eval('document.querySelector(\'[data-action="triage"][data-choice="noreply"]\').click(); true');
+          await page.eval('document.querySelector(\'[data-action="triage"][data-choice="needs"]\').click(); true');
+          await waitFor(page, '!!document.getElementById("needsCard") && document.getElementById("eventProgress").textContent.includes("3/4")', 'Lv.5 needs card');
+          await page.eval('document.querySelector(\'[data-action="triage"][data-choice="noreply"]\').click(); true');
+          await page.eval('document.querySelector(\'[data-action="triage"][data-choice="msg"]\').click(); true');
+          await waitFor(page, '!!document.querySelector("#approveNeedsBtn:not([disabled])")', 'Lv.5 needs approve enabled');
+          await page.eval('document.getElementById("approveNeedsBtn").click(); true');
+        } else if (i === 1) {
+          // Lv.2 desks: collide on desk 1, open desk 2, split tasks and race
+          await waitFor(page, '!!document.querySelector(\'[data-action="assign"][data-task="A"][data-desk="0"]\')', 'Lv.2 start');
+          await page.eval('document.querySelector(\'[data-action="assign"][data-task="A"][data-desk="0"]\').click(); true');
+          await page.eval('document.querySelector(\'[data-action="assign"][data-task="B"][data-desk="0"]\').click(); true');
+          const corrupt = await waitFor(page, 'document.getElementById("corruptFile") && document.getElementById("corruptFile").textContent', 'Lv.2 corrupt file');
+          assert.ok(corrupt.includes('周报活动方案_冲突.doc'), 'corrupt filename missing: ' + corrupt);
+          await waitFor(page, '!!document.querySelector(\'[data-action="desk-add"]:not([disabled])\')', 'Lv.2 add desk');
+          await page.eval('document.querySelector(\'[data-action="desk-add"]\').click(); true');
+          await waitFor(page, '!!document.querySelector(\'[data-desk-card="2"]\')', 'Lv.2 desk 2');
+          await page.eval('document.querySelector(\'[data-action="assign"][data-task="B"][data-desk="1"]\').click(); true');
+        } else if (i === 2) {
+          // Lv.3 sticky notes: wrong bins bounce, right bins sort, report appears
+          await waitFor(page, '!!document.querySelector(\'[data-action="sort"][data-bin="soul"]:not([disabled])\')', 'Lv.3 note 1');
+          await page.eval('document.querySelector(\'[data-action="sort"][data-bin="memory"]\').click(); true');
+          assert.equal(await page.eval('!!document.querySelector(".sticky-note.is-bounce")'), true);
+          await waitFor(page, '!!document.querySelector(\'[data-action="sort"][data-bin="soul"]:not([disabled])\')', 'Lv.3 note 1 retry');
+          await page.eval('document.querySelector(\'[data-action="sort"][data-bin="soul"]\').click(); true');
+          await waitFor(page, 'document.getElementById("activeNote") && document.getElementById("activeNote").textContent.includes("破折号")', 'Lv.3 note 2');
+          await waitFor(page, '!!document.querySelector(\'[data-action="sort"][data-bin="memory"]:not([disabled])\')', 'Lv.3 note 2 ready');
+          await page.eval('document.querySelector(\'[data-action="sort"][data-bin="memory"]\').click(); true');
+          await waitFor(page, 'document.getElementById("activeNote") && document.getElementById("activeNote").textContent.includes("活动 PPT")', 'Lv.3 note 3');
+          await waitFor(page, '!!document.getElementById("comboPill") && !document.getElementById("comboPill").hidden', 'Lv.3 combo pill');
+          await waitFor(page, '!!document.querySelector(\'[data-action="sort"][data-bin="memory"]:not([disabled])\')', 'Lv.3 note 3 ready');
+          await page.eval('document.querySelector(\'[data-action="sort"][data-bin="memory"]\').click(); true');
+          const wrong3 = await waitFor(page, 'document.getElementById("stageCaption").textContent', 'Lv.3 wrong note 3');
+          assert.ok(wrong3.length > 0, 'missing wrong note caption');
+          await waitFor(page, '!!document.querySelector(\'[data-action="sort"][data-bin="items"]:not([disabled])\')', 'Lv.3 note 3 retry');
+          await page.eval('document.querySelector(\'[data-action="sort"][data-bin="items"]\').click(); true');
+          await waitFor(page, 'document.getElementById("activeNote") && document.getElementById("activeNote").textContent.includes("聚餐")', 'Lv.3 note 4');
+          await waitFor(page, '!!document.querySelector(\'[data-action="sort"][data-bin="soul"]:not([disabled])\')', 'Lv.3 note 4 ready');
+          await page.eval('document.querySelector(\'[data-action="sort"][data-bin="soul"]\').click(); true');
+          await waitFor(page, '!!document.querySelector(\'[data-action="sort"][data-bin="trash"]:not([disabled])\')', 'Lv.3 note 4 retry');
+          await page.eval('document.querySelector(\'[data-action="sort"][data-bin="trash"]\').click(); true');
+          await waitFor(page, '!!document.querySelector(".q2-report") && document.getElementById("clutterPct").textContent === "8%"', 'Lv.3 sorted report');
         }
         await waitFor(page, '!!document.querySelector(\'[data-action="next"]\')', 'Lv.' + (i + 1) + ' unlocked');
         const chipDone = await page.eval('document.querySelector(\'[data-action="chip"][data-quest="' + i + '"]\').classList.contains("done")');
@@ -432,17 +531,45 @@ async function runBrowserChecks() {
       await waitFor(page, '!!document.querySelector(".grad-card")', 'graduation view');
     });
 
-    await check('graduation: Canvas PNG export, badge text summary, personalized share copy', async () => {
-      const canvasInfo = await page.eval(`(() => {
+    await check('graduation: earned stats/title, Canvas PNG export, badge text summary, personalized share copy', async () => {
+      const grad = await page.eval(`(() => {
         const c = document.getElementById('shareCanvas');
-        const url = c.toDataURL('image/png');
-        return { hidden: c.hidden, len: url.length, head: url.slice(0, 22), width: c.width, height: c.height };
+        const raw = JSON.parse(localStorage.getItem('learn-orca:v3'));
+        return {
+          title: document.getElementById('funTitle').textContent,
+          stats: document.getElementById('gradStats').textContent,
+          canvasHidden: c.hidden,
+          len: c.toDataURL('image/png').length,
+          head: c.toDataURL('image/png').slice(0, 22),
+          width: c.width,
+          height: c.height,
+          version: raw.version,
+          chaos: raw.chaos,
+          sound: raw.sound,
+          statsSaved: raw.stats
+        };
       })()`);
-      assert.equal(canvasInfo.hidden, false);
-      assert.equal(canvasInfo.width, 1200);
-      assert.equal(canvasInfo.height, 900);
-      assert.equal(canvasInfo.head, 'data:image/png;base64,');
-      assert.ok(canvasInfo.len > 5000, 'PNG export too small: ' + canvasInfo.len);
+      assert.equal(grad.title, '凌晨两点叫醒老板专业户');
+      assert.ok(grad.stats.includes('6 关全通'), 'stats missing cleared: ' + grad.stats);
+      assert.ok(grad.stats.includes('失误 12 次'), 'stats missing mistakes: ' + grad.stats);
+      assert.ok(grad.stats.includes('吵醒老板 1 次'), 'stats missing boss count: ' + grad.stats);
+      assert.equal(grad.canvasHidden, false);
+      assert.equal(grad.width, 1200);
+      assert.equal(grad.height, 900);
+      assert.equal(grad.head, 'data:image/png;base64,');
+      assert.ok(grad.len > 5000, 'PNG export too small: ' + grad.len);
+      assert.equal(grad.version, 3);
+      assert.equal(grad.chaos, true);
+      assert.equal(grad.sound, true);
+      assert.equal(grad.statsSaved.totalMistakes, 12);
+      assert.equal(grad.statsSaved.quotaHits, 1);
+      assert.equal(grad.statsSaved.crashes, 1);
+      assert.equal(grad.statsSaved.misfiledNotes, 3);
+      assert.equal(grad.statsSaved.delegationMistakes, 2);
+      assert.equal(grad.statsSaved.wokeBoss, 1);
+      assert.equal(grad.statsSaved.vpnTangles, 1);
+      assert.ok(typeof grad.statsSaved.startedAt === 'number' && typeof grad.statsSaved.finishedAt === 'number');
+      assert.ok(grad.statsSaved.finishedAt >= grad.statsSaved.startedAt);
 
       const summary = await page.eval(`(() => ({
         items: document.querySelectorAll('.grad-badge-list .gbs-item').length,
@@ -467,7 +594,9 @@ async function runBrowserChecks() {
       await page.eval('window.__copied = ""; document.getElementById("copyShareBtn").click(); true');
       const named = await waitFor(page, 'window.__copied || false', 'named share copy');
       assert.ok(named.includes('小鲸'), 'share copy missing nickname: ' + named);
-      assert.ok(named.includes('淡定总控官'), 'share copy missing title: ' + named);
+      assert.ok(named.includes('凌晨两点叫醒老板专业户'), 'share copy missing title: ' + named);
+      assert.ok(named.includes('6 关全通'), 'share copy missing stats: ' + named);
+      assert.ok(named.includes('失误 12 次'), 'share copy missing mistake count: ' + named);
       assert.ok(named.includes('https://pr1p.github.io/learn-orca/'), 'share copy missing URL');
 
       await page.eval(`(() => {
@@ -483,6 +612,7 @@ async function runBrowserChecks() {
       assert.ok(!unnamed.includes('小鲸'), 'unnamed copy still includes nickname');
       assert.ok(!unnamed.includes('我是 '), 'unnamed copy has named prefix');
       assert.ok(unnamed.includes('我在 Orca 新手村 6 关全通'), 'unnamed copy template wrong');
+      assert.ok(unnamed.includes('凌晨两点叫醒老板专业户'), 'unnamed copy missing title');
     });
 
     await check('canvas failure degrades to text diploma without throwing', async () => {
@@ -562,7 +692,7 @@ async function runBrowserChecks() {
         document.querySelectorAll('.cheat-card')[2].querySelector('[data-action="practice"]').click();
         return true;
       })()`);
-      await waitFor(page, '!!document.querySelector(\'[data-action="beat1"]:not([disabled])\') && document.getElementById("tab-quests").getAttribute("aria-selected") === "true"', 'practice into Lv.3');
+      await waitFor(page, 'document.getElementById("tab-quests").getAttribute("aria-selected") === "true" && !!document.querySelector(\'[data-action="sort"]\')', 'practice into Lv.3');
       const info = await page.eval(`(() => ({
         title: document.querySelector('.quest h2').textContent,
         pressed: document.querySelector('[data-action="chip"][data-quest="2"]').getAttribute('aria-pressed'),
@@ -612,19 +742,19 @@ async function runBrowserChecks() {
       await page.eval('document.querySelector(\'.loc-thumb[data-quest="1"]\').click(); true');
       await waitFor(page, '!!document.querySelector("#locModal .loc-practice")', 'reopen locator');
       await page.eval('document.querySelector("#locModal .loc-practice").click(); true');
-      await waitFor(page, '!document.getElementById("locModal") && document.getElementById("tab-quests").getAttribute("aria-selected") === "true" && !!document.querySelector(\'[data-action="beat1"]\')', 'practice from locator');
+      await waitFor(page, '!document.getElementById("locModal") && document.getElementById("tab-quests").getAttribute("aria-selected") === "true" && !!document.querySelector(\'[data-action="desk-add"]\')', 'practice from locator');
       assert.equal(await page.eval('document.getElementById("app").hasAttribute("inert")'), false);
     });
 
-    await check('zero horizontal overflow at 340 / 380 / 920px (grad, cheat, quest views)', async () => {
-      const widths = [340, 380, 920];
+    await check('zero horizontal overflow at 340 / 380 / 390 / 420 / 920px (quests, grad, cheat views)', async () => {
+      const widths = [340, 380, 390, 420, 920];
       async function overflowAt() {
         return page.eval(`new Promise((resolve) => requestAnimationFrame(() => {
           const root = document.documentElement;
           const offenders = [];
           const vw = window.innerWidth;
           if (root.scrollWidth > vw + 1) offenders.push('documentElement scrollWidth=' + root.scrollWidth);
-          document.querySelectorAll('#app, .grad-card, .cheat-grid, .cheat-card, .quest, .stage-shell, .share-preview').forEach((el) => {
+          document.querySelectorAll('#app, .topbar, .top-controls, .grad-card, .cheat-grid, .cheat-card, .quest, .stage-shell, .stage, .stage-tray, .share-preview').forEach((el) => {
             const rect = el.getBoundingClientRect();
             if (rect.right > vw + 1) offenders.push((el.id || el.className) + ' right=' + Math.round(rect.right));
           });
@@ -635,12 +765,16 @@ async function runBrowserChecks() {
         await page.send('Emulation.setDeviceMetricsOverride', { width: w, height: 900, deviceScaleFactor: 1, mobile: false });
         await sleep(60);
       }
-      // currently on quests view (quest 1 from locator practice, unchanged view is 1) — capture quest view
-      for (const w of widths) {
-        await setWidth(w);
-        const info = await overflowAt();
-        assert.equal(info.width, w);
-        assert.deepEqual(info.offenders, [], 'quest view overflow at ' + w + 'px');
+      for (let qi = 0; qi < 6; qi++) {
+        await setWidth(920);
+        await page.eval('document.querySelector(\'[data-action="chip"][data-quest="' + qi + '"]\').click(); true');
+        await waitFor(page, 'document.getElementById("stage") && document.getElementById("stage").dataset.scene === "' + ['chat', 'q1', 'q2', 'fleet', 'q3', 'mobile'][qi] + '"', 'quest ' + qi + ' view');
+        for (const w of widths) {
+          await setWidth(w);
+          const info = await overflowAt();
+          assert.equal(info.width, w);
+          assert.deepEqual(info.offenders, [], 'quest ' + qi + ' view overflow at ' + w + 'px');
+        }
       }
       await setWidth(920);
       // grad view
@@ -695,16 +829,47 @@ async function runBrowserChecks() {
       const afterTheme = await togglePage.eval('document.documentElement.dataset.theme');
       assert.equal(afterTheme, expectedTheme);
       const saved = await togglePage.eval(`(() => {
-        const raw = localStorage.getItem('learn-orca:v2');
+        const raw = localStorage.getItem('learn-orca:v3');
         const data = JSON.parse(raw);
-        return { version: data.version, theme: data.theme, lang: data.lang, hasNick: typeof data.nickname === 'string' };
+        return { version: data.version, theme: data.theme, lang: data.lang, hasNick: typeof data.nickname === 'string', chaos: data.chaos, sound: data.sound };
       })()`);
-      assert.equal(saved.version, 2);
+      assert.equal(saved.version, 3);
       assert.equal(saved.theme, expectedTheme);
       assert.equal(saved.lang, 'zh');
       assert.equal(saved.hasNick, true);
+      assert.equal(saved.chaos, false);
+      assert.equal(saved.sound, true);
       await togglePage.eval('document.getElementById("themeBtn").click(); true');
       assert.equal(await togglePage.eval('document.documentElement.dataset.theme'), before.theme);
+      assert.deepEqual(togglePage.errors, []);
+    });
+
+    await check('early model swap is silky zero-interruption and sound engine fails safe', async () => {
+      const caption = await togglePage.eval(`(() => {
+        document.querySelector('[data-action="chip"][data-quest="0"]').click();
+        document.querySelector('[data-action="chat-start"]').click();
+        document.getElementById('modelPill').click();
+        document.querySelector('[data-action="model-pick"][data-model="B"]').click();
+        return document.getElementById('stageCaption').textContent;
+      })()`);
+      assert.ok(caption.includes('丝滑零中断'), 'early switch caption wrong: ' + caption);
+      await waitFor(togglePage, '!!document.querySelector(\'[data-action="next"]\')', 'early swap finishes Lv.1');
+      const after = await togglePage.eval(`(() => {
+        const raw = JSON.parse(localStorage.getItem('learn-orca:v3'));
+        return { quotaHits: raw.stats.quotaHits, totalMistakes: raw.stats.totalMistakes };
+      })()`);
+      assert.equal(after.quotaHits, 0);
+      assert.equal(after.totalMistakes, 0);
+      await togglePage.eval(`(() => {
+        window.AudioContext = function () { throw new Error('audio blocked'); };
+        window.webkitAudioContext = undefined;
+        document.getElementById('soundBtn').click();
+        document.getElementById('soundBtn').click();
+        document.querySelector('[data-action="replay"]').click();
+        document.querySelector('[data-action="chat-start"]').click();
+        return true;
+      })()`);
+      await sleep(120);
       assert.deepEqual(togglePage.errors, []);
     });
     togglePage.close();
@@ -712,9 +877,9 @@ async function runBrowserChecks() {
     // ------------------------------------------------ legacy migration
     const legacyInit = FAST_TIMERS + ';try{localStorage.clear();localStorage.setItem(\'learn-orca-v1\',JSON.stringify({completed:[true,true,true,true,true,true],lang:"en",theme:"dark",decoyHits:2,nickname:"Old"}));}catch(e){}';
     const legacyPage = await openPage([legacyInit]);
-    await check('legacy learn-orca-v1 progress migrates to versioned learn-orca:v2', async () => {
+    await check('legacy learn-orca-v1 progress migrates to versioned learn-orca:v3 stats', async () => {
       const info = await legacyPage.eval(`(() => {
-        const raw = localStorage.getItem('learn-orca:v2');
+        const raw = localStorage.getItem('learn-orca:v3');
         const data = raw ? JSON.parse(raw) : null;
         return {
           lang: document.documentElement.lang,
@@ -722,18 +887,70 @@ async function runBrowserChecks() {
           title: document.getElementById('funTitle') ? document.getElementById('funTitle').textContent : '',
           version: data && data.version,
           nickname: data && data.nickname,
-          decoyHits: data && data.decoyHits
+          totalMistakes: data && data.stats && data.stats.totalMistakes,
+          hasStats: !!(data && data.stats && data.stats.quotaHits === 0)
         };
       })()`);
       assert.equal(info.lang, 'en');
       assert.equal(info.hasGrad, true);
-      assert.equal(info.title, 'Pitfall Hunter');
-      assert.equal(info.version, 2);
+      assert.equal(info.title, 'Calm Operator');
+      assert.equal(info.version, 3);
       assert.equal(info.nickname, 'Old');
-      assert.equal(info.decoyHits, 2);
+      assert.equal(info.totalMistakes, 2);
+      assert.equal(info.hasStats, true);
       assert.deepEqual(legacyPage.errors, []);
     });
     legacyPage.close();
+
+    // ------------------------------------------------ earned title priority / chaos spice
+    const titlePage = await openPage([FAST_TIMERS]);
+    await check('earned titles follow priority rules incl. chaos crash spice', async () => {
+      async function titleFor(patch) {
+        const stats = Object.assign({
+          totalMistakes: 0, quotaHits: 0, crashes: 0, misfiledNotes: 0,
+          delegationMistakes: 0, wokeBoss: 0, vpnTangles: 0,
+          startedAt: Date.now() - 62000, finishedAt: Date.now()
+        }, patch.stats || {});
+        const payload = {
+          version: 3,
+          completed: [true, true, true, true, true, true],
+          lang: patch.lang || 'zh',
+          theme: 'light',
+          chaos: !!patch.chaos,
+          sound: false,
+          stats: stats,
+          nickname: ''
+        };
+        await titlePage.eval(`window.__willReload = true; localStorage.setItem('learn-orca:v3', ${JSON.stringify(JSON.stringify(payload))}); location.reload(); true`);
+        await waitFor(titlePage, APP_BOOT + ' && !window.__willReload', 'title case reload');
+        await waitFor(titlePage, '!!document.querySelector(".grad-card")', 'title case grad');
+        return titlePage.eval(`(() => ({
+          title: document.getElementById('funTitle').textContent,
+          stats: document.getElementById('gradStats').textContent,
+          canvas: document.getElementById('shareCanvas').toDataURL('image/png').length
+        }))()`);
+      }
+      let info = await titleFor({ stats: { totalMistakes: 0 } });
+      assert.equal(info.title, '天生大管家');
+      assert.ok(info.stats.includes('零失误'), 'zero stat missing: ' + info.stats);
+      assert.ok(info.stats.includes('1 分 2 秒'), 'duration missing: ' + info.stats);
+      assert.ok(info.canvas > 5000);
+      info = await titleFor({ stats: { totalMistakes: 4, wokeBoss: 1, crashes: 3 } });
+      assert.equal(info.title, '凌晨两点叫醒老板专业户');
+      info = await titleFor({ stats: { totalMistakes: 1, crashes: 1 }, chaos: false });
+      assert.equal(info.title, '文件撞车见证者');
+      info = await titleFor({ stats: { totalMistakes: 1, crashes: 1 }, chaos: true });
+      assert.equal(info.title, '红温拍桌幸存者');
+      info = await titleFor({ stats: { totalMistakes: 2, misfiledNotes: 2 } });
+      assert.equal(info.title, '便签墙考古学家');
+      info = await titleFor({ stats: { totalMistakes: 1, quotaHits: 1 } });
+      assert.equal(info.title, '卡点续命大师');
+      info = await titleFor({ stats: { totalMistakes: 3, delegationMistakes: 3 } });
+      assert.equal(info.title, '淡定总控官');
+      assert.ok(info.stats.includes('失误 3 次'), 'mistake stat missing: ' + info.stats);
+      assert.deepEqual(titlePage.errors, []);
+    });
+    titlePage.close();
 
     // ------------------------------------------------ storage denied
     const deniedInit = FAST_TIMERS + ';Object.defineProperty(window,"localStorage",{configurable:true,get:function(){throw new DOMException("blocked","SecurityError");}});';
@@ -765,16 +982,16 @@ async function runBrowserChecks() {
       // game still works without storage
       await deniedPage.eval(`(() => {
         document.querySelector('[data-action="chip"][data-quest="1"]').click();
-        document.querySelector('[data-action="beat1"]').click();
+        document.querySelector('[data-action="desk-add"]').click();
         return true;
       })()`);
-      await waitFor(deniedPage, '!!document.querySelector(\'[data-action="card"][data-card="fix"]:not([disabled])\')', 'beat 2 with blocked storage');
+      await waitFor(deniedPage, '!!document.querySelector(\'[data-desk-card="2"]\')', 'hands-on quest with blocked storage');
       assert.deepEqual(deniedPage.errors, []);
     });
     deniedPage.close();
 
     // ------------------------------------------------ Orca host mock
-    const hostInit = FAST_TIMERS + ';try{localStorage.clear();localStorage.setItem(\'learn-orca:v2\',JSON.stringify({version:2,completed:[true,true,true,true,true,true],lang:"zh",theme:"light",decoyHits:0,nickname:"HostUser"}));}catch(e){}' +
+    const hostInit = FAST_TIMERS + ';try{localStorage.clear();localStorage.setItem(\'learn-orca:v3\',JSON.stringify({version:3,completed:[true,true,true,true,true,true],lang:"zh",theme:"light",chaos:false,sound:false,stats:{totalMistakes:0,quotaHits:0,crashes:0,misfiledNotes:0,delegationMistakes:0,wokeBoss:0,vpnTangles:0,startedAt:1700000000000,finishedAt:1700000060000},nickname:"HostUser"}));}catch(e){}' +
       ';window.__hostCalls=[];window.orca={host:{has:function(m){return m==="shell.openExternal"||m==="files.saveAs";}},shell:{openExternal:function(url){window.__hostCalls.push({type:"open",url:url});return Promise.resolve({opened:true});}},files:{saveAs:function(opts){var bytes=opts.data instanceof ArrayBuffer?new Uint8Array(opts.data):null;window.__hostCalls.push({type:"save",suggestedName:opts.suggestedName,mimeType:opts.mimeType,isBuffer:!!bytes,byteLength:bytes?bytes.byteLength:-1,sig:bytes?Array.from(bytes.slice(0,8)):null});return Promise.resolve({status:"saved"});}}};';
     const hostPage = await openPage([hostInit]);
     await check('Orca host APIs: openExternal for Star links and files.saveAs for PNG export', async () => {

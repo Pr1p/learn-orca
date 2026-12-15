@@ -1,9 +1,9 @@
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'learn-orca:v2';
-  const STORAGE_VERSION = 2;
-  const LEGACY_STORAGE_KEYS = ['learn-orca-v1'];
+  const STORAGE_KEY = 'learn-orca:v3';
+  const STORAGE_VERSION = 3;
+  const LEGACY_STORAGE_KEYS = ['learn-orca:v2', 'learn-orca-v1'];
 
   const I18N = {
     zh: {
@@ -572,6 +572,500 @@
     }
   };
 
+  const V4 = {
+    zh: {
+      ui: {
+        sub: '6 个真动手小关卡，3 分钟玩懂 Orca 怎么干活',
+        stepShort: ['上手', '救场', '解锁'],
+        toneChill: '正常',
+        toneChaos: '咆哮',
+        toneChillAria: '切换到咆哮弹幕模式',
+        toneChaosAria: '切回正常模式',
+        soundOnAria: '关闭音效',
+        soundOffAria: '打开音效',
+        soundOnTitle: '音效：开',
+        soundOffTitle: '音效：关'
+      },
+      juice: {
+        zen: '……行，真安静。舒服了。',
+        danmakuMistake: ['？？？', '拍桌.gif', '午夜凶铃', '哥们？？', '这也能错？'],
+        danmakuClear: ['这波舒服了', '丝滑', '好活', 'W']
+      },
+      chat: {
+        sceneCap: '一个黑乎乎的命令行窗口，一篇写到一半的长稿。先点下面卡片切进 Chat UI。',
+        startCard: '切进 Chat UI 开始写长稿',
+        runningCap: '稿子在写了，盯住右上角模型胶囊，额度见红就点它换满血号！',
+        haltedCap: '撞额度红灯了！快点上面模型胶囊换满血号',
+        haltedChaos: '哥们你在干嘛啊！！额度撞红了还干等？上面胶囊点一下换号啊！！',
+        switcherHint: '选一个模型续命',
+        switchedCap: '丝滑零中断！切到满血号，稿子接着写，上下文一句没丢。',
+        resumedCap: '满血号接上了，从刚才那一段接着写，上下文一句没丢。',
+        fixCap: '黑框变成清爽的聊天界面，额度见底就原地换号，稿子写完，上下文全在。',
+        pillA: '模型 A · {n}%',
+        pillB: '模型 B · 满血',
+        modelA: '模型 A',
+        modelB: '模型 B · 满血备用号',
+        locked: '100% 耗尽',
+        switchPrompt: '点这里切换模型',
+        quotaLabel: '额度',
+        draftLabel: '长稿进度'
+      },
+      q1: {
+        sceneCap: '桌面 1 已经开好，任务 A 和任务 B 等着上桌。',
+        hint: '每个任务独占一张桌面。分错桌会互相覆盖，先分好再让它们同时开写。',
+        deskLabel: '桌面 {n}',
+        addDesk: '+ 开一张新桌面',
+        desksOpened: '桌面 2 已开',
+        taskA: '任务 A · 周报',
+        taskB: '任务 B · 活动方案',
+        assignTo: '放 桌面 {n}',
+        pendingLabel: '待分桌',
+        deskEmpty: '空着等任务',
+        runningCap: '两条进度并排开跑，互不覆盖。',
+        partialCap: '第一份落桌了，把另一份也分到自己的桌面。',
+        addCap: '桌面 2 开好了！把活动方案放到新桌面去。',
+        crashCap: '挤在一张桌上互相覆盖了！先点「+ 开一张新桌面」把方案挪过去。',
+        crashChaos: '哥们你在干嘛啊！！俩人挤一张桌把周报涂成浆糊了啊！！',
+        fixCap: '桌面一分，两条进度同时跑满：周报归周报，方案归方案。',
+        writingLabel: '写稿中',
+        doneLabel: '完成',
+        corruptLabel: '撞车文件',
+        corruptFile: '周报活动方案_冲突.doc'
+      },
+      q2: {
+        sceneCap: '四张便签混在一起，助手快分不清谁是谁了。',
+        hint: '把当前便签点到正确的格子里：长期规矩、长期偏好、临时任务，废稿直接扔。',
+        clutterLabel: '杂乱度',
+        comboLabel: '连对 x{n}',
+        progressLabel: '{n}/4',
+        sortedLabel: '已归位',
+        bins: { soul: 'SOUL · 长期规矩', memory: 'MEMORY · 一页偏好', items: 'Items · 任务白板', trash: '🗑️ 直接扔掉' },
+        reportTitle: '今日周报',
+        reportBullets: ['3 条重点已列好，官话清零', '大白话短句，顺手避开破折号', '明天 15:00 活动 PPT 单独挂在 Items'],
+        sortGoodCap: '啪，归位！记忆墙清爽了一点。',
+        fixCap: '四张便签各归各位：SOUL 管规矩，MEMORY 管偏好，Items 管临时任务，废稿直接扔。',
+        notes: [
+          {
+            text: '写周报别用官话，先列 3 条重点',
+            bin: 'soul',
+            wrong: '这是长期规矩，应该放进 SOUL 长期规矩。',
+            wrongChaos: '哥们你在干嘛啊！！写周报的规矩往别处拍？这是长期规矩啊！！'
+          },
+          {
+            text: '老板讨厌破折号，偏爱大白话短句',
+            bin: 'memory',
+            wrong: '这是老板的长期偏好，放进 MEMORY 一页偏好。',
+            wrongChaos: '哥们你在干嘛啊！！老板的口味怎么能塞错格子？！'
+          },
+          {
+            text: '明天下午 3 点要交的活动 PPT',
+            bin: 'items',
+            wrong: '日历翻到了下周：助手把「明天交活动 PPT」写进了下周周报！',
+            wrongChaos: '哥们你在干嘛啊！！明天的活动 PPT 被你埋进长期规矩了？！'
+          },
+          {
+            text: '上周已经取消的聚餐草稿',
+            bin: 'trash',
+            wrong: '助手抬头问：「今晚聚餐订几桌？」',
+            wrongChaos: '兄弟把上周聚餐塞进记忆墙，助手今晚真去订桌了啊！！'
+          }
+        ]
+      },
+      fleet: {
+        sceneCap: '三件事排队找大管家报销：先看该谁开口，再看该派给谁。',
+        hint: '汇报类留给大管家直接说，重活装进 Agent Mail 派给后台 Worker。',
+        taskProgress: '任务 {n}/3',
+        comboLabel: '连对 x{n}',
+        mainTitle: '大管家 Bot',
+        workerQueue: '后台 Worker 队列',
+        worker1: 'Worker 1 · 调研',
+        worker2: 'Worker 2 · 排版',
+        idle: '空闲',
+        working: '干活中',
+        done: '完成 ✓',
+        mailLabel: 'Agent Mail',
+        mainContext: '主上下文',
+        overflow: '串台警告！',
+        toMain: '留给主 Bot 直接说',
+        toWorker: '装 Agent Mail 派后台 Worker',
+        dispatchCap: '装进 Agent Mail 信封，飞到后台 Worker 去干！',
+        mainCap: '这句话留在主 Bot，直接汇报给老板。',
+        nextCap: '下一件来了，看看该谁干。',
+        doneCap: '大管家只聊重点，重活全装信封派给后台 Worker，各干各的不串台。',
+        reportedBubble: '刚出炉的结论，马上向老板汇报',
+        tasks: [
+          {
+            text: '给老板汇报刚出炉的结论',
+            wrongWorker: '结论还得主管家来汇报呀！',
+            chaosWrong: '哥们你在干嘛啊！！给老板的结论派给后台搬运工了？！'
+          },
+          {
+            text: '后台翻 20 份资料做竞品整理',
+            wrongMain: '主聊天框被 20 份资料撑爆了，串台警告！',
+            chaosWrong: '哥们你在干嘛啊！！20 份资料倒进主聊天框，上下文直接串台啦！！'
+          },
+          {
+            text: '把 30 页文档批量统一改格式',
+            wrongMain: '30 页排版也塞进主聊天框，大管家要冒烟了！',
+            chaosWrong: '大哥 30 页排版也往主聊天框塞？！大管家要冒烟了！！'
+          }
+        ]
+      },
+      q3: {
+        sceneCap: '凌晨值班台：四件事会一件件冒出来，选对处理方式，别吵醒老板。',
+        hint: '没事就 NO_REPLY，高危件事挂 Needs you 拍板卡，写成的好活直接发。',
+        bossMeter: '老板清静值',
+        bossSleep: '老板在睡觉',
+        bossGrumpy: '大半夜两点没事别叫我！',
+        bossHappy: '老板很满意',
+        workerStatus: '后台队列',
+        queueFree: '畅通，没被卡住',
+        queueBusy: '继续跑下一件',
+        queueDone: '全部收工 ✓',
+        eventProgress: '第 {n}/4 件',
+        comboLabel: '连对 x{n}',
+        needsTitle: 'Needs you',
+        needsBody: '要往全员大群发正式通知，现在发吗？',
+        needsMeta: '高危动作 · 你点头才执行',
+        approve: '批准发送',
+        approvedBadge: '已批准 ✓',
+        bNoreply: 'NO_REPLY 闭嘴',
+        bNeeds: '挂 Needs you 拍板卡',
+        bMsg: '直接发消息',
+        noreplyCap: '没事的巡检安静退场：NO_REPLY，老板继续睡。',
+        needsCap: '拍板卡挂上去了，Worker 一刻没干等，继续跑去干下一件。',
+        msgCap: '周报润色完直接交付，干净利落。',
+        returnCap: '2 小时后，老板点开了刚才那张 Needs you 卡片。点卡片上的「批准发送」。',
+        approvedCap: '你一点批准，加密会话醒来把群通知发出去，全部收工变绿。',
+        fixCap: '平时休眠省心，高危异步等你拍板不卡队列，没事安静退场。',
+        alertDanger: '直发全员大群 · 差点社死',
+        alertSwallow: '重要通知被吞',
+        alertHidden: '好活藏起来了',
+        events: [
+          {
+            tag: '定时巡检',
+            text: '凌晨 02:10 定时巡检：一切正常，无异常',
+            wrongMsg: '大半夜两点没事别叫我！',
+            wrongNeeds: '这点小事也挂拍板卡？老板被叮醒了！',
+            chaosWrong: '大哥凌晨两点跟我说一切正常？！让我睡会吧！！'
+          },
+          {
+            tag: '高危通知',
+            text: '准备往 200 人全员大群发正式通知（高危）',
+            wrongMsg: '没经确认直发全员大群，差点社死！',
+            wrongNoreply: '这么重要的通知怎么直接吞掉了？',
+            chaosWrongMsg: '哥们你在干嘛啊！！200 人大群说发就发？！社死热搜预定！！',
+            chaosWrongNoreply: '大哥全员通知你 NO_REPLY 吞了？200 个人还在等消息呢！！'
+          },
+          {
+            tag: '周报成果',
+            text: '日常周报已按模板润色完毕',
+            wrongNoreply: '写完的好活别藏着呀！',
+            wrongNeeds: '周报成果不用再挂拍板卡，直接交付就好。',
+            chaosWrongNoreply: '哥们你在干嘛啊！！写完的周报 NO_REPLY 吞了？白干了？！',
+            chaosWrongNeeds: '周报都写完了还挂拍板卡？直接发啊！！'
+          },
+          {
+            tag: '老板回来啦',
+            text: '2 小时后，老板点开了刚才那张 Needs you 卡片',
+            hint: '点浮着的 Needs you 卡片上的「批准发送」',
+            chaosWrong: ''
+          }
+        ]
+      },
+      mobile: {
+        sceneCap: '你窝在沙发上，家里电脑的助手停在一张「等你拍板」卡前。先选连接方式。',
+        hint: '别自己缠网线，扫码配对 Orca Mobile 最省事。',
+        vpnLabel: '自己折腾内网穿透 / VPN',
+        qrLabel: '扫码配对 Orca Mobile',
+        vpnFail: '网线缠成一团红，连接超时，拍板卡还在原地等。',
+        vpnChaos: '哥们你在干嘛啊！！大晚上自己缠一身网线？直接扫码啊！！',
+        pairCap: '扫一下码，手机和家里电脑配对成功，中继上了锁，只负责转交看不见内容。',
+        phoneCap: '拍板卡出现在手机上了，就在手机屏幕上点「批准发送」。',
+        approvedCap: '加密小包穿过中继飞回家，电脑立刻收工变绿。',
+        fixCap: '手机扫码配对就能远程拍板，中继只转交加密小包，看不见你的内容。',
+        approve: '批准发送',
+        padlockHint: '点一下中继上的锁，看看它能看到什么',
+        cipher: '0x9fA3…🔒 中继只看见乱码'
+      },
+      grad: {
+        titles: {
+          natural: '天生大管家',
+          boss: '凌晨两点叫醒老板专业户',
+          crash: '文件撞车见证者',
+          crashChaos: '红温拍桌幸存者',
+          sticky: '便签墙考古学家',
+          quota: '卡点续命大师',
+          calm: '淡定总控官'
+        },
+        statsCleared: '6 关全通',
+        statsZero: '零失误',
+        statsMistakes: '失误 {n} 次',
+        statsMistakeOne: '失误 1 次',
+        statsBoss: '吵醒老板 {n} 次',
+        durationSec: '{n} 秒',
+        durationMin: '{m} 分 {s} 秒',
+        durationHour: '{h} 小时 {m} 分',
+        durationCap: '6 小时+',
+        statsSep: ' · ',
+        shareText: '我在 Orca 新手村 6 关全通，拿到「{title}」称号！{stats}。3 分钟玩懂分桌、记忆、组队和手机遥控，你也来试试：',
+        shareTextNamed: '我是 {name}，在 Orca 新手村 6 关全通，拿到「{title}」称号！{stats}。3 分钟玩懂分桌、记忆、组队和手机遥控，你也来试试：'
+      }
+    },
+    en: {
+      ui: {
+        sub: '6 hands-on mini-games, 3 minutes, real Orca ideas',
+        stepShort: ['Play', 'Fix', 'Unlock'],
+        toneChill: 'Chill',
+        toneChaos: 'Chaos',
+        toneChillAria: 'Switch to Chaos meltdown mode',
+        toneChaosAria: 'Switch back to Chill mode',
+        soundOnAria: 'Turn sound off',
+        soundOffAria: 'Turn sound on',
+        soundOnTitle: 'Sound: on',
+        soundOffTitle: 'Sound: off'
+      },
+      juice: {
+        zen: '...oh. Wait. It just works. Clean. W.',
+        danmakuMistake: ['DUD WHAT', 'DESK SLAM', 'CHAT???', 'BRO??', 'NO WAY'],
+        danmakuClear: ['ACTUAL W', 'SO CLEAN', 'GG', 'NICE']
+      },
+      chat: {
+        sceneCap: 'A scary black terminal and a long draft half written. Tap the card below to switch into Chat UI.',
+        startCard: 'Switch to Chat UI and start the long draft',
+        runningCap: 'The draft is moving. Watch the model pill up top and tap it to swap before quota hits 100%!',
+        haltedCap: 'Quota hit the red line! Tap the model pill up top and switch to the full backup.',
+        haltedChaos: 'BRO THE QUOTA IS RED AND YOU ARE JUST STARING?! TAP THE PILL UP TOP!!',
+        switcherHint: 'Pick a model to keep going',
+        switchedCap: 'Silky zero-interruption! Swapped to the backup and the draft keeps going with full context.',
+        resumedCap: 'Backup model is live. Picking up right where it stopped, context intact.',
+        fixCap: 'The black box turns into clean chat. Swap the model in place when quota runs low and finish the draft with every bit of context.',
+        pillA: 'Model A · {n}%',
+        pillB: 'Model B · full',
+        modelA: 'Model A',
+        modelB: 'Model B · full backup',
+        locked: '100% used',
+        switchPrompt: 'Tap to switch models',
+        quotaLabel: 'Quota',
+        draftLabel: 'Long draft'
+      },
+      q1: {
+        sceneCap: 'Desk 1 is ready, and Task A and Task B are waiting to land.',
+        hint: 'Each task gets its own desk. If they share one, they overwrite each other. Split them, then let both write.',
+        deskLabel: 'Desk {n}',
+        addDesk: '+ Open a new desk',
+        desksOpened: 'Desk 2 is open',
+        taskA: 'Task A · Weekly Report',
+        taskB: 'Task B · Event Plan',
+        assignTo: 'Send to Desk {n}',
+        pendingLabel: 'Waiting for a desk',
+        deskEmpty: 'Empty, waiting for a task',
+        runningCap: 'Both progress bars run side by side, no overwriting.',
+        partialCap: 'One draft landed. Give the other one its own desk.',
+        addCap: 'Desk 2 is ready! Move the Event Plan onto the new desk.',
+        crashCap: 'They collided on one desk! Click “+ Open a new desk” and move the plan over.',
+        crashChaos: 'DUD!! TWO AGENTS ON ONE DESK?! CHAT IS THIS REAL?!',
+        fixCap: 'One desk each, both bars fill together: report stays a report, plan stays a plan.',
+        writingLabel: 'Writing',
+        doneLabel: 'Done',
+        corruptLabel: 'Corrupted file',
+        corruptFile: 'Weekly_Event_Plan_CONFLICT.doc'
+      },
+      q2: {
+        sceneCap: 'Four sticky notes are mixed together and the helper is losing track.',
+        hint: 'Sort the current note into the right bin: long-term rule, preference, one-off task, or straight to trash.',
+        clutterLabel: 'Clutter',
+        comboLabel: 'Combo x{n}',
+        progressLabel: '{n}/4',
+        sortedLabel: 'Sorted',
+        bins: { soul: 'SOUL · Long-term rules', memory: 'MEMORY · One-page prefs', items: 'Items · Task board', trash: '🗑️ Trash it' },
+        reportTitle: 'Today’s Report',
+        reportBullets: ['3 key points up front, zero corporate fluff', 'Plain short sentences, no em-dashes', 'Tomorrow 3 PM event deck sits in Items'],
+        sortGoodCap: 'Snap, sorted! The wall feels a little lighter.',
+        fixCap: 'All four notes found a home: SOUL holds rules, MEMORY holds prefs, Items holds one-off tasks, and junk goes in the trash.',
+        notes: [
+          {
+            text: 'Weekly reports: no corporate fluff, lead with 3 key points',
+            bin: 'soul',
+            wrong: 'That is a long-term rule. It belongs in SOUL.',
+            wrongChaos: 'BRO WHY IS THE WEEKLY REPORT RULE ANYWHERE ELSE?! THAT IS A FOREVER RULE!!'
+          },
+          {
+            text: 'The boss hates em-dashes and loves plain short sentences',
+            bin: 'memory',
+            wrong: 'That is a long-term preference. It goes in MEMORY.',
+            wrongChaos: 'DUD THAT IS THE BOSS’S TASTE, WHY IS IT IN THE WRONG BIN?!'
+          },
+          {
+            text: 'Event deck due tomorrow at 3 PM',
+            bin: 'items',
+            wrong: 'The calendar flips to next week: the helper writes “Event deck due tomorrow” into next week’s report!',
+            wrongChaos: 'BRO IT IS DUE TOMORROW AND YOU FILED IT AS AN ETERNAL RULE?!'
+          },
+          {
+            text: 'Last week’s cancelled dinner draft',
+            bin: 'trash',
+            wrong: 'The helper asks: “How many tables should I book for tonight’s dinner?”',
+            wrongChaos: 'WHY IS LAST WEEK’S DINNER IN MEMORY?! CHAT HELP!!'
+          }
+        ]
+      },
+      fleet: {
+        sceneCap: 'Three jobs line up for the captain. Decide who speaks and who gets dispatched in the background.',
+        hint: 'Reporting stays with the captain. Heavy jobs fly out by Agent Mail to background Workers.',
+        taskProgress: 'Task {n}/3',
+        comboLabel: 'Combo x{n}',
+        mainTitle: 'Captain Bot',
+        workerQueue: 'Background Worker queue',
+        worker1: 'Worker 1 · Research',
+        worker2: 'Worker 2 · Format',
+        idle: 'Idle',
+        working: 'Working',
+        done: 'Done ✓',
+        mailLabel: 'Agent Mail',
+        mainContext: 'Main context',
+        overflow: 'Crossover warning!',
+        toMain: 'Keep with Captain Bot to say directly',
+        toWorker: 'Seal in Agent Mail for a background Worker',
+        dispatchCap: 'Sealed in Agent Mail, flying to a background Worker!',
+        mainCap: 'This line stays with Captain Bot for the boss update.',
+        nextCap: 'Next job is up. Who should take it?',
+        doneCap: 'The captain handles the talking, heavy jobs travel by envelope to background Workers, and nobody mixes notes.',
+        reportedBubble: 'Fresh conclusion, reporting to the boss now',
+        tasks: [
+          {
+            text: 'Report the fresh conclusion to the boss',
+            wrongWorker: 'The captain should brief the boss, not a background worker!',
+            chaosWrong: 'BRO YOU SENT THE BOSS BRIEF TO THE BACKROOM INTERN?!'
+          },
+          {
+            text: 'Dig through 20 docs for competitor research',
+            wrongMain: 'Main chat overflows with 20 docs, crossover warning!',
+            chaosWrong: 'DUD 20 DOCS IN THE MAIN CHAT?! CONTEXT IS EVERYWHERE!!'
+          },
+          {
+            text: 'Batch-format a 30-page document',
+            wrongMain: '30 pages of formatting in main chat? The captain is smoking!',
+            chaosWrong: 'BRO 30 PAGES IN MAIN CHAT?! CAPTAIN IS SMOKING!!'
+          }
+        ]
+      },
+      q3: {
+        sceneCap: '2 AM shift desk: four events arrive one by one. Pick the right move and keep the boss asleep.',
+        hint: 'Nothing new? NO_REPLY. Risky step? Needs you card. Finished good work? Send it.',
+        bossMeter: 'Boss peace',
+        bossSleep: 'Boss is sleeping',
+        bossGrumpy: 'Do not wake me at 2 AM for nothing!',
+        bossHappy: 'Boss is happy',
+        workerStatus: 'Background queue',
+        queueFree: 'Clear, not blocked',
+        queueBusy: 'Moving on to the next job',
+        queueDone: 'All done ✓',
+        eventProgress: 'Event {n}/4',
+        comboLabel: 'Combo x{n}',
+        needsTitle: 'Needs you',
+        needsBody: 'Send this notice to the all-hands group now?',
+        needsMeta: 'Risky step · runs only after your OK',
+        approve: 'Approve send',
+        approvedBadge: 'Approved ✓',
+        bNoreply: 'NO_REPLY quiet exit',
+        bNeeds: 'Post a Needs you card',
+        bMsg: 'Send message now',
+        noreplyCap: 'Routine check bows out quietly: NO_REPLY. The boss sleeps on.',
+        needsCap: 'The Needs you card floats onto the board. The Worker does not sit idle and moves straight on to the next job.',
+        msgCap: 'Polished report delivered straight away. Clean.',
+        returnCap: 'Two hours later, the boss opens that Needs you card. Tap Approve send on the card.',
+        approvedCap: 'One tap on Approve and the saved session wakes up, sends the notice, and turns green.',
+        fixCap: 'Sleep quietly on schedule, pause risky steps for your yes without blocking the queue, bow out when idle.',
+        alertDanger: 'Blasted all-hands · oh no',
+        alertSwallow: 'Critical notice swallowed',
+        alertHidden: 'Good work hidden',
+        events: [
+          {
+            tag: 'Scheduled check',
+            text: '02:10 AM scheduled check: all clear, nothing new',
+            wrongMsg: 'Do not wake me at 2 AM for nothing!',
+            wrongNeeds: 'A pinging Needs you card for this? Boss is awake!',
+            chaosWrong: "BRO IT'S 2 AM!! EVERYTHING IS FINE?! LET ME SLEEP!!"
+          },
+          {
+            tag: 'Risky notice',
+            text: 'About to send an official notice to the 200-person all-hands group (risky)',
+            wrongMsg: 'Straight to the 200-person group with no OK? Almost famous for the wrong reason!',
+            wrongNoreply: 'You swallowed a critical notice?!',
+            chaosWrongMsg: 'DUD YOU BLASTED ALL-HANDS WITHOUT ASKING?! TRENDING FOR THE WRONG REASON!!',
+            chaosWrongNoreply: 'BRO YOU NO_REPLY-ED AN ALL-HANDS NOTICE?! 200 PEOPLE ARE WAITING!!'
+          },
+          {
+            tag: 'Report ready',
+            text: 'Weekly report polished from the template',
+            wrongNoreply: 'Do not hide finished work!',
+            wrongNeeds: 'Finished reports do not need an approval card. Just deliver.',
+            chaosWrongNoreply: 'BRO YOU SILENCED A FINISHED REPORT?! ALL THAT WORK FOR NOTHING?!',
+            chaosWrongNeeds: 'THE REPORT IS DONE! WHY IS IT ON AN APPROVAL CARD?!'
+          },
+          {
+            tag: 'Boss is back',
+            text: '2 hours later, the boss opens that Needs you card',
+            hint: 'Tap Approve send on the floating Needs you card',
+            chaosWrong: ''
+          }
+        ]
+      },
+      mobile: {
+        sceneCap: 'You are on the couch. The home PC helper waits on a Needs you card. Pick a connection first.',
+        hint: 'Do not braid cables yourself. Scan to pair Orca Mobile.',
+        vpnLabel: 'DIY port forwarding / VPN',
+        qrLabel: 'Scan to pair Orca Mobile',
+        vpnFail: 'Red wires everywhere, the connection times out, and the card is still waiting.',
+        vpnChaos: 'BRO WHY ARE YOU BRAIDING CABLES AT MIDNIGHT?! JUST SCAN!!',
+        pairCap: 'One scan pairs your phone with the home PC. The relay locks up: it only passes sealed packets and cannot read them.',
+        phoneCap: 'The Needs you card is on your phone now. Tap Approve send right on the phone screen.',
+        approvedCap: 'A sealed packet zips through the relay, and the home PC finishes green.',
+        fixCap: 'Pair your phone with one scan and approve from anywhere. The relay only carries sealed packets it cannot read.',
+        approve: 'Approve',
+        padlockHint: 'Tap the padlock on the relay to see what it can read',
+        cipher: '0x9fA3…🔒 relay only sees gibberish'
+      },
+      grad: {
+        titles: {
+          natural: 'Natural Captain',
+          boss: '2 AM Boss Waker',
+          crash: 'Crash Test Survivor',
+          crashChaos: 'Desk-Slam Survivor',
+          sticky: 'Sticky-Note Archaeologist',
+          quota: 'Clutch Quota Saver',
+          calm: 'Calm Operator'
+        },
+        statsCleared: '6/6 cleared',
+        statsZero: 'zero mistakes',
+        statsMistakes: '{n} mistakes',
+        statsMistakeOne: '1 mistake',
+        statsBoss: 'boss woken {n}×',
+        durationSec: '{n}s',
+        durationMin: '{m}m {s}s',
+        durationHour: '{h}h {m}m',
+        durationCap: '6h+',
+        statsSep: ' · ',
+        shareText: 'I cleared all 6 quests in Orca Newbie Village and earned the "{title}" title! {stats}. Desks, memory, crews and phone approvals in 3 minutes. Try it:',
+        shareTextNamed: 'I\'m {name}. I cleared all 6 quests in Orca Newbie Village and earned the "{title}" title! {stats}. Desks, memory, crews and phone approvals in 3 minutes. Try it:'
+      }
+    }
+  };
+
+  function deepMergeV4(target, source) {
+    Object.keys(source).forEach(function (key) {
+      const val = source[key];
+      if (val && typeof val === 'object' && !Array.isArray(val) && target[key] && typeof target[key] === 'object' && !Array.isArray(target[key])) {
+        deepMergeV4(target[key], val);
+      } else {
+        target[key] = val;
+      }
+    });
+  }
+  deepMergeV4(I18N.zh, V4.zh);
+  deepMergeV4(I18N.en, V4.en);
+
   // Scene ids q1/q2/q3 are the original MVP scenes (now Lv.2, Lv.3, Lv.5).
   // decoy: 'calm' plays a fake-calm beat first; otherwise { phase, mood, ms }.
   // fix: 'needs' / 'phone' run an interactive approve sequence; else fixMs.
@@ -608,8 +1102,58 @@
     return document.getElementById(id);
   }
 
-  function freshQuest() {
-    return { beat: 1, phase: 'idle', mood: 'working', captionKey: 'sceneCap', feedback: null, busy: false };
+  function freshG(id) {
+    if (id === 'chat') {
+      return { started: false, model: 'A', quota: 60, progress: 0, halted: false, switcher: false, early: false, ticker: false, done: false };
+    }
+    if (id === 'q1') {
+      return { desks: 1, tasks: { A: null, B: null }, prog: { A: 0, B: 0 }, done: { A: false, B: false }, corrupt: false, running: false, ticker: false };
+    }
+    if (id === 'q2') {
+      return { idx: 0, combo: 0, maxCombo: 0, clutter: 92, busy: false, bounce: false, pop: false, lastBin: null };
+    }
+    if (id === 'fleet') {
+      return { idx: 0, combo: 0, workers: ['idle', 'idle'], mainDone: false, overflow: false, busy: false, fly: 0 };
+    }
+    if (id === 'q3') {
+      return { idx: 0, combo: 0, peace: 20, needsCard: false, approved: false, bossState: 'sleep', busy: false, alert: null };
+    }
+    return { step: 'connect', padlock: false, cipher: false, busy: false, approved: false };
+  }
+
+  function freshQuest(qid) {
+    const id = typeof qid === 'string' ? qid : 'q1';
+    return {
+      beat: 1,
+      phase: 'idle',
+      mood: id === 'q3' ? 'sleep' : 'working',
+      caption: { kind: 'key', key: 'sceneCap' },
+      captionTone: 'normal',
+      capSeq: 0,
+      zenKeep: false,
+      melted: false,
+      busy: false,
+      g: freshG(id)
+    };
+  }
+
+  function solvedG(id) {
+    if (id === 'chat') {
+      return { started: true, model: 'B', quota: 100, progress: 100, halted: false, switcher: false, early: true, ticker: false, done: true };
+    }
+    if (id === 'q1') {
+      return { desks: 2, tasks: { A: 1, B: 2 }, prog: { A: 100, B: 100 }, done: { A: true, B: true }, corrupt: false, running: false, ticker: false };
+    }
+    if (id === 'q2') {
+      return { idx: 4, combo: 4, maxCombo: 4, clutter: 8, busy: false, bounce: false, pop: false, lastBin: null };
+    }
+    if (id === 'fleet') {
+      return { idx: 3, combo: 3, workers: ['done', 'done'], mainDone: true, overflow: false, busy: false, fly: 0 };
+    }
+    if (id === 'q3') {
+      return { idx: 4, combo: 4, peace: 100, needsCard: true, approved: true, bossState: 'happy', busy: false, alert: null };
+    }
+    return { step: 'done', padlock: true, cipher: false, busy: false, approved: true };
   }
 
   let memorySaved = null;
@@ -681,18 +1225,37 @@
   const saved = loadSaved();
   probeStorage();
   const prefersDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  const savedStats = saved.stats && typeof saved.stats === 'object' ? saved.stats : {};
+  function statNum(v) {
+    return Number.isFinite(v) && v > 0 ? Math.floor(v) : 0;
+  }
+  function tsNum(v) {
+    return Number.isFinite(v) && v > 0 ? v : null;
+  }
   const state = {
     lang: saved.lang === 'en' ? 'en' : 'zh',
     theme: saved.theme === 'dark' || saved.theme === 'light' ? saved.theme : prefersDark ? 'dark' : 'light',
+    chaos: saved.chaos === true,
+    sound: saved.sound !== false,
     tab: 'quests',
     view: 0,
     completed: QUESTS.map(function () { return false; }),
     qs: [],
-    decoyHits: Number.isFinite(saved.decoyHits) && saved.decoyHits > 0 ? Math.floor(saved.decoyHits) : 0,
+    stats: {
+      totalMistakes: savedStats.totalMistakes !== undefined ? statNum(savedStats.totalMistakes) : statNum(saved.decoyHits),
+      quotaHits: statNum(savedStats.quotaHits),
+      crashes: statNum(savedStats.crashes),
+      misfiledNotes: statNum(savedStats.misfiledNotes),
+      delegationMistakes: statNum(savedStats.delegationMistakes),
+      wokeBoss: statNum(savedStats.wokeBoss),
+      vpnTangles: statNum(savedStats.vpnTangles),
+      startedAt: tsNum(savedStats.startedAt),
+      finishedAt: tsNum(savedStats.finishedAt)
+    },
     nickname: typeof saved.nickname === 'string' ? Array.from(saved.nickname).slice(0, 24).join('') : ''
   };
 
-  // ponytail: progress saved by the 3-quest build has a different shape; it is ignored (lang/theme kept).
+  // ponytail: old 3-quest / v2 saves keep only their completion flags; finer stats start fresh.
   if (Array.isArray(saved.completed) && saved.completed.length === N) {
     for (let i = 0; i < N; i++) state.completed[i] = !!saved.completed[i];
   }
@@ -701,14 +1264,27 @@
   } else {
     state.view = state.completed.findIndex(function (done) { return !done; });
     if (state.view < 0) state.view = 0;
+    if (state.stats.startedAt === null) state.stats.startedAt = Date.now();
   }
   state.qs = QUESTS.map(function (q, i) {
-    if (!state.completed[i]) return freshQuest();
+    if (!state.completed[i]) return freshQuest(q.id);
     return doneQuest(q);
   });
 
   function doneQuest(q) {
-    return { beat: 3, phase: q.fix ? 'approved' : 'fix', mood: 'happy', captionKey: q.fix ? 'approvedCap' : 'fixCap', feedback: null, busy: false };
+    const capKey = 'fixCap';
+    return {
+      beat: 3,
+      phase: q.id === 'chat' || q.id === 'q1' || q.id === 'q2' || q.id === 'fleet' ? 'fix' : (q.id === 'q3' ? 'approved' : 'approved'),
+      mood: 'happy',
+      caption: { kind: 'key', key: capKey },
+      captionTone: 'good',
+      capSeq: 0,
+      zenKeep: false,
+      melted: false,
+      busy: false,
+      g: solvedG(q.id)
+    };
   }
 
   function isQuestIndex(i) {
@@ -824,7 +1400,9 @@
       completed: state.completed,
       lang: state.lang,
       theme: state.theme,
-      decoyHits: state.decoyHits,
+      chaos: state.chaos,
+      sound: state.sound,
+      stats: state.stats,
       nickname: state.nickname
     };
     memorySaved = payload;
@@ -863,6 +1441,8 @@
       star: '<path d="m8 2.2 1.75 3.55 3.9.57-2.83 2.76.67 3.89L8 11.13l-3.49 1.84.67-3.89-2.83-2.76 3.9-.57L8 2.2Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>',
       zoom: '<circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.3 10.3 3.6 3.6M5.1 7h3.8M7 5.1v3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
       close: '<path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+      sound: '<path d="M2.5 6h2.2L8 3.4v9.2L4.7 10H2.5V6Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M10.6 6a3 3 0 0 1 0 4M12.4 4.2a5.4 5.4 0 0 1 0 7.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
+      mute: '<path d="M2.5 6h2.2L8 3.4v9.2L4.7 10H2.5V6Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m10.6 6.2 3.4 3.6M14 6.2l-3.4 3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
       moon: '<path d="M12.8 10.2A5.8 5.8 0 0 1 5.8 3.2a5.9 5.9 0 1 0 7 7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
       sun: '<circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'
     };
@@ -897,6 +1477,7 @@
       '</g>' +
       '<g class="eye-x"><path d="m48 36 9 9M57 36l-9 9"/></g>' +
       '<g class="eye-sleep"><path d="M48 41q4 4 8 0"/></g>' +
+      '<g class="eye-angry"><path d="m46 37 8 3M58 37l-8 3" class="brow"/><circle class="eye-white" cx="52" cy="42" r="4.6"/><circle class="pupil" cx="53.2" cy="43" r="2.2"/></g>' +
       '<circle class="blush" cx="61" cy="49" r="4"/>' +
       '<g class="sparkle">' +
         '<path d="m14 16 2.5 5 5 2.5-5 2.5L14 31l-2.5-5-5-2.5 5-2.5Z"/>' +
@@ -1228,26 +1809,11 @@
         '<g class="cb cb2"><rect x="38" y="114" width="210" height="34" rx="14" class="bubble-bot"/><text x="52" y="136" class="bubble-txt">' + s.bot + '</text></g>' +
         '<g class="cb cb3"><rect x="38" y="162" width="170" height="9" rx="4.5" class="doc-line ok-line"/><rect x="38" y="180" width="128" height="9" rx="4.5" class="doc-line ok-line"/><rect x="38" y="198" width="150" height="9" rx="4.5" class="doc-line ok-line"/></g>' +
       '</g>' +
-      '<g class="reset-plate"><rect x="74" y="102" width="200" height="46" rx="14" class="bad-plate"/><text x="174" y="131" text-anchor="middle" class="bad-txt">' + s.reset + '</text></g>' +
-      '<rect x="344" y="22" width="232" height="132" rx="14" class="quota-panel"/>' +
-      '<text x="360" y="46" class="svg-label">' + s.quota + '</text>' +
-      '<g class="qa">' +
-        '<text x="360" y="74" class="svg-mini">' + s.modelA + '</text>' +
-        '<g class="qa-lock"><text x="560" y="74" text-anchor="end" class="svg-mini bad-mini">' + s.locked + '</text></g>' +
-        '<rect x="360" y="82" width="200" height="12" rx="6" class="bar-track"/>' +
-        '<rect x="360" y="82" width="200" height="12" rx="6" class="bar-fill qa-fill"/>' +
-      '</g>' +
-      '<g class="qb">' +
-        '<text x="360" y="120" class="svg-mini">' + s.modelB + '</text>' +
-        '<g class="qb-check"><circle cx="552" cy="116" r="8" class="check-bg"/><path d="m548 116 3 3 5-6" class="check-path" style="stroke-width:2"/></g>' +
-        '<rect x="360" y="128" width="200" height="12" rx="6" class="bar-track"/>' +
-        '<rect x="360" y="128" width="200" height="12" rx="6" class="bar-fill qb-fill"/>' +
-      '</g>' +
-      '<g transform="translate(476 160) scale(0.8)">' + mascotSvg() + '</g>' +
+      '<g transform="translate(492 176) scale(0.78)">' + mascotSvg() + '</g>' +
       '<text x="24" y="259" class="svg-mini">' + s.draft + '</text>' +
       '<rect x="112" y="249" width="396" height="12" rx="6" class="bar-track"/>' +
-      '<rect x="112" y="249" width="396" height="12" rx="6" class="bar-fill draft-fill"/>' +
-      '<text id="draftPct" x="576" y="260" text-anchor="end" class="svg-mini">40%</text>' +
+      '<rect id="draftFill" x="112" y="249" width="396" height="12" rx="6" class="bar-fill draft-fill" style="transform:scaleX(0)"/>' +
+      '<text id="draftPct" x="576" y="260" text-anchor="end" class="svg-mini">0%</text>' +
       '</svg>';
   }
 
@@ -1377,14 +1943,1205 @@
       '<g class="pc-done"><circle cx="502" cy="104" r="22" class="check-bg"/><path d="m491 104 8 8 15-17" class="check-path"/></g>' +
       '<g transform="translate(476 222) scale(0.7)">' + mascotSvg() + '</g>' +
       '<g class="packet"><rect x="-14" y="-10" width="28" height="22" rx="5" class="packet-body"/><path d="M-5-10v-4a5 5 0 0 1 10 0v4" class="packet-shackle"/></g>' +
-      '</svg>' +
-      '<button type="button" class="phone-approve" id="phoneApproveBtn" data-action="approve-phone" disabled>' + c.approve + '</button>';
+      '</svg>';
   }
 
-  const SCENES = { chat: sceneChat, q1: sceneQ1, q2: sceneQ2, fleet: sceneFleet, q3: sceneQ3, mobile: sceneMobile };
+  // ---------------------------------------------------------------- v0.4 sound, juice & hands-on stages
 
-  function sceneSvg(id) {
-    return SCENES[id]();
+  let audioCtx = null;
+
+  function playSound(kind) {
+    if (!state.sound) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended' && typeof audioCtx.resume === 'function') {
+        const pending = audioCtx.resume();
+        if (pending && pending.catch) pending.catch(function () {});
+      }
+      const table = {
+        tap: [['triangle', 560, 0, 0.045, 0.05]],
+        ok: [['sine', 660, 0, 0.08, 0.07], ['sine', 880, 0.075, 0.12, 0.07]],
+        oops: [['square', 210, 0, 0.1, 0.04], ['square', 140, 0.09, 0.16, 0.035]],
+        clear: [['triangle', 523, 0, 0.11, 0.07], ['triangle', 659, 0.09, 0.11, 0.07], ['triangle', 784, 0.18, 0.2, 0.07]],
+        grad: [['sine', 523, 0, 0.09, 0.07], ['sine', 659, 0.09, 0.09, 0.07], ['sine', 784, 0.18, 0.09, 0.07], ['sine', 1047, 0.27, 0.24, 0.08]]
+      };
+      const notes = table[kind] || table.tap;
+      const now = audioCtx.currentTime;
+      notes.forEach(function (n) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = n[0];
+        osc.frequency.setValueAtTime(n[1], now + n[2]);
+        gain.gain.setValueAtTime(0.0001, now + n[2]);
+        gain.gain.exponentialRampToValueAtTime(n[4], now + n[2] + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + n[2] + n[3]);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + n[2]);
+        osc.stop(now + n[2] + n[3] + 0.02);
+      });
+    } catch (error) {
+      // Headless browsers or blocked audio contexts must never throw.
+    }
+  }
+
+  function reducedMotion() {
+    try {
+      return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function spawnDanmaku(kind) {
+    if (!state.chaos || reducedMotion()) return;
+    const host = el('danmaku');
+    if (!host) return;
+    const pool = kind === 'clear' ? L().juice.danmakuClear : L().juice.danmakuMistake;
+    const count = 3 + Math.floor(Math.random() * 2);
+    for (let k = 0; k < count; k++) {
+      const item = document.createElement('span');
+      item.className = 'danmaku-item ' + (kind === 'clear' ? 'is-clear' : 'is-bad');
+      item.textContent = pool[Math.floor(Math.random() * pool.length)];
+      item.style.top = (4 + Math.floor(Math.random() * 58)) + '%';
+      item.style.animationDelay = (k * 0.09) + 's';
+      item.style.animationDuration = (1.25 + Math.random() * 0.55) + 's';
+      host.appendChild(item);
+      setTimeout(function () {
+        try { item.remove(); } catch (error) {}
+      }, 2300);
+    }
+  }
+
+  function shakeStage() {
+    const stage = el('stage');
+    if (!stage) return;
+    stage.classList.remove('is-shaking');
+    try { void stage.offsetWidth; } catch (error) {}
+    stage.classList.add('is-shaking');
+    setTimeout(function () {
+      try { stage.classList.remove('is-shaking'); } catch (error) {}
+    }, 380);
+  }
+
+  function markStarted() {
+    if (state.stats.startedAt === null) {
+      state.stats.startedAt = Date.now();
+      saveProgress();
+    }
+  }
+
+  function recordMistake(i, statKey) {
+    if (!isQuestIndex(i) || state.completed[i]) return;
+    state.stats.totalMistakes += 1;
+    if (statKey && Object.prototype.hasOwnProperty.call(state.stats, statKey) && typeof state.stats[statKey] === 'number') {
+      state.stats[statKey] += 1;
+    }
+    saveProgress();
+  }
+
+  function captionTextFor(i, qs) {
+    const q = QUESTS[i];
+    const c = L()[q.id];
+    const cap = qs.caption || { kind: 'key', key: 'sceneCap' };
+    try {
+      if (cap.kind === 'key') {
+        if (cap.key === 'zenCap') return L().juice.zen;
+        return c[cap.key] || '';
+      }
+      if (cap.kind === 'note') return c.notes[cap.idx][cap.field] || '';
+      if (cap.kind === 'event') return c.events[cap.idx][cap.field] || '';
+      if (cap.kind === 'task') return c.tasks[cap.idx][cap.field] || '';
+      if (cap.kind === 'text') return cap.text || '';
+    } catch (error) {
+      return '';
+    }
+    return '';
+  }
+
+  function updateCaptionDom(i) {
+    if (state.view !== i || state.tab !== 'quests') return;
+    const qs = state.qs[i];
+    const cap = el('stageCaption');
+    if (!qs || !cap) return;
+    cap.textContent = captionTextFor(i, qs);
+    cap.className = 'stage-caption tone-' + (qs.captionTone || 'normal');
+    cap.dataset.tone = qs.captionTone || 'normal';
+  }
+
+  function setCap(i, cap, tone) {
+    const qs = state.qs[i];
+    if (!qs) return;
+    qs.caption = cap;
+    qs.captionTone = tone || 'normal';
+    qs.capSeq = (qs.capSeq || 0) + 1;
+    updateCaptionDom(i);
+  }
+
+  function capKey(i, key, tone) { setCap(i, { kind: 'key', key: key }, tone); }
+
+  function zenThen(i, qs, fallbackKey, tone) {
+    if (!(state.chaos && qs.melted)) {
+      capKey(i, fallbackKey, tone);
+      return;
+    }
+    if (qs.zenKeep) {
+      capKey(i, 'zenCap', 'zen');
+      return;
+    }
+    capKey(i, 'zenCap', 'zen');
+    const token = qs.capSeq;
+    schedule(function () {
+      if (state.qs[i] !== qs || qs.capSeq !== token || qs.zenKeep) return;
+      capKey(i, fallbackKey, tone);
+    }, 1400);
+  }
+
+  function applyStageAttrs(i) {
+    if (state.view !== i || state.tab !== 'quests') return;
+    const qs = state.qs[i];
+    const stage = el('stage');
+    const shell = el('stageShell');
+    if (stage) {
+      stage.dataset.phase = qs.phase;
+      stage.dataset.mood = qs.mood;
+    }
+    if (shell) shell.dataset.phase = qs.phase;
+  }
+
+  function setPhaseFor(i, phase, mood) {
+    const qs = state.qs[i];
+    if (!qs) return;
+    qs.phase = phase;
+    if (mood) qs.mood = mood;
+    applyStageAttrs(i);
+  }
+
+  function mascotBox(cls) {
+    return '<svg viewBox="0 0 80 80" class="gs-mascot ' + (cls || '') + '" aria-hidden="true">' + mascotSvg() + '</svg>';
+  }
+
+  function chatOverlayHtml(g) {
+    const c = L().chat;
+    const pct = Math.round(g.quota);
+    const pill = g.model === 'B' ? c.pillB : c.pillA.replace('{n}', String(pct));
+    const dot = g.model === 'B' ? 'ok' : (pct >= 100 ? 'bad' : 'warn');
+    const menu = g.switcher
+      ? '<div class="model-menu" id="modelMenu" role="menu">' +
+          '<button type="button" role="menuitem" class="model-opt' + (g.model === 'A' ? ' is-active' : '') + '" data-action="model-pick" data-model="A"' + (g.model === 'A' || g.quota >= 100 ? ' disabled' : '') + '>' + c.modelA + (g.quota >= 100 ? ' · ' + c.locked : '') + '</button>' +
+          '<button type="button" role="menuitem" class="model-opt' + (g.model === 'B' ? ' is-active' : '') + '" data-action="model-pick" data-model="B"' + (g.model === 'B' ? ' disabled' : '') + '>' + c.modelB + '</button>' +
+        '</div>'
+      : '';
+    return '<div class="chat-quota' + (g.halted ? ' is-halted' : '') + '">' +
+      '<button type="button" class="model-pill" id="modelPill" data-action="model-toggle" aria-haspopup="menu" aria-expanded="' + (g.switcher ? 'true' : 'false') + '" title="' + c.switchPrompt + '">' +
+        '<span class="mp-dot ' + dot + '"></span><span class="mp-txt">' + pill + '</span><span class="mp-caret" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="quota-row"><span>' + c.modelA + '</span><span class="q-pct" id="quotaPct">' + pct + '%</span></div>' +
+      '<div class="qbar"><i class="qbar-fill qbar-a" id="qaFill" style="width:' + pct + '%"></i></div>' +
+      '<div class="quota-row"><span>' + c.modelB + '</span><span class="q-check">✓</span></div>' +
+      '<div class="qbar"><i class="qbar-fill qbar-b' + (g.model === 'B' ? ' is-on' : '') + '" id="qbFill" style="width:' + (g.model === 'B' ? '100%' : '0%') + '"></i></div>' +
+      menu +
+      '</div>';
+  }
+
+  function mobileOverlayHtml(qs) {
+    const c = L().mobile;
+    const g = qs.g;
+    const live = g.step === 'phone';
+    const awaiting = qs.phase === 'awaiting' && g.step === 'phone' && !g.approved;
+    return '<button type="button" class="padlock-btn' + (live ? ' is-live' : '') + '" id="padlockBtn" data-action="padlock" aria-label="' + c.padlockHint + '" title="' + c.padlockHint + '"' + (live ? '' : ' disabled') + '></button>' +
+      (g.cipher ? '<div class="cipher-bubble" id="cipherBubble" role="status">' + c.cipher + '</div>' : '') +
+      '<button type="button" class="phone-approve" id="phoneApproveBtn" data-action="approve-phone"' + (awaiting ? '' : ' disabled') + '>' + c.approve + '</button>';
+  }
+
+  function q1StageHtml(qs) {
+    const c = L().q1;
+    const g = qs.g;
+    function deskCard(n) {
+      const taskKeys = ['A', 'B'].filter(function (k) { return g.tasks[k] === n; });
+      const isCorrupt = g.corrupt && n === 1;
+      let slots = '';
+      taskKeys.forEach(function (k) {
+        const label = k === 'A' ? c.taskA : c.taskB;
+        const prog = Math.round(g.prog[k]);
+        const finished = g.done[k] || prog >= 100;
+        const st = finished ? c.doneLabel : (g.running ? c.writingLabel : c.pendingLabel);
+        slots += '<div class="desk-task' + (finished ? ' is-done' : '') + '">' +
+          '<div class="dt-row"><span>' + label + '</span><span class="dt-status">' + st + '</span></div>' +
+          '<div class="mini-bar"><i data-bar="' + k + '" style="width:' + prog + '%"></i></div>' +
+          '</div>';
+      });
+      if (!slots) slots = '<div class="desk-empty">' + c.deskEmpty + '</div>';
+      return '<div class="desk-card' + (isCorrupt ? ' is-corrupt' : '') + '" data-desk-card="' + n + '">' +
+        '<div class="desk-head"><span>' + c.deskLabel.replace('{n}', String(n)) + '</span></div>' +
+        slots +
+        (isCorrupt ? '<div class="corrupt-file" id="corruptFile"><span>' + c.corruptLabel + '</span><strong>' + c.corruptFile + '</strong></div>' : '') +
+        '</div>';
+    }
+    let desks = '<div class="q1-desks' + (g.desks > 1 ? ' has-two' : '') + '">' + deskCard(1) + (g.desks > 1 ? deskCard(2) : '') +
+      (g.desks < 2 ? '<button type="button" class="desk-add" data-action="desk-add"' + (g.running ? ' disabled' : '') + '>' + c.addDesk + '</button>' : '') +
+      '</div>';
+    let pending = '';
+    ['A', 'B'].forEach(function (k) {
+      if (g.tasks[k] !== null) return;
+      const label = k === 'A' ? c.taskA : c.taskB;
+      let btns = '<button type="button" class="assign-btn" data-action="assign" data-task="' + k + '" data-desk="0"' + (g.running ? ' disabled' : '') + '>' + c.assignTo.replace('{n}', '1') + '</button>';
+      if (g.desks > 1) {
+        btns += '<button type="button" class="assign-btn" data-action="assign" data-task="' + k + '" data-desk="1"' + (g.running ? ' disabled' : '') + '>' + c.assignTo.replace('{n}', '2') + '</button>';
+      }
+      pending += '<div class="task-pending" data-pending="' + k + '">' +
+        '<span class="task-chip"><i class="task-dot dot-' + k + '" aria-hidden="true"></i>' + label + '</span>' +
+        '<span class="task-btns">' + btns + '</span>' +
+        '</div>';
+    });
+    return '<div class="gs gs-q1">' +
+      '<div class="gs-head">' + mascotBox('gs-mascot-sm') + '<p class="gs-hint">' + c.hint + '</p></div>' +
+      desks +
+      (pending ? '<div class="q1-pending"><span class="pending-label">' + c.pendingLabel + '</span>' + pending + '</div>' : '') +
+      '</div>';
+  }
+
+  function q2StageHtml(qs) {
+    const c = L().q2;
+    const g = qs.g;
+    const notes = c.notes;
+    const total = notes.length;
+    const counts = { soul: 0, memory: 0, items: 0, trash: 0 };
+    for (let k = 0; k < Math.min(g.idx, total); k++) counts[notes[k].bin] += 1;
+    const active = g.idx < total ? notes[g.idx] : null;
+    const comboHidden = g.combo >= 2 ? '' : ' hidden';
+    let noteHtml;
+    if (active) {
+      noteHtml = '<div class="sticky-note' + (g.bounce ? ' is-bounce' : '') + (g.pop ? ' is-pop' : '') + '" id="activeNote">' +
+        '<span class="note-pin" aria-hidden="true"></span>' +
+        '<span class="note-text">' + active.text + '</span></div>';
+    } else {
+      noteHtml = '<div class="q2-report"><span class="report-title">' + c.reportTitle + '</span><ul>' +
+        c.reportBullets.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul></div>';
+    }
+    const bins = ['soul', 'memory', 'items', 'trash'].map(function (bin) {
+      return '<button type="button" class="sort-bin bin-' + bin + (g.lastBin === bin ? ' is-hit' : '') + '" data-action="sort" data-bin="' + bin + '"' + (g.busy || !active ? ' disabled' : '') + '>' +
+        '<span class="bin-label">' + c.bins[bin] + '</span>' +
+        (counts[bin] ? '<span class="bin-count">✓ ' + counts[bin] + '</span>' : '') + '</button>';
+    }).join('');
+    return '<div class="gs gs-q2">' +
+      '<div class="q2-head">' + mascotBox('gs-mascot-sm') +
+        '<div class="q2-meters">' +
+          '<div class="q2-meter"><span class="meter-label">' + c.clutterLabel + '</span><span class="meter-val" id="clutterPct">' + g.clutter + '%</span>' +
+            '<span class="meter-bar"><i style="width:' + g.clutter + '%"></i></span></div>' +
+          '<div class="q2-progress"><span class="q2-step" id="noteProgress">' + c.progressLabel.replace('{n}', String(Math.min(g.idx + 1, total))) + '</span>' +
+            '<span class="combo-pill" id="comboPill"' + comboHidden + '>' + c.comboLabel.replace('{n}', String(g.combo)) + '</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="q2-note-wrap" id="noteWrap">' + noteHtml + '</div>' +
+      '<div class="q2-bins">' + bins + '</div>' +
+      '</div>';
+  }
+
+  function fleetStageHtml(qs) {
+    const c = L().fleet;
+    const g = qs.g;
+    const total = c.tasks.length;
+    const task = g.idx < total ? c.tasks[g.idx] : c.tasks[total - 1];
+    const pct = g.mainDone ? 34 : (g.overflow ? 105 : 28);
+    const taskProg = c.taskProgress.replace('{n}', String(Math.min(g.idx + 1, total)));
+    const workers = [0, 1].map(function (wi) {
+      const st = g.workers[wi];
+      const label = wi === 0 ? c.worker1 : c.worker2;
+      const stLabel = st === 'done' ? c.done : (st === 'working' ? c.working : c.idle);
+      return '<div class="worker-card is-' + st + '" data-worker="' + wi + '">' +
+        '<div class="worker-head"><span class="worker-led" aria-hidden="true"></span><span>' + label + '</span></div>' +
+        '<div class="worker-status">' + stLabel + '</div>' +
+        '<div class="mini-bar"><i style="width:' + (st === 'done' ? 100 : st === 'working' ? 55 : 0) + '%"></i></div>' +
+        '</div>';
+    }).join('');
+    let mainBubble = '';
+    if (g.overflow) mainBubble = '<div class="main-bubble bad" id="fleetOverflow">' + c.overflow + '</div>';
+    else if (g.mainDone) mainBubble = '<div class="main-bubble ok">✓ ' + c.reportedBubble + '</div>';
+    let actions;
+    if (g.idx < total) {
+      actions = '<div class="fleet-actions">' +
+        '<button type="button" class="action-card" data-action="delegate" data-target="main"' + (g.busy ? ' disabled' : '') + '>' +
+          '<span class="action-icon">' + icon('chat') + '</span><span class="action-text">' + c.toMain + '</span></button>' +
+        '<button type="button" class="action-card trigger-card" data-action="delegate" data-target="worker"' + (g.busy ? ' disabled' : '') + '>' +
+          '<span class="action-icon">' + icon('mail') + '</span><span class="action-text">' + c.toWorker + '</span></button>' +
+        '</div>';
+    } else {
+      actions = '<div class="fleet-allclear">' + c.done + ' · ' + c.mailLabel + ' ✓</div>';
+    }
+    const fly = g.fly ? '<span class="agent-mail-fly fly-' + g.fly + '" aria-hidden="true">' + icon('mail') + '</span>' : '';
+    return '<div class="gs gs-fleet">' +
+      '<div class="gs-head">' + mascotBox('gs-mascot-sm') + '<p class="gs-hint">' + c.hint + '</p></div>' +
+      '<div class="fleet-grid">' +
+        '<div class="fleet-main' + (g.overflow ? ' is-overflow' : '') + '">' +
+          '<div class="fleet-main-head"><span class="main-title">' + c.mainTitle + '</span><span class="main-ctx-label">' + c.mainContext + '</span>' +
+            '<span class="ctx-bar"><i style="width:' + Math.min(100, pct) + '%"></i></span></div>' +
+          mainBubble +
+        '</div>' +
+        '<div class="fleet-workers"><div class="workers-head">' + c.workerQueue + '</div>' + workers + '</div>' +
+      '</div>' +
+      '<div class="fleet-task">' +
+        '<div class="task-meta"><span class="task-progress">' + taskProg + '</span><span class="combo-pill"' + (g.combo >= 2 ? '' : ' hidden') + '>' + c.comboLabel.replace('{n}', String(g.combo)) + '</span></div>' +
+        (g.idx < total ? '<div class="task-card" id="delegationTask">' + task.text + '</div>' : '<div class="task-card is-done" id="delegationTask">✓ ' + c.done + '</div>') +
+        actions +
+      '</div>' +
+      fly +
+      '</div>';
+  }
+
+  function q3StageHtml(qs) {
+    const c = L().q3;
+    const g = qs.g;
+    const events = c.events;
+    const total = events.length;
+    const idx = Math.min(g.idx, total - 1);
+    const ev = events[idx];
+    const eventNo = Math.min(g.idx + 1, total);
+    const waitingReturn = g.idx >= total - 1;
+    const bossLabel = g.bossState === 'happy' ? c.bossHappy : (g.bossState === 'grumpy' ? c.bossGrumpy : c.bossSleep);
+    const queueText = g.approved || g.idx >= total ? c.queueDone : (g.needsCard ? c.queueBusy : c.queueFree);
+    let alertHtml = '';
+    if (g.alert) {
+      const alertMap = { danger: c.alertDanger, swallow: c.alertSwallow, hidden: c.alertHidden };
+      alertHtml = '<span class="q3-alert">' + alertMap[g.alert] + '</span>';
+    }
+    let needsHtml = '';
+    if (g.needsCard) {
+      needsHtml = '<div class="needs-float' + (waitingReturn ? ' is-live' : '') + (g.approved ? ' is-approved' : '') + '" id="needsCard">' +
+        '<div class="needs-float-head"><span class="needs-pulse" aria-hidden="true"></span><span class="needs-title">' + c.needsTitle + '</span><span class="needs-meta">' + c.needsMeta + '</span></div>' +
+        '<p class="needs-body">' + c.needsBody + '</p>' +
+        (g.approved
+          ? '<span class="needs-approved">' + c.approvedBadge + '</span>'
+          : '<button type="button" class="btn primary approve-btn" id="approveNeedsBtn" data-action="approve-needs"' + (waitingReturn ? '' : ' disabled') + '>' + c.approve + '</button>') +
+        '</div>';
+    }
+    let controls = '';
+    if (g.idx < total - 1) {
+      controls = '<div class="q3-triage">' +
+        '<button type="button" class="triage-btn tri-noreply" data-action="triage" data-choice="noreply">' + c.bNoreply + '</button>' +
+        '<button type="button" class="triage-btn tri-needs" data-action="triage" data-choice="needs">' + c.bNeeds + '</button>' +
+        '<button type="button" class="triage-btn tri-msg" data-action="triage" data-choice="msg">' + c.bMsg + '</button>' +
+        '</div>';
+    }
+    const eventHtml = '<div class="q3-event" id="eventCard">' +
+        '<div class="event-meta"><span class="event-tag">' + ev.tag + '</span><span class="event-num" id="eventProgress">' + c.eventProgress.replace('{n}', String(eventNo)) + '</span>' +
+          '<span class="combo-pill"' + (g.combo >= 2 ? '' : ' hidden') + '>' + c.comboLabel.replace('{n}', String(g.combo)) + '</span></div>' +
+        '<p class="event-text">' + ev.text + '</p>' +
+        (waitingReturn && !g.approved ? '<p class="event-hint">' + ev.hint + '</p>' : '') +
+        alertHtml +
+      '</div>';
+    return '<div class="gs gs-q3">' +
+      '<div class="q3-top">' +
+        '<div class="q3-boss is-' + g.bossState + '">' +
+          mascotBox('gs-mascot-sm') +
+          '<div class="boss-copy"><div class="boss-line"><span class="boss-label">' + bossLabel + '</span></div>' +
+            '<div class="meter-row"><span class="meter-label">' + c.bossMeter + '</span><span class="meter-val" id="bossPeacePct">' + g.peace + '%</span></div>' +
+            '<div class="meter-bar"><i id="bossMeter" style="width:' + g.peace + '%"></i></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="q3-queue' + (g.needsCard && !g.approved ? ' is-free' : '') + '">' +
+          '<span class="queue-label">' + c.workerStatus + '</span><span class="queue-state">' + queueText + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="q3-board">' + eventHtml + needsHtml + '</div>' +
+      controls +
+      '</div>';
+  }
+
+  function stageInner(id, qs) {
+    if (id === 'chat') {
+      return '<div class="scene-layer">' + sceneChat() + '</div>' +
+        '<div class="stage-overlay" id="stageOverlay">' + chatOverlayHtml(qs.g) + '</div>' +
+        '<div class="danmaku" id="danmaku" aria-hidden="true"></div>';
+    }
+    if (id === 'mobile') {
+      return '<div class="scene-layer">' + sceneMobile() + '</div>' +
+        '<div class="stage-overlay" id="stageOverlay">' + mobileOverlayHtml(qs) + '</div>' +
+        '<div class="danmaku" id="danmaku" aria-hidden="true"></div>';
+    }
+    let html = '';
+    if (id === 'q1') html = q1StageHtml(qs);
+    else if (id === 'q2') html = q2StageHtml(qs);
+    else if (id === 'fleet') html = fleetStageHtml(qs);
+    else if (id === 'q3') html = q3StageHtml(qs);
+    return html + '<div class="danmaku" id="danmaku" aria-hidden="true"></div>';
+  }
+
+  function trayHtml(id, qs) {
+    if (id === 'chat') {
+      if (qs.beat === 3 || qs.g.started) return '';
+      const c = L().chat;
+      return '<div class="tray-card">' +
+        '<button type="button" class="action-card trigger-card" data-action="chat-start">' +
+          '<span class="action-icon">' + icon('chat') + '</span>' +
+          '<span class="action-text">' + c.startCard + '</span>' +
+          '<span class="action-arrow" aria-hidden="true">→</span>' +
+        '</button></div>';
+    }
+    if (id === 'mobile') {
+      if (qs.beat === 3 || qs.g.step !== 'connect') return '';
+      const c = L().mobile;
+      return '<div class="tray-card"><div class="card-grid">' +
+        '<button type="button" class="action-card" data-action="connect" data-method="vpn">' +
+          '<span class="action-icon">' + icon('car') + '</span><span class="action-text">' + c.vpnLabel + '</span></button>' +
+        '<button type="button" class="action-card trigger-card" data-action="connect" data-method="qr">' +
+          '<span class="action-icon">' + icon('phone') + '</span><span class="action-text">' + c.qrLabel + '</span></button>' +
+        '</div></div>';
+    }
+    return '';
+  }
+
+  function updateChatLive(g) {
+    const stage = el('stage');
+    if (!stage || stage.dataset.scene !== 'chat') return;
+    const pct = Math.round(g.quota);
+    const q = el('quotaPct');
+    if (q) q.textContent = pct + '%';
+    const qa = el('qaFill');
+    if (qa) qa.style.width = pct + '%';
+    const qb = el('qbFill');
+    if (qb) {
+      qb.style.width = g.model === 'B' ? '100%' : '0%';
+      qb.classList.toggle('is-on', g.model === 'B');
+    }
+    const pill = el('modelPill');
+    if (pill) {
+      const txt = pill.querySelector('.mp-txt');
+      const dot = pill.querySelector('.mp-dot');
+      if (txt) txt.textContent = g.model === 'B' ? L().chat.pillB : L().chat.pillA.replace('{n}', String(pct));
+      if (dot) dot.className = 'mp-dot ' + (g.model === 'B' ? 'ok' : (pct >= 100 ? 'bad' : 'warn'));
+    }
+    const card = stage.querySelector('.chat-quota');
+    if (card) card.classList.toggle('is-halted', !!g.halted);
+    const df = el('draftFill');
+    if (df) {
+      df.style.transform = 'scaleX(' + (g.progress / 100) + ')';
+      df.style.fill = g.model === 'B' ? 'var(--success)' : (g.halted ? 'var(--danger)' : 'var(--accent)');
+    }
+    const dp = el('draftPct');
+    if (dp) dp.textContent = Math.round(g.progress) + '%';
+  }
+
+  function renderOverlayFor(i) {
+    if (state.view !== i || state.tab !== 'quests') return;
+    const q = QUESTS[i];
+    const qs = state.qs[i];
+    const ov = el('stageOverlay');
+    if (!ov || !qs) return;
+    if (q.id === 'chat') {
+      ov.innerHTML = chatOverlayHtml(qs.g);
+      updateChatLive(qs.g);
+    } else if (q.id === 'mobile') {
+      ov.innerHTML = mobileOverlayHtml(qs);
+    }
+  }
+
+  function syncQuest(i) {
+    if (state.view !== i || state.tab !== 'quests') return;
+    const q = QUESTS[i];
+    const qs = state.qs[i];
+    if (!qs) return;
+    const stage = el('stage');
+    if (stage) {
+      if (q.id === 'chat' || q.id === 'mobile') {
+        const ov = el('stageOverlay');
+        if (ov) {
+          ov.innerHTML = q.id === 'chat' ? chatOverlayHtml(qs.g) : mobileOverlayHtml(qs);
+        }
+        if (q.id === 'chat') updateChatLive(qs.g);
+      } else {
+        const prevDan = stage.querySelector('#danmaku');
+        const keepDan = prevDan ? prevDan.innerHTML : '';
+        stage.innerHTML = stageInner(q.id, qs);
+        const nextDan = stage.querySelector('#danmaku');
+        if (nextDan && keepDan) nextDan.innerHTML = keepDan;
+      }
+      stage.dataset.phase = qs.phase;
+      stage.dataset.mood = qs.mood;
+    }
+    const shell = el('stageShell');
+    if (shell) shell.dataset.phase = qs.phase;
+    const tray = el('stageTray');
+    if (tray) tray.innerHTML = trayHtml(q.id, qs);
+    updateCaptionDom(i);
+    renderBeat();
+  }
+
+  // ---------------------------------------------------------------- Lv.1 chat quota rescue
+
+  function startChat(i) {
+    const qs = state.qs[i];
+    if (!qs || qs.g.started || qs.beat === 3) return;
+    markStarted();
+    qs.g.started = true;
+    qs.beat = 2;
+    qs.busy = true;
+    qs.phase = 'running';
+    qs.mood = 'working';
+    applyStageAttrs(i);
+    capKey(i, 'runningCap', 'normal');
+    playSound('tap');
+    syncQuest(i);
+    qs.g.ticker = true;
+    schedule(function () { chatTick(i, qs); }, 620);
+  }
+
+  function chatTick(i, qs) {
+    if (state.qs[i] !== qs || qs.beat === 3 || !qs.g.started) {
+      if (qs.g) qs.g.ticker = false;
+      return;
+    }
+    const g = qs.g;
+    if (g.halted) {
+      g.ticker = false;
+      return;
+    }
+    if (g.model === 'A') {
+      g.progress = Math.min(100, g.progress + 8);
+      g.quota = Math.min(100, g.quota + 8);
+      if (g.quota >= 100) {
+        g.quota = 100;
+        g.halted = true;
+        g.ticker = false;
+        qs.melted = true;
+        recordMistake(i, 'quotaHits');
+        qs.phase = 'halted';
+        qs.mood = 'angry';
+        applyStageAttrs(i);
+        capKey(i, state.chaos ? 'haltedChaos' : 'haltedCap', 'bad');
+        playSound('oops');
+        shakeStage();
+        spawnDanmaku('mistake');
+        syncQuest(i);
+        return;
+      }
+    } else {
+      g.progress = Math.min(100, g.progress + 9);
+      if (g.progress >= 100) {
+        g.progress = 100;
+        g.ticker = false;
+        finishChat(i, qs);
+        return;
+      }
+    }
+    updateChatLive(g);
+    g.ticker = true;
+    schedule(function () { chatTick(i, qs); }, g.model === 'B' ? 520 : 650);
+  }
+
+  function finishChat(i, qs) {
+    const g = qs.g;
+    qs.phase = 'fix';
+    qs.mood = 'happy';
+    applyStageAttrs(i);
+    updateChatLive(g);
+    playSound('clear');
+    if (state.chaos && qs.melted) {
+      qs.zenKeep = true;
+      capKey(i, 'zenCap', 'zen');
+    } else {
+      capKey(i, 'fixCap', 'good');
+      spawnDanmaku('clear');
+    }
+    schedule(function () {
+      if (state.qs[i] !== qs) return;
+      completeQuest(i);
+    }, 650);
+  }
+
+  function toggleModelMenu(i) {
+    const qs = state.qs[i];
+    if (!qs || qs.beat === 3 || !qs.g.started) return;
+    qs.g.switcher = !qs.g.switcher;
+    playSound('tap');
+    renderOverlayFor(i);
+  }
+
+  function pickModel(i, model) {
+    const qs = state.qs[i];
+    if (!qs) return;
+    const g = qs.g;
+    if (!g.started || qs.beat === 3) return;
+    if (model === g.model) return;
+    if (model === 'A' && g.quota >= 100) return;
+    const wasHalted = g.halted;
+    g.model = model === 'B' ? 'B' : 'A';
+    g.switcher = false;
+    if (g.model === 'B') {
+      g.halted = false;
+      g.early = !wasHalted && g.progress > 0 && g.quota < 100;
+      qs.phase = 'running';
+      qs.mood = 'working';
+      applyStageAttrs(i);
+      if (wasHalted) {
+        if (state.chaos && qs.melted) {
+          qs.zenKeep = true;
+          capKey(i, 'zenCap', 'zen');
+        } else {
+          capKey(i, 'resumedCap', 'good');
+        }
+      } else {
+        capKey(i, 'switchedCap', 'good');
+      }
+      playSound('ok');
+      if (!(state.chaos && wasHalted)) spawnDanmaku('clear');
+      syncQuest(i);
+      if (!g.ticker) {
+        g.ticker = true;
+        schedule(function () { chatTick(i, qs); }, 420);
+      }
+    } else {
+      qs.phase = 'running';
+      applyStageAttrs(i);
+      syncQuest(i);
+    }
+  }
+
+  // ---------------------------------------------------------------- Lv.2 worktree desks
+
+  function q1AddDesk(i) {
+    const qs = state.qs[i];
+    if (!qs || qs.beat === 3) return;
+    const g = qs.g;
+    if (g.desks >= 2 || g.running) return;
+    markStarted();
+    g.desks = 2;
+    qs.beat = 2;
+    qs.mood = 'working';
+    applyStageAttrs(i);
+    capKey(i, 'addCap', 'good');
+    playSound('tap');
+    syncQuest(i);
+  }
+
+  function q1Assign(i, taskId, deskIdx) {
+    const qs = state.qs[i];
+    if (!qs || qs.beat === 3) return;
+    const g = qs.g;
+    if (g.running || (taskId !== 'A' && taskId !== 'B')) return;
+    const desk = deskIdx + 1;
+    if (desk < 1 || desk > g.desks) return;
+    if (g.tasks[taskId] !== null) return;
+    markStarted();
+    qs.beat = 2;
+    g.tasks[taskId] = desk;
+    g.prog[taskId] = 0;
+    g.done[taskId] = false;
+    if (g.tasks.A !== null && g.tasks.B !== null && g.tasks.A === g.tasks.B) {
+      g.corrupt = true;
+      g.tasks[taskId] = null;
+      g.prog.A = 0;
+      g.prog.B = 0;
+      g.done.A = false;
+      g.done.B = false;
+      g.running = false;
+      g.ticker = false;
+      qs.melted = true;
+      recordMistake(i, 'crashes');
+      qs.phase = 'chaos';
+      qs.mood = 'angry';
+      applyStageAttrs(i);
+      capKey(i, state.chaos ? 'crashChaos' : 'crashCap', 'bad');
+      playSound('oops');
+      shakeStage();
+      spawnDanmaku('mistake');
+      syncQuest(i);
+      return;
+    }
+    if (g.tasks.A !== null && g.tasks.B !== null) {
+      g.corrupt = false;
+      g.running = true;
+      g.ticker = true;
+      qs.phase = 'fix';
+      qs.mood = 'working';
+      applyStageAttrs(i);
+      if (state.chaos && qs.melted) {
+        qs.zenKeep = true;
+        capKey(i, 'zenCap', 'zen');
+      } else {
+        capKey(i, 'runningCap', 'good');
+      }
+      playSound('ok');
+      if (!(state.chaos && qs.melted)) spawnDanmaku('clear');
+      syncQuest(i);
+      schedule(function () { q1Tick(i, qs); }, 380);
+    } else {
+      qs.phase = 'idle';
+      qs.mood = 'working';
+      applyStageAttrs(i);
+      capKey(i, 'partialCap', 'normal');
+      playSound('tap');
+      syncQuest(i);
+    }
+  }
+
+  function q1Tick(i, qs) {
+    if (state.qs[i] !== qs || qs.beat === 3 || !qs.g.running) {
+      if (qs.g) qs.g.ticker = false;
+      return;
+    }
+    const g = qs.g;
+    let allDone = true;
+    ['A', 'B'].forEach(function (k) {
+      if (g.tasks[k] === null) return;
+      g.prog[k] = Math.min(100, g.prog[k] + 16);
+      if (g.prog[k] >= 100) g.done[k] = true;
+      else allDone = false;
+    });
+    q1DomUpdate(g);
+    if (allDone) {
+      g.running = false;
+      g.ticker = false;
+      qs.phase = 'fix';
+      qs.mood = 'happy';
+      applyStageAttrs(i);
+      playSound('clear');
+      if (!qs.zenKeep) {
+        capKey(i, 'fixCap', 'good');
+        spawnDanmaku('clear');
+      }
+      syncQuest(i);
+      schedule(function () {
+        if (state.qs[i] !== qs) return;
+        completeQuest(i);
+      }, 550);
+      return;
+    }
+    schedule(function () { q1Tick(i, qs); }, 420);
+  }
+
+  function q1DomUpdate(g) {
+    const stage = el('stage');
+    if (!stage) return;
+    ['A', 'B'].forEach(function (k) {
+      const bar = stage.querySelector('[data-bar="' + k + '"]');
+      if (bar) bar.style.width = Math.round(g.prog[k]) + '%';
+    });
+    const c = L().q1;
+    stage.querySelectorAll('.desk-task').forEach(function (node) {
+      const bar = node.querySelector('[data-bar]');
+      if (!bar) return;
+      const key = bar.getAttribute('data-bar');
+      const st = node.querySelector('.dt-status');
+      if (!st) return;
+      if (g.done[key] || g.prog[key] >= 100) {
+        st.textContent = c.doneLabel;
+        node.classList.add('is-done');
+      } else if (g.running) {
+        st.textContent = c.writingLabel;
+      }
+    });
+  }
+
+  // ---------------------------------------------------------------- Lv.3 sticky-note sorting
+
+  function q2Sort(i, bin) {
+    const qs = state.qs[i];
+    if (!qs || qs.beat === 3) return;
+    const c = L().q2;
+    const g = qs.g;
+    if (g.busy || g.idx >= c.notes.length) return;
+    markStarted();
+    qs.beat = 2;
+    const note = c.notes[g.idx];
+    if (bin !== note.bin) {
+      g.combo = 0;
+      g.bounce = true;
+      g.busy = true;
+      g.lastBin = bin;
+      qs.melted = true;
+      qs.phase = 'chaos';
+      qs.mood = 'angry';
+      recordMistake(i, 'misfiledNotes');
+      applyStageAttrs(i);
+      setCap(i, { kind: 'note', idx: g.idx, field: state.chaos ? 'wrongChaos' : 'wrong' }, 'bad');
+      playSound('oops');
+      shakeStage();
+      spawnDanmaku('mistake');
+      syncQuest(i);
+      schedule(function () {
+        if (state.qs[i] !== qs) return;
+        g.bounce = false;
+        g.busy = false;
+        g.lastBin = null;
+        qs.phase = 'idle';
+        qs.mood = 'working';
+        applyStageAttrs(i);
+        syncQuest(i);
+      }, 430);
+      return;
+    }
+    g.busy = true;
+    g.pop = true;
+    g.bounce = false;
+    g.lastBin = bin;
+    g.combo += 1;
+    if (g.combo > g.maxCombo) g.maxCombo = g.combo;
+    g.idx += 1;
+    g.clutter = Math.max(8, 92 - g.idx * 21);
+    playSound('ok');
+    if (g.idx >= c.notes.length) {
+      qs.phase = 'fix';
+      qs.mood = 'happy';
+      applyStageAttrs(i);
+      if (state.chaos && qs.melted) {
+        qs.zenKeep = true;
+        capKey(i, 'zenCap', 'zen');
+        syncQuest(i);
+      } else {
+        capKey(i, 'fixCap', 'good');
+        syncQuest(i);
+        spawnDanmaku('clear');
+      }
+      playSound('clear');
+      schedule(function () {
+        if (state.qs[i] !== qs) return;
+        g.busy = false;
+        completeQuest(i);
+      }, 520);
+      return;
+    }
+    zenThen(i, qs, 'sortGoodCap', 'good');
+    syncQuest(i);
+    schedule(function () {
+      if (state.qs[i] !== qs) return;
+      g.busy = false;
+      g.pop = false;
+      g.lastBin = null;
+      syncQuest(i);
+    }, 280);
+  }
+
+  // ---------------------------------------------------------------- Lv.4 delegation triage
+
+  function fleetDelegate(i, target) {
+    const qs = state.qs[i];
+    if (!qs || qs.beat === 3) return;
+    const c = L().fleet;
+    const g = qs.g;
+    if (g.busy || g.idx >= c.tasks.length) return;
+    markStarted();
+    qs.beat = 2;
+    const idx = g.idx;
+    const task = c.tasks[idx];
+    const correct = idx === 0 ? 'main' : 'worker';
+    if (target !== correct) {
+      g.combo = 0;
+      g.overflow = target === 'main';
+      qs.melted = true;
+      qs.phase = 'chaos';
+      qs.mood = 'angry';
+      recordMistake(i, 'delegationMistakes');
+      applyStageAttrs(i);
+      if (state.chaos && task.chaosWrong) {
+        setCap(i, { kind: 'text', text: task.chaosWrong }, 'bad');
+      } else {
+        setCap(i, { kind: 'task', idx: idx, field: target === 'main' ? 'wrongMain' : 'wrongWorker' }, 'bad');
+      }
+      playSound('oops');
+      shakeStage();
+      spawnDanmaku('mistake');
+      syncQuest(i);
+      return;
+    }
+    g.combo += 1;
+    g.overflow = false;
+    if (target === 'main') {
+      g.mainDone = true;
+      g.idx += 1;
+      qs.phase = 'fix';
+      qs.mood = 'happy';
+      applyStageAttrs(i);
+      playSound('ok');
+      if (g.idx >= c.tasks.length) {
+        finishFleet(i, qs);
+        return;
+      }
+      if (state.chaos && qs.melted && !qs.zenSeen) {
+        qs.zenSeen = true;
+        zenThen(i, qs, 'mainCap', 'good');
+      } else {
+        capKey(i, 'mainCap', 'good');
+      }
+      syncQuest(i);
+      return;
+    }
+    const wi = idx === 1 ? 0 : 1;
+    g.busy = true;
+    g.fly = wi + 1;
+    g.workers[wi] = 'working';
+    qs.phase = 'fix';
+    qs.mood = 'working';
+    applyStageAttrs(i);
+    playSound('ok');
+    if (state.chaos && qs.melted) {
+      if (!qs.zenSeen) {
+        qs.zenSeen = true;
+        capKey(i, 'zenCap', 'zen');
+      } else {
+        capKey(i, 'dispatchCap', 'good');
+      }
+    } else {
+      capKey(i, 'dispatchCap', 'good');
+    }
+    syncQuest(i);
+    schedule(function () {
+      if (state.qs[i] !== qs) return;
+      g.workers[wi] = 'done';
+      g.fly = 0;
+      g.idx += 1;
+      g.busy = false;
+      if (g.idx >= c.tasks.length) {
+        finishFleet(i, qs);
+      } else {
+        if (!(state.chaos && qs.melted && qs.zenKeep)) capKey(i, 'nextCap', 'normal');
+        syncQuest(i);
+      }
+    }, 560);
+  }
+
+  function finishFleet(i, qs) {
+    if (state.qs[i] !== qs) return;
+    qs.phase = 'fix';
+    qs.mood = 'happy';
+    applyStageAttrs(i);
+    if (state.chaos && qs.melted) {
+      qs.zenKeep = true;
+      capKey(i, 'zenCap', 'zen');
+    } else {
+      capKey(i, 'doneCap', 'good');
+    }
+    playSound('clear');
+    spawnDanmaku('clear');
+    syncQuest(i);
+    schedule(function () {
+      if (state.qs[i] !== qs) return;
+      completeQuest(i);
+    }, 520);
+  }
+
+  // ---------------------------------------------------------------- Lv.5 2 AM shift triage
+
+  function q3Triage(i, choice) {
+    const qs = state.qs[i];
+    if (!qs || qs.beat === 3) return;
+    const c = L().q3;
+    const g = qs.g;
+    if (g.busy || g.approved || g.idx >= c.events.length - 1) return;
+    markStarted();
+    qs.beat = 2;
+    const idx = g.idx;
+    const ev = c.events[idx];
+    const correct = idx === 0 ? 'noreply' : idx === 1 ? 'needs' : 'msg';
+    g.alert = null;
+    if (choice !== correct) {
+      g.combo = 0;
+      qs.melted = true;
+      qs.phase = 'chaos';
+      qs.mood = 'angry';
+      recordMistake(i, idx === 0 ? 'wokeBoss' : null);
+      let field;
+      if (idx === 0) {
+        g.bossState = 'grumpy';
+        g.peace = Math.max(0, g.peace - 10);
+        field = choice === 'needs' ? 'wrongNeeds' : 'wrongMsg';
+      } else if (idx === 1) {
+        g.alert = choice === 'msg' ? 'danger' : 'swallow';
+        field = choice === 'noreply' ? 'wrongNoreply' : 'wrongMsg';
+      } else {
+        g.alert = choice === 'noreply' ? 'hidden' : 'danger';
+        field = choice === 'noreply' ? 'wrongNoreply' : 'wrongNeeds';
+      }
+      applyStageAttrs(i);
+      const chaosField = idx === 0 ? 'chaosWrong' : (choice === 'msg' ? 'chaosWrongMsg' : (choice === 'noreply' ? 'chaosWrongNoreply' : 'chaosWrongNeeds'));
+      if (state.chaos && ev[chaosField]) {
+        setCap(i, { kind: 'text', text: ev[chaosField] }, 'bad');
+      } else {
+        setCap(i, { kind: 'event', idx: idx, field: field }, 'bad');
+      }
+      playSound('oops');
+      shakeStage();
+      spawnDanmaku('mistake');
+      syncQuest(i);
+      return;
+    }
+    g.combo += 1;
+    g.alert = null;
+    g.bossState = 'sleep';
+    g.peace = Math.min(100, g.peace + 20);
+    if (idx === 0) {
+      g.idx = 1;
+      qs.phase = 'idle';
+      qs.mood = 'sleep';
+      applyStageAttrs(i);
+      if (state.chaos && qs.melted && !qs.zenSeen) {
+        qs.zenSeen = true;
+        zenThen(i, qs, 'noreplyCap', 'good');
+      } else {
+        capKey(i, 'noreplyCap', 'good');
+      }
+      playSound('ok');
+      syncQuest(i);
+      return;
+    }
+    if (idx === 1) {
+      g.needsCard = true;
+      g.idx = 2;
+      qs.phase = 'fix';
+      qs.mood = 'sleep';
+      applyStageAttrs(i);
+      if (state.chaos && qs.melted && !qs.zenSeen) {
+        qs.zenSeen = true;
+        zenThen(i, qs, 'needsCap', 'good');
+      } else {
+        capKey(i, 'needsCap', 'good');
+      }
+      playSound('ok');
+      syncQuest(i);
+      return;
+    }
+    g.idx = 3;
+    qs.phase = 'fix';
+    qs.mood = 'sleep';
+    applyStageAttrs(i);
+    if (state.chaos && qs.melted && !qs.zenSeen) {
+      qs.zenSeen = true;
+      zenThen(i, qs, 'msgCap', 'good');
+    } else {
+      capKey(i, 'msgCap', 'good');
+    }
+    playSound('ok');
+    syncQuest(i);
+    schedule(function () {
+      if (state.qs[i] !== qs || g.idx !== 3 || g.approved) return;
+      if (!qs.zenKeep && !(state.chaos && qs.melted && !qs.zenSeen)) capKey(i, 'returnCap', 'normal');
+      else if (qs.zenKeep) capKey(i, 'returnCap', 'normal');
+    }, 1300);
+  }
+
+  function approveNeeds(i) {
+    const qs = state.qs[i];
+    if (!qs || qs.beat === 3) return;
+    const g = qs.g;
+    if (g.approved || g.idx < 3 || !g.needsCard) return;
+    markStarted();
+    g.approved = true;
+    g.peace = 100;
+    g.bossState = 'happy';
+    qs.beat = 2;
+    qs.phase = 'approved';
+    qs.mood = 'happy';
+    qs.busy = true;
+    applyStageAttrs(i);
+    if (state.chaos && qs.melted) {
+      qs.zenKeep = true;
+      capKey(i, 'zenCap', 'zen');
+    } else {
+      capKey(i, 'approvedCap', 'good');
+    }
+    playSound('clear');
+    spawnDanmaku('clear');
+    syncQuest(i);
+    schedule(function () {
+      if (state.qs[i] !== qs) return;
+      completeQuest(i);
+    }, 700);
+  }
+
+  // ---------------------------------------------------------------- Lv.6 mobile remote rescue
+
+  function mobileConnect(i, method) {
+    const qs = state.qs[i];
+    if (!qs || qs.beat === 3) return;
+    const g = qs.g;
+    if (g.step !== 'connect') return;
+    markStarted();
+    if (method === 'vpn') {
+      qs.beat = 2;
+      qs.melted = true;
+      qs.phase = 'chaos';
+      qs.mood = 'angry';
+      recordMistake(i, 'vpnTangles');
+      applyStageAttrs(i);
+      capKey(i, state.chaos ? 'vpnChaos' : 'vpnFail', 'bad');
+      playSound('oops');
+      shakeStage();
+      spawnDanmaku('mistake');
+      syncQuest(i);
+      return;
+    }
+    if (method !== 'qr') return;
+    qs.beat = 2;
+    g.step = 'phone';
+    g.busy = true;
+    qs.busy = true;
+    qs.phase = 'pairing';
+    qs.mood = 'working';
+    applyStageAttrs(i);
+    if (state.chaos && qs.melted) {
+      qs.zenSeen = true;
+      capKey(i, 'zenCap', 'zen');
+    } else {
+      capKey(i, 'pairCap', 'good');
+    }
+    playSound('ok');
+    syncQuest(i);
+    schedule(function () {
+      if (state.qs[i] !== qs || g.step !== 'phone') return;
+      qs.phase = 'awaiting';
+      qs.mood = 'working';
+      applyStageAttrs(i);
+      capKey(i, 'phoneCap', 'good');
+      syncQuest(i);
+    }, 850);
+  }
+
+  function mobilePadlock(i) {
+    const qs = state.qs[i];
+    if (!qs || qs.beat === 3) return;
+    const g = qs.g;
+    if (g.step !== 'phone' || g.approved) return;
+    g.padlock = true;
+    g.cipher = true;
+    playSound('tap');
+    renderOverlayFor(i);
+    const token = (qs.padSeq || 0) + 1;
+    qs.padSeq = token;
+    schedule(function () {
+      if (state.qs[i] !== qs || qs.padSeq !== token) return;
+      g.cipher = false;
+      renderOverlayFor(i);
+    }, 1700);
+  }
+
+  function approvePhone(i) {
+    const qs = state.qs[i];
+    if (!qs || qs.beat === 3) return;
+    const g = qs.g;
+    if (g.step !== 'phone' || g.approved || qs.phase !== 'awaiting') return;
+    markStarted();
+    g.approved = true;
+    g.step = 'done';
+    g.cipher = false;
+    qs.busy = true;
+    qs.phase = 'approved';
+    qs.mood = 'happy';
+    applyStageAttrs(i);
+    if (state.chaos && qs.melted) {
+      qs.zenKeep = true;
+      capKey(i, 'zenCap', 'zen');
+    } else {
+      capKey(i, 'approvedCap', 'good');
+    }
+    playSound('clear');
+    spawnDanmaku('clear');
+    syncQuest(i);
+    schedule(function () {
+      if (state.qs[i] !== qs) return;
+      completeQuest(i);
+    }, 1300);
   }
 
   // ---------------------------------------------------------------- cheat sheet mini diagrams
@@ -1686,11 +3443,26 @@
     if (foot) {
       foot.innerHTML = '<span>' + ui.foot + '</span>' + starLinksHtml('foot-link');
     }
+    const chaosBtn = el('chaosBtn');
+    if (chaosBtn) {
+      chaosBtn.textContent = state.chaos ? ui.toneChaos : ui.toneChill;
+      chaosBtn.title = state.chaos ? ui.toneChaosAria : ui.toneChillAria;
+      chaosBtn.setAttribute('aria-label', chaosBtn.title);
+      chaosBtn.setAttribute('aria-pressed', state.chaos ? 'true' : 'false');
+    }
+    const soundBtn = el('soundBtn');
+    if (soundBtn) {
+      soundBtn.innerHTML = icon(state.sound ? 'sound' : 'mute');
+      soundBtn.title = state.sound ? ui.soundOnTitle : ui.soundOffTitle;
+      soundBtn.setAttribute('aria-label', state.sound ? ui.soundOnAria : ui.soundOffAria);
+      soundBtn.setAttribute('aria-pressed', state.sound ? 'true' : 'false');
+    }
     applyTheme();
   }
 
   function applyTheme() {
     document.documentElement.dataset.theme = state.theme;
+    document.documentElement.dataset.chaos = state.chaos ? 'on' : 'off';
     const btn = el('themeBtn');
     if (!btn) return;
     btn.hidden = inOrca;
@@ -1762,21 +3534,6 @@
     if (strip) strip.innerHTML = levelChipsHtml();
   }
 
-  function needsDockHtml() {
-    const q3 = L().q3;
-    return '<div class="needs-dock">' +
-      '<div class="needs-card">' +
-        '<div class="needs-icon" aria-hidden="true">' + icon('clock') + '</div>' +
-        '<div class="needs-copy">' +
-          '<span class="needs-meta">' + q3.needsMeta + '</span>' +
-          '<strong>' + q3.needsTitle + '</strong>' +
-          '<p>' + q3.needsBody + '</p>' +
-        '</div>' +
-        '<button type="button" class="btn primary approve-btn" id="approveBtn" data-action="approve">' + q3.approve + '</button>' +
-      '</div>' +
-      '</div>';
-  }
-
   function questHtml(i) {
     const q = QUESTS[i];
     const qs = state.qs[i];
@@ -1793,10 +3550,10 @@
       '</div>' +
       '<div class="stage-shell" id="stageShell" data-phase="' + qs.phase + '">' +
         '<div class="stage" id="stage" data-scene="' + q.id + '" data-phase="' + qs.phase + '" data-mood="' + qs.mood + '">' +
-          sceneSvg(q.id) +
+          stageInner(q.id, qs) +
         '</div>' +
-        (q.fix === 'needs' ? needsDockHtml() : '') +
-        '<p class="stage-caption" id="stageCaption" aria-live="polite">' + (c[qs.captionKey] || '') + '</p>' +
+        '<div class="stage-tray" id="stageTray">' + trayHtml(q.id, qs) + '</div>' +
+        '<p class="stage-caption tone-' + (qs.captionTone || 'normal') + '" id="stageCaption" data-tone="' + (qs.captionTone || 'normal') + '" aria-live="polite">' + captionTextFor(i, qs) + '</p>' +
       '</div>' +
       '<div class="beat-area" id="beatArea"></div>' +
       '</section>';
@@ -1814,9 +3571,8 @@
       return;
     }
     body.innerHTML = questHtml(state.view);
+    if (QUESTS[state.view].id === 'chat') updateChatLive(state.qs[state.view].g);
     renderBeat();
-    const qs = state.qs[state.view];
-    updateDynamicBits(qs ? qs.phase : 'idle');
   }
 
   function stepTrackHtml(beat) {
@@ -1851,14 +3607,6 @@
       '</div>';
   }
 
-  function feedbackHtml(feedback, c) {
-    const ui = L().ui;
-    return '<div class="feedback bad" role="status">' +
-      '<span class="feedback-icon" aria-hidden="true">!</span>' +
-      '<div><strong>' + ui.retryTitle + '</strong><p>' + (c[feedback.key] || '') + '</p></div>' +
-      '</div>';
-  }
-
   function renderBeat() {
     const area = el('beatArea');
     if (!area) return;
@@ -1866,40 +3614,11 @@
     if (typeof i !== 'number') return;
     const q = QUESTS[i];
     const qs = state.qs[i];
+    if (!qs) return;
     const c = L()[q.id];
     const ui = L().ui;
     let html = stepTrackHtml(qs.beat);
-
-    if (qs.beat === 1) {
-      html += '<div class="beat-block">' +
-        '<div class="beat-head"><span class="beat-num">1</span><span>' + ui.step1 + '</span></div>' +
-        '<p class="beat-prompt">' + c.b1prompt + '</p>' +
-        '<button type="button" class="action-card trigger-card" data-action="beat1"' + (qs.busy ? ' disabled' : '') + '>' +
-          '<span class="action-icon">' + icon('spark') + '</span>' +
-          '<span class="action-text">' + c.b1card + '</span>' +
-          '<span class="action-arrow" aria-hidden="true">→</span>' +
-        '</button>' +
-        '</div>';
-    } else if (qs.beat === 2) {
-      const wrong = qs.feedback && qs.feedback.choice === 'decoy';
-      html += '<div class="beat-block">' +
-        '<div class="beat-head"><span class="beat-num">2</span><span>' + ui.step2 + '</span></div>' +
-        '<p class="beat-prompt">' + c.b2prompt + '</p>' +
-        '<div class="card-grid' + (qs.busy ? ' is-busy' : '') + '">' +
-          '<button type="button" class="action-card' + (wrong ? ' is-wrong' : '') + '" data-action="card" data-card="decoy"' + (qs.busy ? ' disabled' : '') + '>' +
-            '<span class="action-icon">' + icon(q.decoyIcon) + '</span>' +
-            '<span class="action-text">' + c.decoy + '</span>' +
-          '</button>' +
-          '<button type="button" class="action-card" data-action="card" data-card="fix"' + (qs.busy ? ' disabled' : '') + '>' +
-            '<span class="action-icon">' + icon(q.fixIcon) + '</span>' +
-            '<span class="action-text">' + c.fix + '</span>' +
-          '</button>' +
-        '</div>' +
-        (qs.feedback ? feedbackHtml(qs.feedback, c) : '') +
-        '</div>';
-    } else {
-      html += unlockHtml(i, c, ui);
-    }
+    if (qs.beat === 3) html += unlockHtml(i, c, ui);
     area.innerHTML = html;
   }
 
@@ -1907,8 +3626,39 @@
 
   function funTitle() {
     const t = L().grad.titles;
-    if (state.decoyHits === 0) return t.natural;
-    return state.decoyHits >= 2 ? t.hunter : t.calm;
+    const s = state.stats;
+    if (s.totalMistakes === 0) return t.natural;
+    if (s.wokeBoss >= 1) return t.boss;
+    if (s.crashes >= 1) return state.chaos ? t.crashChaos : t.crash;
+    if (s.misfiledNotes >= 2) return t.sticky;
+    if (s.quotaHits >= 1) return t.quota;
+    return t.calm;
+  }
+
+  function durationText() {
+    const s = state.stats;
+    if (!s.startedAt || !s.finishedAt) return '';
+    const ms = s.finishedAt - s.startedAt;
+    if (!isFinite(ms) || ms < 0) return '';
+    const sec = Math.max(1, Math.round(ms / 1000));
+    const g = L().grad;
+    if (sec > 6 * 3600) return g.durationCap;
+    if (sec < 60) return g.durationSec.replace('{n}', String(sec));
+    if (sec < 3600) return g.durationMin.replace('{m}', String(Math.floor(sec / 60))).replace('{s}', String(sec % 60));
+    return g.durationHour.replace('{h}', String(Math.floor(sec / 3600))).replace('{m}', String(Math.floor((sec % 3600) / 60)));
+  }
+
+  function statsLine() {
+    const g = L().grad;
+    const s = state.stats;
+    const parts = [g.statsCleared];
+    if (s.totalMistakes === 0) parts.push(g.statsZero);
+    else if (s.totalMistakes === 1) parts.push(g.statsMistakeOne);
+    else parts.push(g.statsMistakes.replace('{n}', String(s.totalMistakes)));
+    parts.push(g.statsBoss.replace('{n}', String(s.wokeBoss)));
+    const dur = durationText();
+    if (dur) parts.push(dur);
+    return parts.join(g.statsSep);
   }
 
   function displayName() {
@@ -1945,7 +3695,7 @@
       '<span class="kicker">' + g.fallbackLabel + '</span>' +
       '<strong class="cb-name">' + escapeHtml(displayName()) + '</strong>' +
       '<span class="cb-title">★ ' + escapeHtml(funTitle()) + '</span>' +
-      '<span class="cb-stats">' + escapeHtml(g.stats.replace('{n}', String(state.decoyHits))) + '</span>' +
+      '<span class="cb-stats">' + escapeHtml(statsLine()) + '</span>' +
       '<ul class="cb-badges">' + gradBadgeSummaryHtml() + '</ul>' +
       '<span class="cb-url">' + escapeHtml(shareUrl()) + '</span>' +
       '</div>';
@@ -1961,7 +3711,7 @@
       '<div class="grad-title-row">' +
         '<span class="title-label">' + g.titleLabel + '</span>' +
         '<strong class="fun-title" id="funTitle">' + funTitle() + '</strong>' +
-        '<span class="grad-stats">' + g.stats.replace('{n}', String(state.decoyHits)) + '</span>' +
+        '<span class="grad-stats" id="gradStats">' + escapeHtml(statsLine()) + '</span>' +
       '</div>' +
       '<label class="name-field"><span>' + g.nameLabel + '</span>' +
         '<input id="nickInput" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="' + g.namePh + '" />' +
@@ -2167,7 +3917,7 @@
     ctx.fillText('★ ' + title, 324, 291);
     ctx.fillStyle = C.muted;
     ctx.font = '700 24px ' + FONT;
-    ctx.fillText(fitText(ctx, g.stats.replace('{n}', String(state.decoyHits)), 1040 - (tw + 372)), tw + 372, 288);
+    ctx.fillText(fitText(ctx, statsLine(), 1040 - (tw + 372)), tw + 372, 288);
 
     // stamp
     ctx.save();
@@ -2221,6 +3971,11 @@
       ctx.font = '600 18px ' + MONO;
       ctx.fillText(fitText(ctx, g.terms[i], badgeW - 124), x + 108, y + 112);
     }
+
+    // earned stats line
+    ctx.fillStyle = C.muted;
+    ctx.font = '700 22px ' + FONT;
+    ctx.fillText(fitText(ctx, statsLine(), W - 192), 96, 696);
 
     // footer
     ctx.strokeStyle = C.line;
@@ -2354,7 +4109,7 @@
     const g = L().grad;
     const name = state.nickname.trim();
     const template = name ? g.shareTextNamed : g.shareText;
-    return template.replace('{title}', funTitle()).replace('{name}', name) + '\n' + shareUrl();
+    return template.replace('{title}', funTitle()).replace('{name}', name).replace('{stats}', statsLine()) + '\n' + shareUrl();
   }
 
   function copyShare() {
@@ -2404,189 +4159,27 @@
 
   // ---------------------------------------------------------------- state transitions
 
-  function updateDynamicBits(phase) {
-    const pct = el('clutterPct');
-    if (pct) {
-      const map = { idle: '18%', chaos: '99%', drain: '99%', fix: '8%' };
-      pct.textContent = map[phase] || '18%';
-    }
-    const draft = el('draftPct');
-    if (draft) {
-      const map = { idle: '40%', chaos: '62%', reset: '0%', fix: '100%' };
-      draft.textContent = map[phase] || '40%';
-    }
-    syncDock();
-  }
-
-  function syncDock() {
-    const i = state.view;
-    const qs = typeof i === 'number' ? state.qs[i] : null;
-    const awaiting = !!qs && qs.phase === 'awaiting';
-    ['approveBtn', 'phoneApproveBtn'].forEach(function (id) {
-      const btn = el(id);
-      if (btn) btn.disabled = !awaiting;
-    });
-  }
-
-  function setPhase(phase, mood) {
-    if (typeof state.view !== 'number') return;
-    const qs = state.qs[state.view];
-    if (!qs) return;
-    qs.phase = phase;
-    if (mood) qs.mood = mood;
-    const stage = el('stage');
-    if (stage) {
-      stage.dataset.phase = phase;
-      stage.dataset.mood = qs.mood;
-    }
-    const shell = el('stageShell');
-    if (shell) shell.dataset.phase = phase;
-    updateDynamicBits(phase);
-  }
-
-  function setCaption(key) {
-    if (typeof state.view !== 'number') return;
-    const qs = state.qs[state.view];
-    if (!qs) return;
-    qs.captionKey = key;
-    const cap = el('stageCaption');
-    if (cap) {
-      const c = L()[QUESTS[state.view].id];
-      cap.textContent = (c && c[key]) || '';
-    }
-  }
-
-  function triggerBeat1() {
-    const i = state.view;
-    if (typeof i !== 'number') return;
-    const qs = state.qs[i];
-    if (!qs || qs.beat !== 1 || qs.busy) return;
-    qs.busy = true;
-    setPhase('chaos', 'dizzy');
-    setCaption('chaosCap');
-    renderBeat();
-    schedule(function () {
-      if (state.qs[i] !== qs) return;
-      qs.busy = false;
-      qs.beat = 2;
-      qs.feedback = null;
-      if (state.view === i && state.tab === 'quests') renderBeat();
-    }, 1500);
-  }
-
-  function chooseCard(which) {
-    const i = state.view;
-    if (typeof i !== 'number') return;
-    const q = QUESTS[i];
-    const qs = state.qs[i];
-    if (!qs || qs.beat !== 2 || qs.busy) return;
-    const alive = function () { return state.qs[i] === qs; };
-    const rerender = function () {
-      if (state.view === i && state.tab === 'quests') renderBeat();
-    };
-    qs.busy = true;
-    qs.feedback = null;
-
-    if (which === 'decoy') {
-      // Practice runs on cleared quests do not change the share-card title.
-      if (!state.completed[i]) {
-        state.decoyHits += 1;
-        saveProgress();
-      }
-      if (q.decoy === 'calm') {
-        setPhase('calm', 'working');
-        setCaption('calmCap');
-        renderBeat();
-        schedule(function () {
-          if (!alive()) return;
-          setPhase('chaos', 'dizzy');
-          setCaption('decoyFail');
-          qs.feedback = { key: 'decoyFail', choice: 'decoy' };
-          qs.busy = false;
-          rerender();
-        }, 950);
-      } else {
-        setPhase(q.decoy.phase, q.decoy.mood);
-        setCaption('decoyCap');
-        qs.feedback = { key: 'decoyCap', choice: 'decoy' };
-        renderBeat();
-        schedule(function () {
-          if (!alive()) return;
-          qs.busy = false;
-          rerender();
-        }, q.decoy.ms);
-      }
-      return;
-    }
-
-    if (q.fix === 'needs') {
-      setPhase('sleep', 'sleep');
-      setCaption('sleepCap');
-      renderBeat();
-      schedule(function () {
-        if (!alive()) return;
-        setPhase('waking', 'working');
-        setCaption('wakeCap');
-      }, 1300);
-      schedule(function () {
-        if (!alive()) return;
-        setPhase('awaiting', 'working');
-        setCaption('needsCap');
-      }, 2600);
-    } else if (q.fix === 'phone') {
-      setPhase('pairing', 'working');
-      setCaption('pairCap');
-      renderBeat();
-      schedule(function () {
-        if (!alive()) return;
-        setPhase('awaiting', 'working');
-        setCaption('phoneCap');
-      }, 1700);
-    } else {
-      setPhase('fix', 'happy');
-      setCaption('fixCap');
-      renderBeat();
-      schedule(function () {
-        if (!alive()) return;
-        completeQuest(i);
-      }, q.fixMs);
-    }
-  }
-
-  function approve(kind) {
-    const i = state.view;
-    if (typeof i !== 'number') return;
-    const q = QUESTS[i];
-    const qs = state.qs[i];
-    if (q.fix !== kind || !qs || !qs.busy || qs.phase !== 'awaiting') return;
-    setPhase('approved', 'happy');
-    setCaption('approvedCap');
-    schedule(function () {
-      if (state.qs[i] !== qs) return;
-      completeQuest(i);
-    }, kind === 'phone' ? 2300 : 2400);
-  }
-
   function completeQuest(i) {
-    const q = QUESTS[i];
     const qs = state.qs[i];
     if (!qs) return;
     qs.beat = 3;
     qs.busy = false;
-    qs.feedback = null;
     qs.mood = 'happy';
-    if (!q.fix) qs.phase = 'fix';
+    if (qs.g) {
+      qs.g.ticker = false;
+      qs.g.running = false;
+    }
+    clearTimers();
     state.completed[i] = true;
+    if (state.completed.every(Boolean)) {
+      if (!state.stats.finishedAt || state.stats.finishedAt < state.stats.startedAt) state.stats.finishedAt = Date.now();
+      playSound('grad');
+    }
     saveProgress();
     if (state.view === i && state.tab === 'quests') {
-      const stage = el('stage');
-      if (stage) {
-        stage.dataset.phase = qs.phase;
-        stage.dataset.mood = 'happy';
-      }
+      syncQuest(i);
       renderLevelStrip();
       renderBeat();
-      updateDynamicBits(qs.phase);
     }
   }
 
@@ -2596,7 +4189,9 @@
     const i = state.view;
     if (typeof i !== 'number') return;
     const qs = state.qs[i];
-    if (qs && qs.busy) state.qs[i] = state.completed[i] ? doneQuest(QUESTS[i]) : freshQuest();
+    if (qs && (qs.busy || (qs.g && (qs.g.ticker || qs.g.running)) || qs.phase === 'halted' || qs.phase === 'chaos')) {
+      state.qs[i] = state.completed[i] ? doneQuest(QUESTS[i]) : freshQuest(QUESTS[i].id);
+    }
   }
 
   function goTo(view) {
@@ -2612,7 +4207,7 @@
     const i = state.view;
     if (typeof i !== 'number') return;
     clearTimers();
-    state.qs[i] = freshQuest();
+    state.qs[i] = freshQuest(QUESTS[i].id);
     renderQuestsView();
   }
 
@@ -2620,15 +4215,25 @@
     closeLocator(true);
     if (!isQuestIndex(i)) return;
     leaveCurrent();
-    state.qs[i] = freshQuest();
+    state.qs[i] = freshQuest(QUESTS[i].id);
     goTo(i);
   }
 
   function replayAll() {
     leaveCurrent();
     state.completed = QUESTS.map(function () { return false; });
-    state.qs = QUESTS.map(freshQuest);
-    state.decoyHits = 0;
+    state.qs = QUESTS.map(function (q) { return freshQuest(q.id); });
+    state.stats = {
+      totalMistakes: 0,
+      quotaHits: 0,
+      crashes: 0,
+      misfiledNotes: 0,
+      delegationMistakes: 0,
+      wokeBoss: 0,
+      vpnTangles: 0,
+      startedAt: Date.now(),
+      finishedAt: null
+    };
     saveProgress();
     goTo(0);
   }
@@ -2649,6 +4254,7 @@
   function setTab(tab) {
     if (tab !== 'quests' && tab !== 'cheat') return;
     if (state.tab === tab) return;
+    if (tab === 'cheat') leaveCurrent();
     state.tab = tab;
     renderTabs();
     renderMain();
@@ -2664,6 +4270,20 @@
     state.theme = state.theme === 'light' ? 'dark' : 'light';
     saveProgress();
     applyTheme();
+  }
+
+  function toggleChaos() {
+    state.chaos = !state.chaos;
+    saveProgress();
+    renderChrome();
+    playSound('tap');
+  }
+
+  function toggleSound() {
+    state.sound = !state.sound;
+    saveProgress();
+    renderChrome();
+    if (state.sound) playSound('ok');
   }
 
   // ---------------------------------------------------------------- events & boot
@@ -2692,16 +4312,32 @@
       goTo(idx);
     } else if (action === 'replay') {
       replayQuest();
-    } else if (action === 'beat1') {
-      triggerBeat1();
-    } else if (action === 'card') {
-      chooseCard(actionEl.dataset.card);
+    } else if (action === 'chat-start') {
+      if (typeof state.view === 'number') startChat(state.view);
+    } else if (action === 'model-toggle') {
+      if (typeof state.view === 'number') toggleModelMenu(state.view);
+    } else if (action === 'model-pick') {
+      if (typeof state.view === 'number') pickModel(state.view, actionEl.dataset.model);
+    } else if (action === 'desk-add') {
+      if (typeof state.view === 'number') q1AddDesk(state.view);
+    } else if (action === 'assign') {
+      if (typeof state.view === 'number') q1Assign(state.view, actionEl.dataset.task, Number(actionEl.dataset.desk));
+    } else if (action === 'sort') {
+      if (typeof state.view === 'number') q2Sort(state.view, actionEl.dataset.bin);
+    } else if (action === 'delegate') {
+      if (typeof state.view === 'number') fleetDelegate(state.view, actionEl.dataset.target);
+    } else if (action === 'triage') {
+      if (typeof state.view === 'number') q3Triage(state.view, actionEl.dataset.choice);
+    } else if (action === 'approve-needs') {
+      if (typeof state.view === 'number') approveNeeds(state.view);
+    } else if (action === 'connect') {
+      if (typeof state.view === 'number') mobileConnect(state.view, actionEl.dataset.method);
+    } else if (action === 'padlock') {
+      if (typeof state.view === 'number') mobilePadlock(state.view);
+    } else if (action === 'approve-phone') {
+      if (typeof state.view === 'number') approvePhone(state.view);
     } else if (action === 'next') {
       nextQuest();
-    } else if (action === 'approve') {
-      approve('needs');
-    } else if (action === 'approve-phone') {
-      approve('phone');
     } else if (action === 'practice') {
       practiceQuest(Number(actionEl.dataset.quest));
     } else if (action === 'save-png') {
@@ -2802,6 +4438,10 @@
   if (langBtn) langBtn.addEventListener('click', toggleLang);
   const themeBtn = el('themeBtn');
   if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+  const chaosBtn = el('chaosBtn');
+  if (chaosBtn) chaosBtn.addEventListener('click', toggleChaos);
+  const soundBtn = el('soundBtn');
+  if (soundBtn) soundBtn.addEventListener('click', toggleSound);
 
   renderAll();
 })();
