@@ -2,8 +2,8 @@
   "manifestVersion": 2,
   "id": "learn-orca",
   "name": "Learn Orca",
-  "version": "0.4.0",
-  "description": "A 6-quest hands-on onboarding game that teaches Orca's core concepts to non-programmers with tiny interactive stages, earned stats, a visual cheat sheet and a shareable graduation card. Zero permissions, works offline.",
+  "version": "0.4.2",
+  "description": "A 6-quest hands-on onboarding game that teaches Orca's core concepts (Worktrees, SOUL/MEMORY, Bots, Agent Mail, Needs you, Mobile) with an optional Chaos streamer facecam mode, visual UI locator cheat sheet, and offline graduation card. Zero permissions, EN/ZH.",
   "license": "MIT",
   "repository": "https://github.com/Pr1p/learn-orca",
   "engines": {
@@ -21,5 +21,26 @@
       }
     ]
   },
-  "capabilities": []
+  "capabilities": [],
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "Learn Orca sidebar panel showing the Lv.2 Worktree desk-collision quest in Chaos streamer mode with a reactive corner Orca facecam and live chat danmaku"
+  },
+  "screenshots": [
+    {
+      "path": "images/01-chaos-mode.png",
+      "alt": "Hands-on Lv.2 Worktree quest in Chaos mode showing file collision alert, floating chat danmaku, and angry Orca streamer facecam",
+      "caption": "Hands-on quests with optional Chaos streamer facecam mode"
+    },
+    {
+      "path": "images/02-visual-cheat-sheet.png",
+      "alt": "Visual cheat sheet modal zooming into an annotated Orca UI map pinpointing where parallel Worktrees live in the sidebar",
+      "caption": "Visual cheat sheet with zoomed Orca UI locator maps"
+    },
+    {
+      "path": "images/03-graduation-card.png",
+      "alt": "Graduation view displaying the offline 1200x900 PNG diploma card with the Desk-Slam Survivor title, 6 badges, and Save/Copy buttons",
+      "caption": "Offline graduation diploma stamped with earned mistake titles"
+    }
+  ]
 }

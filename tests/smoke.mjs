@@ -98,13 +98,22 @@ await check('zero banned strings and local/private paths in repo text files', as
   assert.deepEqual(hits, []);
 });
 
-await check('manifest v0.4.0 hygiene keeps sandboxed-ui and zero capabilities', () => {
+await check('manifest v0.4.2 hygiene keeps sandboxed-ui, zero capabilities, and valid cover/screenshots', () => {
   const manifest = JSON.parse(readFileSync(path.join(root, 'orca-plugin.json'), 'utf8'));
-  assert.equal(manifest.version, '0.4.0');
+  assert.equal(manifest.version, '0.4.2');
   assert.equal(manifest.license, 'MIT');
   assert.equal(manifest.repository, 'https://github.com/Pr1p/learn-orca');
   assert.equal(manifest.execution, 'sandboxed-ui');
   assert.deepEqual(manifest.capabilities, []);
+  assert.ok(manifest.cover && existsSync(path.join(root, manifest.cover.path)), 'missing cover image');
+  const coverSize = pngSize(readFileSync(path.join(root, manifest.cover.path)));
+  assert.ok(coverSize && coverSize.width >= 800 && coverSize.height >= 500, 'cover too small');
+  assert.ok(Array.isArray(manifest.screenshots) && manifest.screenshots.length === 3, 'expected 3 screenshots');
+  for (const s of manifest.screenshots) {
+    const sBuf = readFileSync(path.join(root, s.path));
+    const sSize = pngSize(sBuf);
+    assert.ok(sSize && sSize.width >= 1280 && sSize.height >= 800, 'screenshot too small: ' + s.path);
+  }
 });
 
 await check('og-card.png is a static 1200x630 PNG mirrored identically in panel/ and docs/', async () => {
