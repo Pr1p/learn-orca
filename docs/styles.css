@@ -5217,6 +5217,234 @@ html[data-chaos="on"] .stage[data-mood="angry"] .mascot .flipper {
 
 /* narrow widths */
 
+/* caption row + chaos streamer facecam */
+
+.caption-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.caption-row .stage-caption {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0 2px 0 0;
+}
+
+.facecam {
+  display: none;
+  position: relative;
+  flex: 0 0 auto;
+  width: 82px;
+  height: 64px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1.5px solid #3a4560;
+  background: #141720;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(124, 92, 255, 0.25);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  align-self: flex-end;
+}
+
+html[data-chaos="on"] .facecam {
+  display: block;
+}
+
+.facecam:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.fc-live {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 4px;
+  border-radius: 999px;
+  background: rgba(8, 10, 16, 0.72);
+  color: #ffffff;
+  font: 800 8px/1.25 var(--mono);
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+
+.fc-live-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ff3b30;
+  box-shadow: 0 0 4px #ff3b30;
+  animation: fcLivePulse 0.9s ease-in-out infinite alternate;
+}
+
+.fc-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fc-bg { fill: #141720; }
+.fc-monitor { fill: #1b3a52; opacity: 0.55; }
+.fc-led { fill: #7c5cff; opacity: 0.78; transition: fill 0.18s ease; }
+.fc-fin,
+.fc-body,
+.fc-flipper { fill: #1b2a33; stroke: #6f7bff; stroke-width: 1.1; }
+.fc-belly { fill: #fdf8ec; }
+.fc-band { stroke: #2c3550; stroke-width: 5; stroke-linecap: round; }
+.fc-band-accent { stroke: #7c5cff; stroke-width: 1.4; stroke-linecap: round; }
+.fc-cup { fill: #222a3e; stroke: #5a6b99; stroke-width: 1; }
+.fc-boom { stroke: #6b7ca8; stroke-width: 2.2; stroke-linecap: round; }
+.fc-mic { fill: #2a334a; stroke: #8fa0cc; stroke-width: 1; }
+.fc-eye { fill: #fffaf0; }
+.fc-pupil { fill: #142129; }
+.fc-glint { fill: #bfe9ff; opacity: 0.85; }
+.fc-mouth-line,
+.fc-smirk { stroke: #fdf8ec; stroke-width: 1.8; stroke-linecap: round; }
+.fc-brow { stroke: #fdf8ec; stroke-width: 2; stroke-linecap: round; }
+.fc-shout { fill: #3a0d0d; stroke: #ff6b6b; stroke-width: 1; }
+.fc-tongue { fill: #ff5a4e; }
+.fc-vein path { fill: none; stroke: #ff3b30; stroke-width: 1.6; stroke-linecap: round; }
+.fc-shades { fill: #0b1016; stroke: #2c3550; stroke-width: 0.8; }
+.fc-bridge { stroke: #0b1016; stroke-width: 1.8; }
+.fc-glare { stroke: #ffffff; stroke-width: 1.2; stroke-linecap: round; opacity: 0.85; }
+.fc-thumb-tip { stroke: #6f7bff; stroke-width: 1.4; stroke-linecap: round; }
+
+.fc-bob {
+  transform-box: view-box;
+  transform-origin: 50px 46px;
+  animation: fcBob 1.8s ease-in-out infinite alternate;
+}
+
+.fc-face {
+  transform-box: view-box;
+  transform-origin: 50px 46px;
+  transition: transform 0.18s cubic-bezier(0.2, 1.4, 0.5, 1);
+}
+
+.fc-angry,
+.fc-zen {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.facecam[data-mood="angry"] .fc-angry,
+.facecam[data-mood="zen"] .fc-zen {
+  opacity: 1;
+}
+
+.facecam[data-mood="angry"] .fc-eyes-normal,
+.facecam[data-mood="angry"] .fc-mouth-normal,
+.facecam[data-mood="zen"] .fc-eyes-normal,
+.facecam[data-mood="zen"] .fc-mouth-normal {
+  opacity: 0;
+}
+
+.facecam[data-mood="angry"] .fc-face {
+  transform: scale(1.22) translateY(3px);
+}
+
+.facecam[data-mood="angry"] {
+  border-color: #ff3b30;
+  box-shadow: 0 0 0 2px rgba(255, 59, 48, 0.35), 0 4px 14px rgba(255, 59, 48, 0.35);
+  animation: facecamShake 0.26s ease-in-out 2, fcBorderPulse 0.7s ease-in-out infinite alternate;
+}
+
+.facecam[data-mood="angry"]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 1;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 59, 48, 0) 38%, rgba(255, 30, 20, 0.55) 100%);
+  animation: fcVignette 0.5s ease-in-out infinite alternate;
+}
+
+.facecam[data-mood="angry"] .fc-led { fill: #ff3b30; }
+.facecam[data-mood="angry"] .fc-body,
+.facecam[data-mood="angry"] .fc-fin,
+.facecam[data-mood="angry"] .fc-flipper { stroke: #ff3b30; }
+
+.facecam[data-mood="zen"] {
+  border-color: #2fd6a3;
+  box-shadow: 0 0 0 2px rgba(47, 214, 163, 0.28), 0 4px 14px rgba(47, 214, 163, 0.32);
+}
+
+.facecam[data-mood="zen"] .fc-led { fill: #2fd6a3; }
+.facecam[data-mood="zen"] .fc-body,
+.facecam[data-mood="zen"] .fc-fin,
+.facecam[data-mood="zen"] .fc-flipper { stroke: #2fd6a3; }
+
+.facecam.is-poked .fc-svg {
+  animation: facecamPoke 0.34s ease;
+}
+
+.danmaku-item.is-poke {
+  border-color: #7c5cff;
+  color: var(--fg);
+}
+
+@keyframes fcLivePulse {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+@keyframes fcBob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-1.6px); }
+}
+
+@keyframes facecamShake {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  20% { transform: translate(-2px, 1px) rotate(-1.5deg); }
+  40% { transform: translate(2px, -1px) rotate(1.5deg); }
+  60% { transform: translate(-2px, 0) rotate(-1deg); }
+  80% { transform: translate(2px, 0) rotate(1deg); }
+}
+
+@keyframes fcBorderPulse {
+  from { box-shadow: 0 0 0 1px rgba(255, 59, 48, 0.35), 0 4px 12px rgba(255, 59, 48, 0.25); }
+  to { box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.45), 0 4px 16px rgba(255, 59, 48, 0.45); }
+}
+
+@keyframes fcVignette {
+  from { opacity: 0.65; }
+  to { opacity: 1; }
+}
+
+@keyframes facecamPoke {
+  0%, 100% { transform: rotate(0) scale(1); }
+  35% { transform: rotate(-4deg) scale(1.04); }
+  70% { transform: rotate(3deg) scale(1.02); }
+}
+
+@media (max-width: 360px) {
+  .facecam {
+    width: 74px;
+    height: 58px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .facecam,
+  .facecam *,
+  .facecam::after {
+    animation: none !important;
+  }
+
+  .fc-face {
+    transition: none !important;
+  }
+}
+
 @media (max-width: 380px) {
   .top-controls {
     gap: 4px;

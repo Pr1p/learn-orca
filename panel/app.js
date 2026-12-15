@@ -264,8 +264,8 @@
         titleLabel: '获得称号',
         stats: '6 关全通 · 踩坑 {n} 次',
         nameLabel: '填上你的名字或 @ID，印在毕业证上',
-        namePh: 'Orca 新手村毕业生',
-        defaultName: 'Orca 新手村毕业生',
+        namePh: 'Orca 毕业生',
+        defaultName: 'Orca 毕业生',
         cardKicker: 'ORCA 新手村 · 毕业证',
         cardFoot: 'Learn Orca · 3 分钟玩懂 Orca',
         save: '保存毕业图',
@@ -581,6 +581,7 @@
         toneChaos: '咆哮',
         toneChillAria: '切换到咆哮弹幕模式',
         toneChaosAria: '切回正常模式',
+        facecamAria: '咆哮主播摄像头（点一下互动）',
         soundOnAria: '关闭音效',
         soundOffAria: '打开音效',
         soundOnTitle: '音效：开',
@@ -589,7 +590,8 @@
       juice: {
         zen: '……行吧，确实丝滑，没得喷。',
         danmakuMistake: ['？？？', '不是哥们？', '救命', '红温了', '别乱点啊', '寄了'],
-        danmakuClear: ['这波稳了', '丝滑', '666', '舒服了']
+        danmakuClear: ['这波稳了', '丝滑', '666', '舒服了'],
+        danmakuPoke: ['别戳摄像头', '镜头歪了！', '专注打游戏！']
       },
       chat: {
         sceneCap: '一个黑乎乎的命令行窗口，一篇写到一半的长稿。先点下面卡片切进 Chat UI。',
@@ -820,6 +822,7 @@
         toneChaos: 'Chaos',
         toneChillAria: 'Switch to Chaos meltdown mode',
         toneChaosAria: 'Switch back to Chill mode',
+        facecamAria: 'Chaos streamer facecam (click to poke)',
         soundOnAria: 'Turn sound off',
         soundOffAria: 'Turn sound on',
         soundOnTitle: 'Sound: on',
@@ -828,7 +831,8 @@
       juice: {
         zen: '...oh. Wait. It just works. Clean. W.',
         danmakuMistake: ['DUD WHAT', 'DESK SLAM', 'CHAT???', 'BRO??', 'NO WAY'],
-        danmakuClear: ['ACTUAL W', 'SO CLEAN', 'GG', 'NICE']
+        danmakuClear: ['ACTUAL W', 'SO CLEAN', 'GG', 'NICE'],
+        danmakuPoke: ['DON\'T POKE THE CAM', 'EYES ON THE CODE', 'CHAT??']
       },
       chat: {
         sceneCap: 'A scary black terminal and a long draft half written. Tap the card below to switch into Chat UI.',
@@ -2016,6 +2020,114 @@
     }
   }
 
+  function spawnPokeDanmaku() {
+    if (!state.chaos) return;
+    const host = el('danmaku');
+    if (!host) return;
+    const pool = L().juice.danmakuPoke;
+    const item = document.createElement('span');
+    item.className = 'danmaku-item is-poke';
+    item.textContent = pool[Math.floor(Math.random() * pool.length)];
+    item.style.top = (24 + Math.floor(Math.random() * 28)) + '%';
+    item.style.animationDuration = '1.4s';
+    host.appendChild(item);
+    setTimeout(function () {
+      try { item.remove(); } catch (error) {}
+    }, 2200);
+  }
+
+  function facecamMoodFor(qs) {
+    if (!qs) return 'idle';
+    if (qs.beat === 3) return 'zen';
+    const m = qs.mood;
+    if (m === 'angry' || m === 'dizzy') return 'angry';
+    if (m === 'happy' || m === 'zen') return 'zen';
+    if (m === 'working') return 'working';
+    return 'idle';
+  }
+
+  function syncFacecam(i) {
+    const qs = state.qs[i];
+    const fc = el('facecam');
+    if (!fc || !qs) return;
+    fc.dataset.mood = facecamMoodFor(qs);
+    const label = L().ui.facecamAria;
+    fc.setAttribute('aria-label', label);
+    fc.title = label;
+  }
+
+  function facecamHtml(mood) {
+    const label = L().ui.facecamAria;
+    return '<button type="button" class="facecam" id="facecam" data-mood="' + mood + '" data-action="facecam-poke" aria-label="' + label + '" title="' + label + '">' +
+      '<span class="fc-live" aria-hidden="true"><span class="fc-live-dot"></span>LIVE</span>' +
+      '<svg class="fc-svg" viewBox="0 0 100 80" aria-hidden="true">' +
+        '<rect class="fc-bg" x="0" y="0" width="100" height="80"/>' +
+        '<rect class="fc-monitor" x="78" y="9" width="18" height="15" rx="2"/>' +
+        '<rect class="fc-led" x="6" y="54" width="88" height="4" rx="2"/>' +
+        '<g class="fc-bob"><g class="fc-face">' +
+          '<path class="fc-fin" d="M46 26q6-14 16-12-3 9-1 16Z"/>' +
+          '<ellipse class="fc-body" cx="50" cy="50" rx="30" ry="23"/>' +
+          '<ellipse class="fc-belly" cx="48" cy="62" rx="17" ry="10"/>' +
+          '<path class="fc-band" d="M25 42q0-27 25-27t25 27" fill="none"/>' +
+          '<path class="fc-band-accent" d="M30 40q2-21 20-21t20 21" fill="none"/>' +
+          '<rect class="fc-cup" x="20" y="34" width="10" height="17" rx="5"/>' +
+          '<rect class="fc-cup" x="70" y="34" width="10" height="17" rx="5"/>' +
+          '<path class="fc-boom" d="M30 48q4 12 15 14" fill="none"/>' +
+          '<circle class="fc-mic" cx="47" cy="63" r="3.2"/>' +
+          '<g class="fc-eyes-normal">' +
+            '<ellipse class="fc-eye" cx="40" cy="45" rx="6.5" ry="7"/>' +
+            '<ellipse class="fc-eye" cx="61" cy="45" rx="6.5" ry="7"/>' +
+            '<circle class="fc-pupil" cx="41.5" cy="46" r="2.8"/>' +
+            '<circle class="fc-pupil" cx="62.5" cy="46" r="2.8"/>' +
+            '<circle class="fc-glint" cx="43" cy="43.5" r="1.1"/>' +
+            '<circle class="fc-glint" cx="64" cy="43.5" r="1.1"/>' +
+          '</g>' +
+          '<g class="fc-mouth-normal">' +
+            '<path class="fc-mouth-line" d="M45 58q6 3 12 0" fill="none"/>' +
+          '</g>' +
+          '<g class="fc-angry">' +
+            '<ellipse class="fc-eye" cx="39" cy="44" rx="7.6" ry="8.4"/>' +
+            '<ellipse class="fc-eye" cx="62" cy="44" rx="7.6" ry="8.4"/>' +
+            '<circle class="fc-pupil" cx="40" cy="45" r="2.2"/>' +
+            '<circle class="fc-pupil" cx="63" cy="45" r="2.2"/>' +
+            '<path class="fc-brow" d="M31 36l11 4M70 36l-11 4" fill="none"/>' +
+            '<path class="fc-shout" d="M40 55q11-5 22 0q1 11-11 12q-12-1-11-12Z"/>' +
+            '<path class="fc-tongue" d="M45 63q6-4 12 0q-1 4-6 4q-5 0-6-4Z"/>' +
+            '<g class="fc-vein" transform="translate(84 17)">' +
+              '<path d="M-9-1q0-6 5-8M1-9q6 1 8 6M9 1q0 6-5 8M-1 9q-6-1-8-6"/>' +
+              '<path d="M-4-1q0-3 2-4M1-4q3 1 4 3M4 1q0 3-2 4M-1 4q-3-1-4-3"/>' +
+            '</g>' +
+          '</g>' +
+          '<g class="fc-zen">' +
+            '<rect class="fc-shades" x="28" y="39" width="20" height="12" rx="4"/>' +
+            '<rect class="fc-shades" x="52" y="39" width="20" height="12" rx="4"/>' +
+            '<path class="fc-bridge" d="M48 42h4" fill="none"/>' +
+            '<path class="fc-glare" d="M32 49l6-9M37 49l6-9M56 49l6-9M61 49l6-9" fill="none"/>' +
+            '<path class="fc-smirk" d="M44 59q7 4 13-1" fill="none"/>' +
+            '<g class="fc-thumb">' +
+              '<path class="fc-flipper" d="M76 57q9-1 11-9q4 6 0 12q-4 4-10 3Z"/>' +
+              '<path class="fc-thumb-tip" d="M84 47q2-3 4-1q1 2-1 4" fill="none"/>' +
+            '</g>' +
+          '</g>' +
+        '</g></g>' +
+      '</svg>' +
+    '</button>';
+  }
+
+  function pokeFacecam(btn) {
+    if (!state.chaos) return;
+    playSound('tap');
+    if (btn) {
+      btn.classList.remove('is-poked');
+      try { void btn.offsetWidth; } catch (error) {}
+      btn.classList.add('is-poked');
+      setTimeout(function () {
+        try { btn.classList.remove('is-poked'); } catch (error) {}
+      }, 380);
+    }
+    spawnPokeDanmaku();
+  }
+
   function shakeStage() {
     const stage = el('stage');
     if (!stage) return;
@@ -2111,6 +2223,7 @@
       stage.dataset.mood = qs.mood;
     }
     if (shell) shell.dataset.phase = qs.phase;
+    syncFacecam(i);
   }
 
   function setPhaseFor(i, phase, mood) {
@@ -2468,6 +2581,7 @@
     const tray = el('stageTray');
     if (tray) tray.innerHTML = trayHtml(q.id, qs);
     updateCaptionDom(i);
+    syncFacecam(i);
     renderBeat();
   }
 
@@ -3459,6 +3573,11 @@
       soundBtn.setAttribute('aria-label', state.sound ? ui.soundOnAria : ui.soundOffAria);
       soundBtn.setAttribute('aria-pressed', state.sound ? 'true' : 'false');
     }
+    const fc = el('facecam');
+    if (fc) {
+      fc.setAttribute('aria-label', ui.facecamAria);
+      fc.title = ui.facecamAria;
+    }
     applyTheme();
   }
 
@@ -3555,7 +3674,10 @@
           stageInner(q.id, qs) +
         '</div>' +
         '<div class="stage-tray" id="stageTray">' + trayHtml(q.id, qs) + '</div>' +
-        '<p class="stage-caption tone-' + (qs.captionTone || 'normal') + '" id="stageCaption" data-tone="' + (qs.captionTone || 'normal') + '" aria-live="polite">' + captionTextFor(i, qs) + '</p>' +
+        '<div class="caption-row" id="captionRow">' +
+          '<p class="stage-caption tone-' + (qs.captionTone || 'normal') + '" id="stageCaption" data-tone="' + (qs.captionTone || 'normal') + '" aria-live="polite">' + captionTextFor(i, qs) + '</p>' +
+          facecamHtml(facecamMoodFor(qs)) +
+        '</div>' +
       '</div>' +
       '<div class="beat-area" id="beatArea"></div>' +
       '</section>';
@@ -4485,6 +4607,8 @@
       openLocator(Number(actionEl.dataset.quest));
     } else if (action === 'loc-close') {
       closeLocator();
+    } else if (action === 'facecam-poke') {
+      pokeFacecam(actionEl);
     }
   });
 

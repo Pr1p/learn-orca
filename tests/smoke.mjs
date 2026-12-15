@@ -539,6 +539,7 @@ async function runBrowserChecks() {
         return {
           title: document.getElementById('funTitle').textContent,
           stats: document.getElementById('gradStats').textContent,
+          namePh: document.getElementById('nickInput').getAttribute('placeholder'),
           canvasHidden: c.hidden,
           len: c.toDataURL('image/png').length,
           head: c.toDataURL('image/png').slice(0, 22),
@@ -554,6 +555,7 @@ async function runBrowserChecks() {
       assert.ok(grad.stats.includes('6 关全通'), 'stats missing cleared: ' + grad.stats);
       assert.ok(grad.stats.includes('失误 12 次'), 'stats missing mistakes: ' + grad.stats);
       assert.ok(grad.stats.includes('吵醒老板 1 次'), 'stats missing boss count: ' + grad.stats);
+      assert.equal(grad.namePh, 'Orca 毕业生');
       assert.equal(grad.canvasHidden, false);
       assert.equal(grad.width, 1200);
       assert.equal(grad.height, 900);
@@ -1027,6 +1029,172 @@ async function runBrowserChecks() {
       assert.deepEqual(navPage.errors, []);
     });
     navPage.close();
+
+    // ------------------------------------------------ chaos facecam
+    const facecamPage = await openPage([FAST_TIMERS, CLEAR_STORAGE]);
+    await check('facecam: hidden in Chill, visible in Chaos, angry/zen moods, poke danmaku keeps stats untouched', async () => {
+      const chill = await facecamPage.eval(`(() => {
+        const fc = document.getElementById('facecam');
+        return {
+          exists: !!fc,
+          chaos: document.documentElement.dataset.chaos,
+          display: fc ? getComputedStyle(fc).display : '',
+          aria: fc ? fc.getAttribute('aria-label') : ''
+        };
+      })()`);
+      assert.equal(chill.exists, true);
+      assert.equal(chill.chaos, 'off');
+      assert.equal(chill.display, 'none');
+      assert.ok(chill.aria.includes('摄像头'), 'facecam aria-label missing: ' + chill.aria);
+
+      await facecamPage.eval('document.getElementById("chaosBtn").click(); true');
+      const shown = await facecamPage.eval(`(() => {
+        const fc = document.getElementById('facecam');
+        const r = fc.getBoundingClientRect();
+        return {
+          chaos: document.documentElement.dataset.chaos,
+          display: getComputedStyle(fc).display,
+          w: r.width,
+          h: r.height,
+          mood: fc.dataset.mood
+        };
+      })()`);
+      assert.equal(shown.chaos, 'on');
+      assert.notEqual(shown.display, 'none');
+      assert.ok(shown.w > 40 && shown.h > 30, 'facecam collapsed: ' + shown.w + 'x' + shown.h);
+      assert.ok(['idle', 'working'].includes(shown.mood), 'unexpected idle mood: ' + shown.mood);
+
+      const poke = await facecamPage.eval(`(() => {
+        const before = JSON.parse(localStorage.getItem('learn-orca:v3')).stats.totalMistakes;
+        const fc = document.getElementById('facecam');
+        const beforeCount = document.querySelectorAll('.danmaku-item').length;
+        fc.click();
+        const items = Array.from(document.querySelectorAll('.danmaku-item'));
+        const after = JSON.parse(localStorage.getItem('learn-orca:v3')).stats.totalMistakes;
+        return {
+          before,
+          after,
+          added: items.length - beforeCount,
+          isPoke: items.some((i) => i.classList.contains('is-poke')),
+          texts: items.map((i) => i.textContent),
+          phase: document.getElementById('stage').dataset.phase
+        };
+      })()`);
+      assert.equal(poke.after, poke.before);
+      assert.ok(poke.added >= 1, 'poke did not spawn danmaku');
+      assert.equal(poke.isPoke, true);
+      const pokePool = ['别戳摄像头', '镜头歪了！', '专注打游戏！'];
+      assert.ok(poke.texts.some((t) => pokePool.includes(t)), 'unexpected poke danmaku: ' + poke.texts.join('|'));
+      assert.equal(poke.phase, 'idle');
+
+      // Lv.2 desk crash -> angry zoomed facecam
+      await facecamPage.eval(`(() => {
+        document.querySelector('[data-action="chip"][data-quest="1"]').click();
+        return true;
+      })()`);
+      await waitFor(facecamPage, '!!document.querySelector(\'[data-action="assign"][data-task="A"][data-desk="0"]\')', 'Lv.2 assign ready');
+      await facecamPage.eval(`(() => {
+        document.querySelector('[data-action="assign"][data-task="A"][data-desk="0"]').click();
+        document.querySelector('[data-action="assign"][data-task="B"][data-desk="0"]').click();
+        return true;
+      })()`);
+      await waitFor(facecamPage, '!!document.getElementById("corruptFile")', 'Lv.2 crash corrupt file');
+      const angry = await facecamPage.eval(`(() => ({
+        stageMood: document.getElementById('stage').dataset.mood,
+        fcMood: document.getElementById('facecam').dataset.mood,
+        cap: document.getElementById('stageCaption').textContent
+      }))()`);
+      assert.equal(angry.stageMood, 'angry');
+      assert.equal(angry.fcMood, 'angry');
+      assert.ok(angry.cap.length > 0, 'angry caption missing');
+
+      // clear Lv.2 -> zen sunglasses facecam
+      await facecamPage.eval(`(() => {
+        document.querySelector('[data-action="desk-add"]').click();
+        return true;
+      })()`);
+      await waitFor(facecamPage, '!!document.querySelector(\'[data-action="assign"][data-task="B"][data-desk="1"]\')', 'Lv.2 desk 2 ready');
+      await facecamPage.eval('document.querySelector(\'[data-action="assign"][data-task="B"][data-desk="1"]\').click(); true');
+      await waitFor(facecamPage, '!!document.querySelector(\'[data-action="next"]\')', 'Lv.2 cleared');
+      const zen = await facecamPage.eval(`(() => ({
+        fcMood: document.getElementById('facecam').dataset.mood,
+        cap: document.getElementById('stageCaption').textContent
+      }))()`);
+      assert.equal(zen.fcMood, 'zen');
+      assert.ok(zen.cap.length > 0, 'clear caption missing');
+
+      // switching into the cleared quest again still shows zen
+      await facecamPage.eval('document.querySelector(\'[data-action="chip"][data-quest="0"]\').click(); true');
+      await waitFor(facecamPage, 'document.getElementById("stage").dataset.scene === "chat"', 'Lv.1 switch');
+      await facecamPage.eval('document.querySelector(\'[data-action="chip"][data-quest="1"]\').click(); true');
+      await waitFor(facecamPage, 'document.getElementById("stage").dataset.scene === "q1"', 'Lv.2 return');
+      assert.equal(await facecamPage.eval('document.getElementById("facecam").dataset.mood'), 'zen');
+      assert.deepEqual(facecamPage.errors, []);
+    });
+
+    await check('facecam: zero overflow and zero stage-button overlap at 340-920px in Chill and Chaos', async () => {
+      const widths = [340, 380, 390, 420, 920];
+      const scenes = ['chat', 'q1', 'q2', 'fleet', 'q3', 'mobile'];
+      async function setWidth(w) {
+        await facecamPage.send('Emulation.setDeviceMetricsOverride', { width: w, height: 900, deviceScaleFactor: 1, mobile: false });
+        await sleep(60);
+      }
+      async function setChaos(on) {
+        const cur = await facecamPage.eval('document.documentElement.dataset.chaos');
+        if ((cur === 'on') !== on) await facecamPage.eval('document.getElementById("chaosBtn").click(); true');
+      }
+      async function snapshot() {
+        return facecamPage.eval(`new Promise((resolve) => requestAnimationFrame(() => {
+          const root = document.documentElement;
+          const vw = window.innerWidth;
+          const fc = document.getElementById('facecam');
+          const fcr = fc ? fc.getBoundingClientRect() : null;
+          const fcVisible = !!fc && getComputedStyle(fc).display !== 'none' && fcr.width > 0 && fcr.height > 0;
+          const overlaps = [];
+          if (fcVisible) {
+            document.querySelectorAll('#stage button, #stage [data-action], #stage a[href], #stage input').forEach((b) => {
+              const r = b.getBoundingClientRect();
+              if (r.width === 0 || r.height === 0) return;
+              const ox = Math.min(fcr.right, r.right) - Math.max(fcr.left, r.left);
+              const oy = Math.min(fcr.bottom, r.bottom) - Math.max(fcr.top, r.top);
+              if (ox > 0.5 && oy > 0.5) overlaps.push((b.id || b.className || b.tagName) + ' overlap ' + ox.toFixed(1) + 'x' + oy.toFixed(1));
+            });
+          }
+          resolve({
+            vw,
+            scrollWidth: root.scrollWidth,
+            fcVisible,
+            fcRight: fcr ? Math.round(fcr.right) : 0,
+            overlaps
+          });
+        }))`);
+      }
+
+      await setWidth(920);
+      for (let qi = 0; qi < 6; qi++) {
+        await setChaos(true);
+        await facecamPage.eval('document.querySelector(\'[data-action="chip"][data-quest="' + qi + '"]\').click(); true');
+        await waitFor(facecamPage, 'document.getElementById("stage") && document.getElementById("stage").dataset.scene === "' + scenes[qi] + '"', 'facecam scene ' + scenes[qi]);
+        for (const chaosOn of [false, true]) {
+          await setChaos(chaosOn);
+          for (const w of widths) {
+            await setWidth(w);
+            const info = await snapshot();
+            assert.equal(info.vw, w);
+            assert.ok(info.scrollWidth <= info.vw + 1, scenes[qi] + ' chaos=' + chaosOn + ' overflow at ' + w + ': scrollWidth=' + info.scrollWidth);
+            if (chaosOn) {
+              assert.equal(info.fcVisible, true, 'facecam not visible at ' + w + ' on ' + scenes[qi]);
+              assert.ok(info.fcRight <= info.vw + 1, 'facecam overflows right at ' + w + ' on ' + scenes[qi] + ': ' + info.fcRight);
+              assert.deepEqual(info.overlaps, [], scenes[qi] + ' chaos facecam overlaps stage buttons at ' + w);
+            }
+          }
+        }
+        await setWidth(920);
+      }
+      await setChaos(true);
+      assert.deepEqual(facecamPage.errors, []);
+    });
+    facecamPage.close();
 
     // ------------------------------------------------ storage denied
     const deniedInit = FAST_TIMERS + ';Object.defineProperty(window,"localStorage",{configurable:true,get:function(){throw new DOMException("blocked","SecurityError");}});';
