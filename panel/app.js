@@ -1245,6 +1245,7 @@
       totalMistakes: savedStats.totalMistakes !== undefined ? statNum(savedStats.totalMistakes) : statNum(saved.decoyHits),
       quotaHits: statNum(savedStats.quotaHits),
       crashes: statNum(savedStats.crashes),
+      chaosCrashes: statNum(savedStats.chaosCrashes),
       misfiledNotes: statNum(savedStats.misfiledNotes),
       delegationMistakes: statNum(savedStats.delegationMistakes),
       wokeBoss: statNum(savedStats.wokeBoss),
@@ -2039,6 +2040,7 @@
     if (statKey && Object.prototype.hasOwnProperty.call(state.stats, statKey) && typeof state.stats[statKey] === 'number') {
       state.stats[statKey] += 1;
     }
+    if (statKey === 'crashes' && state.chaos) state.stats.chaosCrashes += 1;
     saveProgress();
   }
 
@@ -3629,7 +3631,7 @@
     const s = state.stats;
     if (s.totalMistakes === 0) return t.natural;
     if (s.wokeBoss >= 1) return t.boss;
-    if (s.crashes >= 1) return state.chaos ? t.crashChaos : t.crash;
+    if (s.crashes >= 1) return s.chaosCrashes >= 1 ? t.crashChaos : t.crash;
     if (s.misfiledNotes >= 2) return t.sticky;
     if (s.quotaHits >= 1) return t.quota;
     return t.calm;
@@ -3915,9 +3917,6 @@
     ctx.fill();
     ctx.fillStyle = '#ffffff';
     ctx.fillText('★ ' + title, 324, 291);
-    ctx.fillStyle = C.muted;
-    ctx.font = '700 24px ' + FONT;
-    ctx.fillText(fitText(ctx, statsLine(), 1040 - (tw + 372)), tw + 372, 288);
 
     // stamp
     ctx.save();
@@ -4183,14 +4182,116 @@
     }
   }
 
-  // Leaving a quest mid-animation resets it so it never sticks in a busy state.
+  // Leaving a quest mid-animation cancels its timers and clears transient
+  // in-flight flags without losing already-completed progress.
   function leaveCurrent() {
     clearTimers();
     const i = state.view;
     if (typeof i !== 'number') return;
     const qs = state.qs[i];
-    if (qs && (qs.busy || (qs.g && (qs.g.ticker || qs.g.running)) || qs.phase === 'halted' || qs.phase === 'chaos')) {
-      state.qs[i] = state.completed[i] ? doneQuest(QUESTS[i]) : freshQuest(QUESTS[i].id);
+    if (!qs || !qs.g || qs.beat === 3) return;
+    const q = QUESTS[i];
+    const g = qs.g;
+
+    if (q.id === 'chat' || q.id === 'q1') {
+      if (q.id === 'chat' && (qs.phase === 'fix' || g.progress >= 100)) {
+        completeQuest(i);
+        return;
+      }
+      if (q.id === 'q1' && g.done.A && g.done.B) {
+        completeQuest(i);
+        return;
+      }
+      if (qs.busy || g.ticker || g.running || qs.phase === 'halted' || qs.phase === 'chaos' || qs.phase === 'running') {
+        state.qs[i] = state.completed[i] ? doneQuest(q) : freshQuest(q.id);
+      }
+      return;
+    }
+
+    if (q.id === 'q2') {
+      if (g.busy || g.bounce || g.pop || qs.phase === 'chaos') {
+        g.busy = false;
+        g.bounce = false;
+        g.pop = false;
+        g.lastBin = null;
+        qs.busy = false;
+        if (qs.phase === 'chaos') {
+          qs.phase = 'idle';
+          qs.mood = 'working';
+          capKey(i, g.idx > 0 ? 'sortGoodCap' : 'sceneCap', g.idx > 0 ? 'good' : 'normal');
+        }
+        if (g.idx >= L().q2.notes.length) completeQuest(i);
+      }
+      return;
+    }
+
+    if (q.id === 'fleet') {
+      if (g.idx >= L().fleet.tasks.length) {
+        g.busy = false;
+        g.fly = 0;
+        g.overflow = false;
+        qs.busy = false;
+        completeQuest(i);
+        return;
+      }
+      if (g.busy || g.fly || g.overflow || g.workers.indexOf('working') >= 0 || qs.phase === 'chaos') {
+        g.busy = false;
+        g.fly = 0;
+        g.overflow = false;
+        g.workers = g.workers.map(function (s) { return s === 'working' ? 'idle' : s; });
+        qs.busy = false;
+        if (qs.phase === 'chaos') {
+          qs.phase = 'idle';
+          qs.mood = 'working';
+          capKey(i, 'sceneCap', 'normal');
+        }
+      }
+      return;
+    }
+
+    if (q.id === 'q3') {
+      if (g.approved) {
+        qs.busy = false;
+        g.busy = false;
+        completeQuest(i);
+        return;
+      }
+      if (qs.busy || g.busy || g.alert || qs.phase === 'chaos') {
+        qs.busy = false;
+        g.busy = false;
+        g.alert = null;
+        if (g.bossState === 'grumpy') g.bossState = 'sleep';
+        if (qs.phase === 'chaos') {
+          qs.phase = g.idx >= 3 ? 'fix' : 'idle';
+          qs.mood = 'sleep';
+          capKey(i, g.idx >= 3 ? 'returnCap' : 'sceneCap', 'normal');
+        }
+      }
+      return;
+    }
+
+    // mobile
+    if (g.approved) {
+      qs.busy = false;
+      g.busy = false;
+      g.cipher = false;
+      completeQuest(i);
+      return;
+    }
+    g.cipher = false;
+    qs.busy = false;
+    g.busy = false;
+    if (g.step === 'phone') {
+      if (qs.phase === 'pairing' || qs.phase === 'awaiting') {
+        qs.phase = 'awaiting';
+        qs.mood = 'working';
+        capKey(i, 'phoneCap', 'good');
+      }
+    } else if (qs.phase === 'chaos') {
+      qs.phase = 'idle';
+      qs.mood = 'working';
+      g.step = 'connect';
+      capKey(i, 'sceneCap', 'normal');
     }
   }
 
@@ -4227,6 +4328,7 @@
       totalMistakes: 0,
       quotaHits: 0,
       crashes: 0,
+      chaosCrashes: 0,
       misfiledNotes: 0,
       delegationMistakes: 0,
       wokeBoss: 0,

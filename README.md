@@ -34,7 +34,7 @@ Learn Orca 是一个 6 关的互动闯关小游戏，专门给不写代码的人
 
 ### 挣来的成绩
 
-每关的翻车都会记进本机存档：撞额度、文件撞车、便签错投、派错 Worker、凌晨吵醒老板、自己缠 VPN。6 关全通后按真实表现给你一个称号：零失误是「天生大管家」，吵醒老板是「凌晨两点叫醒老板专业户」，撞车在咆哮模式还会变成「红温拍桌幸存者」，另有「便签墙考古学家」「卡点续命大师」「淡定总控官」。毕业证上会写出「6 关全通 · 零失误 · 吵醒老板 0 次」这样的成绩单和通关用时。
+每关的翻车都会记进本机存档：撞额度、文件撞车、便签错投、派错 Worker、凌晨吵醒老板、自己缠 VPN。6 关全通后按真实表现给你一个称号：零失误是「天生大管家」，吵醒老板是「凌晨两点叫醒老板专业户」，在咆哮模式里撞过车还会变成「红温拍桌幸存者」，另有「便签墙考古学家」「卡点续命大师」「淡定总控官」。毕业证上会写出「6 关全通 · 零失误 · 吵醒老板 0 次」这样的成绩单和通关用时。
 
 ### 人话速查卡
 
@@ -88,7 +88,7 @@ The top bar has a **Chill / Chaos** tone toggle and a sound switch. In Chaos mod
 
 ### Earned stats
 
-Every slip is tracked in the local save: quota hits, desk crashes, misfiled notes, delegation mistakes, waking the boss at 2 AM and DIY VPN tangles. Clear all six quests and your title comes from what actually happened: zero mistakes earns Natural Captain, waking the boss earns 2 AM Boss Waker, crashes earn Crash Test Survivor (or Desk-Slam Survivor in Chaos), plus Sticky-Note Archaeologist, Clutch Quota Saver and Calm Operator. The diploma shows a stats line such as "6/6 cleared · zero mistakes · boss woken 0×" plus your clear time.
+Every slip is tracked in the local save: quota hits, desk crashes, misfiled notes, delegation mistakes, waking the boss at 2 AM and DIY VPN tangles. Clear all six quests and your title comes from what actually happened: zero mistakes earns Natural Captain, waking the boss earns 2 AM Boss Waker, crashes earn Crash Test Survivor (or Desk-Slam Survivor if a crash happened in Chaos mode), plus Sticky-Note Archaeologist, Clutch Quota Saver and Calm Operator. The diploma shows a stats line such as "6/6 cleared · zero mistakes · boss woken 0×" plus your clear time.
 
 ### Visual cheat sheet
 
@@ -96,7 +96,7 @@ Six cards, each with a mini diagram, a plain-language line, a "Where in Orca" hi
 
 ### Graduation share card
 
-Clear all six quests to claim a diploma. Your title depends on your real in-game mistakes (Natural Captain / 2 AM Boss Waker / Crash Test Survivor / Desk-Slam Survivor / Sticky-Note Archaeologist / Clutch Quota Saver / Calm Operator). Add your name or @handle and a 1200×900 PNG card is drawn live with your earned stats and clear time, fully on your device with Canvas. Nothing is uploaded. Save the PNG, copy the share text with your stats, and if you like it, star [stablyai/orca](https://github.com/stablyai/orca) and [Pr1p/learn-orca](https://github.com/Pr1p/learn-orca).
+Clear all six quests to claim a diploma. Your title depends on your real in-game mistakes (Natural Captain / 2 AM Boss Waker / Crash Test Survivor / Desk-Slam Survivor if a crash happened in Chaos mode / Sticky-Note Archaeologist / Clutch Quota Saver / Calm Operator). Add your name or @handle and a 1200×900 PNG card is drawn live with your earned stats and clear time, fully on your device with Canvas. Nothing is uploaded. Save the PNG, copy the share text with your stats, and if you like it, star [stablyai/orca](https://github.com/stablyai/orca) and [Pr1p/learn-orca](https://github.com/Pr1p/learn-orca).
 
 ### Deploy the web version (GitHub Pages, $0)
 

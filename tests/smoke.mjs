@@ -246,6 +246,7 @@ if (!browserPath) {
   finish();
 } else {
   await runBrowserChecks();
+  finish();
 }
 
 async function runBrowserChecks() {
@@ -564,6 +565,7 @@ async function runBrowserChecks() {
       assert.equal(grad.statsSaved.totalMistakes, 12);
       assert.equal(grad.statsSaved.quotaHits, 1);
       assert.equal(grad.statsSaved.crashes, 1);
+      assert.equal(grad.statsSaved.chaosCrashes, 1);
       assert.equal(grad.statsSaved.misfiledNotes, 3);
       assert.equal(grad.statsSaved.delegationMistakes, 2);
       assert.equal(grad.statsSaved.wokeBoss, 1);
@@ -907,7 +909,7 @@ async function runBrowserChecks() {
     await check('earned titles follow priority rules incl. chaos crash spice', async () => {
       async function titleFor(patch) {
         const stats = Object.assign({
-          totalMistakes: 0, quotaHits: 0, crashes: 0, misfiledNotes: 0,
+          totalMistakes: 0, quotaHits: 0, crashes: 0, chaosCrashes: 0, misfiledNotes: 0,
           delegationMistakes: 0, wokeBoss: 0, vpnTangles: 0,
           startedAt: Date.now() - 62000, finishedAt: Date.now()
         }, patch.stats || {});
@@ -939,7 +941,25 @@ async function runBrowserChecks() {
       assert.equal(info.title, '凌晨两点叫醒老板专业户');
       info = await titleFor({ stats: { totalMistakes: 1, crashes: 1 }, chaos: false });
       assert.equal(info.title, '文件撞车见证者');
+      const toggled = await titlePage.eval(`(() => {
+        document.getElementById('chaosBtn').click();
+        document.getElementById('langBtn').click();
+        document.getElementById('langBtn').click();
+        const raw = JSON.parse(localStorage.getItem('learn-orca:v3'));
+        return {
+          chaos: document.documentElement.dataset.chaos,
+          title: document.getElementById('funTitle').textContent,
+          savedChaos: raw.chaos
+        };
+      })()`);
+      assert.equal(toggled.chaos, 'on');
+      assert.equal(toggled.savedChaos, true);
+      assert.equal(toggled.title, '文件撞车见证者');
       info = await titleFor({ stats: { totalMistakes: 1, crashes: 1 }, chaos: true });
+      assert.equal(info.title, '文件撞车见证者');
+      info = await titleFor({ stats: { totalMistakes: 1, crashes: 1, chaosCrashes: 1 }, chaos: false });
+      assert.equal(info.title, '红温拍桌幸存者');
+      info = await titleFor({ stats: { totalMistakes: 1, crashes: 1, chaosCrashes: 1 }, chaos: true });
       assert.equal(info.title, '红温拍桌幸存者');
       info = await titleFor({ stats: { totalMistakes: 2, misfiledNotes: 2 } });
       assert.equal(info.title, '便签墙考古学家');
@@ -951,6 +971,62 @@ async function runBrowserChecks() {
       assert.deepEqual(titlePage.errors, []);
     });
     titlePage.close();
+
+    // ------------------------------------------------ mid-flight navigation
+    const navPage = await openPage([FAST_TIMERS, CLEAR_STORAGE]);
+    await check('leaving Lv.3 and Lv.4 mid-flight clears busy and keeps completed steps', async () => {
+      const q2Mid = await navPage.eval(`(() => {
+        document.querySelector('[data-action="chip"][data-quest="2"]').click();
+        const binsBefore = Array.from(document.querySelectorAll('[data-action="sort"]')).map((b) => b.disabled);
+        document.querySelector('[data-action="sort"][data-bin="soul"]').click();
+        document.querySelector('[data-action="chip"][data-quest="3"]').click();
+        document.querySelector('[data-action="chip"][data-quest="2"]').click();
+        return {
+          binsBefore,
+          scene: document.getElementById('stage').dataset.scene,
+          progress: document.getElementById('noteProgress').textContent,
+          note: document.getElementById('activeNote').textContent,
+          disabled: Array.from(document.querySelectorAll('[data-action="sort"]')).map((b) => b.disabled)
+        };
+      })()`);
+      assert.equal(q2Mid.binsBefore.every(Boolean), false);
+      assert.equal(q2Mid.scene, 'q2');
+      assert.ok(q2Mid.progress.includes('2/4'), 'Lv.3 progress lost: ' + q2Mid.progress);
+      assert.ok(q2Mid.note.includes('破折号'), 'Lv.3 note 2 lost: ' + q2Mid.note);
+      assert.deepEqual(q2Mid.disabled, [false, false, false, false]);
+      await navPage.eval('document.querySelector(\'[data-action="sort"][data-bin="memory"]\').click(); true');
+      await waitFor(navPage, 'document.getElementById("activeNote") && document.getElementById("activeNote").textContent.includes("活动 PPT") && !!document.querySelector(\'[data-action="sort"][data-bin="items"]:not([disabled])\')', 'Lv.3 note 3 after return');
+      await navPage.eval('document.querySelector(\'[data-action="sort"][data-bin="items"]\').click(); true');
+      await waitFor(navPage, 'document.getElementById("activeNote") && document.getElementById("activeNote").textContent.includes("聚餐") && !!document.querySelector(\'[data-action="sort"][data-bin="trash"]:not([disabled])\')', 'Lv.3 note 4 after return');
+      await navPage.eval('document.querySelector(\'[data-action="sort"][data-bin="trash"]\').click(); true');
+      await waitFor(navPage, '!!document.querySelector(\'[data-action="next"]\') && document.querySelector(\'[data-action="chip"][data-quest="2"]\').classList.contains("done")', 'Lv.3 finishes after mid-flight nav');
+
+      await navPage.eval('document.querySelector(\'[data-action="chip"][data-quest="3"]\').click(); true');
+      await waitFor(navPage, '!!document.querySelector(\'[data-action="delegate"][data-target="main"]:not([disabled])\')', 'Lv.4 task 1 ready');
+      await navPage.eval('document.querySelector(\'[data-action="delegate"][data-target="main"]\').click(); true');
+      await waitFor(navPage, 'document.getElementById("delegationTask").textContent.includes("竞品") && !!document.querySelector(\'[data-action="delegate"][data-target="worker"]:not([disabled])\')', 'Lv.4 task 2 ready');
+      const fleetMid = await navPage.eval(`(() => {
+        document.querySelector('[data-action="delegate"][data-target="worker"]').click();
+        document.querySelector('[data-action="chip"][data-quest="2"]').click();
+        document.querySelector('[data-action="chip"][data-quest="3"]').click();
+        return {
+          scene: document.getElementById('stage').dataset.scene,
+          task: document.getElementById('delegationTask').textContent,
+          disabled: Array.from(document.querySelectorAll('[data-action="delegate"]')).map((b) => b.disabled),
+          working: document.querySelectorAll('.worker-card.is-working').length
+        };
+      })()`);
+      assert.equal(fleetMid.scene, 'fleet');
+      assert.ok(fleetMid.task.includes('竞品'), 'Lv.4 task 2 lost: ' + fleetMid.task);
+      assert.deepEqual(fleetMid.disabled, [false, false]);
+      assert.equal(fleetMid.working, 0);
+      await navPage.eval('document.querySelector(\'[data-action="delegate"][data-target="worker"]\').click(); true');
+      await waitFor(navPage, 'document.getElementById("delegationTask").textContent.includes("30 页") && !!document.querySelector(\'[data-action="delegate"][data-target="worker"]:not([disabled])\')', 'Lv.4 task 3 after return');
+      await navPage.eval('document.querySelector(\'[data-action="delegate"][data-target="worker"]\').click(); true');
+      await waitFor(navPage, '!!document.querySelector(\'[data-action="next"]\') && document.querySelector(\'[data-action="chip"][data-quest="3"]\').classList.contains("done")', 'Lv.4 finishes after mid-flight nav');
+      assert.deepEqual(navPage.errors, []);
+    });
+    navPage.close();
 
     // ------------------------------------------------ storage denied
     const deniedInit = FAST_TIMERS + ';Object.defineProperty(window,"localStorage",{configurable:true,get:function(){throw new DOMException("blocked","SecurityError");}});';
