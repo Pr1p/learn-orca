@@ -1,7 +1,9 @@
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'learn-orca-v1';
+  const STORAGE_KEY = 'learn-orca:v2';
+  const STORAGE_VERSION = 2;
+  const LEGACY_STORAGE_KEYS = ['learn-orca-v1'];
 
   const I18N = {
     zh: {
@@ -17,6 +19,8 @@
         gradLeft: '再过 {n} 关解锁可分享的毕业证',
         short: ['开箱', '分桌', '记忆', '组队', '省心', '遥控'],
         linkCopied: '链接已复制，粘到浏览器里打开就行',
+        linkCancelled: '已取消打开链接',
+        storageBlocked: '当前环境禁用了本地存储，进度只在本次打开期间保留。',
         replay: '重玩本关',
         stepShort: ['翻车', '选牌', '升级'],
         step1: '第 1 步 · 先看它怎么翻车',
@@ -268,9 +272,15 @@
         copy: '复制分享文案',
         copied: '已复制',
         saved: '毕业图已生成，正在下载',
+        savedNative: '毕业图已保存',
+        saveCancelled: '已取消保存，毕业图没有写入',
+        saveFail: '毕业图生成失败，可以直接用下面的文字总结',
         saveHint: '没弹出下载？在网页版打开再存，或右键预览图另存为。',
+        badgeListLabel: '已获得的 6 枚徽章',
+        fallbackLabel: '文字版毕业证',
         starLead: '顺手点个 Star：',
         shareText: '我在 Orca 新手村 6 关全通，拿到「{title}」称号！3 分钟玩懂分桌、记忆、组队和手机遥控，你也来试试：',
+        shareTextNamed: '我是 {name}，在 Orca 新手村 6 关全通，拿到「{title}」称号！3 分钟玩懂分桌、记忆、组队和手机遥控，你也来试试：',
         replay: '重新开始新手村',
         cheatBtn: '打开人话速查卡',
         lockedTitle: '毕业证还差几关',
@@ -291,6 +301,8 @@
         gradLeft: '{n} more to unlock your shareable card',
         short: ['Start', 'Desks', 'Memory', 'Crew', 'Quiet', 'Remote'],
         linkCopied: 'Link copied. Paste it into your browser.',
+        linkCancelled: 'Link opening cancelled',
+        storageBlocked: 'This environment blocks local storage, so progress lasts for this session only.',
         replay: 'Replay',
         stepShort: ['Break', 'Fix', 'Unlock'],
         step1: 'Step 1 · Watch it break',
@@ -542,9 +554,15 @@
         copy: 'Copy share text',
         copied: 'Copied',
         saved: 'Card ready, downloading now',
+        savedNative: 'Card saved',
+        saveCancelled: 'Save cancelled. Nothing was written.',
+        saveFail: 'Could not generate the card image. You can still use the text summary below.',
         saveHint: 'No download? Open the web version to save, or right-click the preview.',
+        badgeListLabel: 'Six badges earned',
+        fallbackLabel: 'Text diploma',
         starLead: 'Like it? Star it:',
         shareText: 'I cleared all 6 quests in Orca Newbie Village and earned the "{title}" title! Desks, memory, crews and phone approvals in 3 minutes. Try it:',
+        shareTextNamed: 'I\'m {name}. I cleared all 6 quests in Orca Newbie Village and earned the "{title}" title! Desks, memory, crews and phone approvals in 3 minutes. Try it:',
         replay: 'Replay the village',
         cheatBtn: 'Open the cheat sheet',
         lockedTitle: 'A few quests to go',
@@ -578,6 +596,14 @@
     }
   })();
 
+  function hostMethod(method) {
+    try {
+      return inOrca && typeof orca.host.has === 'function' && !!orca.host.has(method);
+    } catch (error) {
+      return false;
+    }
+  }
+
   function el(id) {
     return document.getElementById(id);
   }
@@ -586,18 +612,74 @@
     return { beat: 1, phase: 'idle', mood: 'working', captionKey: 'sceneCap', feedback: null, busy: false };
   }
 
-  function loadSaved() {
+  let memorySaved = null;
+  let storageBlocked = false;
+  let storageNoticeShown = false;
+  let migratedLegacy = false;
+
+  function readStoredKey(key) {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return {};
-      const data = JSON.parse(raw);
-      return data && typeof data === 'object' ? data : {};
+      return localStorage.getItem(key);
     } catch (error) {
-      return {};
+      storageBlocked = true;
+      return null;
     }
   }
 
+  function parseSaved(raw) {
+    if (!raw) return null;
+    try {
+      const data = JSON.parse(raw);
+      return data && typeof data === 'object' ? data : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function loadSaved() {
+    const current = parseSaved(readStoredKey(STORAGE_KEY));
+    if (current) return current;
+    for (let i = 0; i < LEGACY_STORAGE_KEYS.length; i++) {
+      const legacy = parseSaved(readStoredKey(LEGACY_STORAGE_KEYS[i]));
+      if (legacy) {
+        migratedLegacy = true;
+        memorySaved = legacy;
+        return legacy;
+      }
+    }
+    return memorySaved || {};
+  }
+
+  function probeStorage() {
+    if (storageBlocked) return;
+    try {
+      const probe = 'learn-orca:probe';
+      localStorage.setItem(probe, '1');
+      localStorage.removeItem(probe);
+    } catch (error) {
+      storageBlocked = true;
+    }
+  }
+
+  function showStorageNotice() {
+    if (!storageBlocked) return;
+    let note = el('storageNotice');
+    if (!note) {
+      if (storageNoticeShown) return;
+      storageNoticeShown = true;
+      note = document.createElement('p');
+      note.id = 'storageNotice';
+      note.className = 'storage-note';
+      note.setAttribute('role', 'status');
+      const foot = el('foot');
+      if (foot && foot.parentNode) foot.parentNode.insertBefore(note, foot);
+      else document.body.appendChild(note);
+    }
+    note.textContent = L().ui.storageBlocked;
+  }
+
   const saved = loadSaved();
+  probeStorage();
   const prefersDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
   const state = {
     lang: saved.lang === 'en' ? 'en' : 'zh',
@@ -737,18 +819,24 @@
   }
 
   function saveProgress() {
+    const payload = {
+      version: STORAGE_VERSION,
+      completed: state.completed,
+      lang: state.lang,
+      theme: state.theme,
+      decoyHits: state.decoyHits,
+      nickname: state.nickname
+    };
+    memorySaved = payload;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        completed: state.completed,
-        lang: state.lang,
-        theme: state.theme,
-        decoyHits: state.decoyHits,
-        nickname: state.nickname
-      }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch (error) {
-      // Sandboxed iframes or private mode can block storage; the game still works.
+      storageBlocked = true;
+      showStorageNotice();
     }
   }
+
+  if (migratedLegacy) saveProgress();
 
   function L() {
     return I18N[state.lang] || I18N.zh;
@@ -1529,12 +1617,12 @@
     const wrap = document.createElement('div');
     wrap.className = 'loc-modal';
     wrap.id = 'locModal';
-    wrap.innerHTML = '<div class="loc-dialog" role="dialog" aria-modal="true" aria-labelledby="locTitle">' +
+    wrap.innerHTML = '<div class="loc-dialog" role="dialog" aria-modal="true" aria-labelledby="locTitle" aria-describedby="locSteps">' +
       '<div class="loc-head"><div class="loc-head-text"><span class="where-label">' + c.where + '</span>' +
         '<h2 id="locTitle"><span class="lv-tag">Lv.' + (i + 1) + '</span>' + it.human + '</h2></div>' +
         '<button type="button" class="loc-close" data-action="loc-close" aria-label="' + c.close + '" title="' + c.close + '">' + icon('close') + '</button></div>' +
       '<div class="loc-big">' + locatorSvg(i, true) + '</div>' +
-      '<ol class="loc-steps">' + it.steps.map(function (step, k) {
+      '<ol class="loc-steps" id="locSteps">' + it.steps.map(function (step, k) {
         return '<li><span class="loc-num" aria-hidden="true">' + (k + 1) + '</span><span>' + step + '</span></li>';
       }).join('') + '</ol>' +
       '<div class="loc-foot"><button type="button" class="btn primary loc-practice" data-action="practice" data-quest="' + i + '">' +
@@ -1543,6 +1631,11 @@
     locReturnFocus = document.activeElement;
     document.body.appendChild(wrap);
     document.documentElement.classList.add('loc-open');
+    const app = el('app');
+    if (app) {
+      app.inert = true;
+      app.setAttribute('inert', '');
+    }
     const closeBtn = wrap.querySelector('.loc-close');
     if (closeBtn) closeBtn.focus();
   }
@@ -1552,6 +1645,11 @@
     if (!modal) return;
     modal.remove();
     document.documentElement.classList.remove('loc-open');
+    const app = el('app');
+    if (app) {
+      app.inert = false;
+      app.removeAttribute('inert');
+    }
     const back = locReturnFocus;
     locReturnFocus = null;
     if (!silent && back && document.contains(back)) back.focus();
@@ -1577,6 +1675,7 @@
     if (title) title.textContent = ui.brand;
     const sub = el('brandSub');
     if (sub) sub.textContent = ui.sub;
+    showStorageNotice();
     const langBtn = el('langBtn');
     if (langBtn) {
       langBtn.textContent = ui.langBtn;
@@ -1610,7 +1709,7 @@
     ];
     tabs.innerHTML = items.map(function (item) {
       const active = state.tab === item[0];
-      return '<button type="button" role="tab" class="tab' + (active ? ' active' : '') + '" data-tab="' + item[0] + '" aria-selected="' + active + '">' + item[1] + '</button>';
+      return '<button type="button" role="tab" id="tab-' + item[0] + '" class="tab' + (active ? ' active' : '') + '" data-tab="' + item[0] + '" aria-controls="main" aria-selected="' + active + '" tabindex="' + (active ? '0' : '-1') + '">' + item[1] + '</button>';
     }).join('');
   }
 
@@ -1621,6 +1720,11 @@
   }
 
   function renderMain() {
+    const main = el('main');
+    if (main) {
+      main.setAttribute('role', 'tabpanel');
+      main.setAttribute('aria-labelledby', 'tab-' + state.tab);
+    }
     if (state.tab === 'cheat') renderCheat();
     else renderQuestsView();
   }
@@ -1632,7 +1736,7 @@
       const done = state.completed[i];
       const active = state.view === i;
       return '<button type="button" class="level-chip' + (active ? ' active' : '') + (done ? ' done' : '') +
-        '" data-action="chip" data-quest="' + i + '" title="' + L()[q.id].title + '" aria-pressed="' + active + '">' +
+        '" data-action="chip" data-quest="' + i + '" title="' + L()[q.id].title + '" aria-pressed="' + active + '" aria-current="' + (active ? 'true' : 'false') + '">' +
         '<span class="lv-row"><span class="lv-num">Lv.' + (i + 1) + '</span>' +
         (done ? '<span class="chip-check" aria-hidden="true">✓</span>' : '') +
         '</span>' +
@@ -1641,7 +1745,7 @@
     }).join('');
     if (doneCount === N) {
       const active = state.view === 'grad';
-      html += '<button type="button" class="level-chip grad-chip' + (active ? ' active' : '') + '" data-action="chip" data-quest="grad" aria-pressed="' + active + '">' +
+      html += '<button type="button" class="level-chip grad-chip' + (active ? ' active' : '') + '" data-action="chip" data-quest="grad" aria-pressed="' + active + '" aria-current="' + (active ? 'true' : 'false') + '">' +
         '<span class="lv-num">★</span><span class="lv-name">' + ui.gradChip + '</span></button>';
     } else {
       html += '<div class="grad-progress">' +
@@ -1821,6 +1925,32 @@
     return SHARE_URL_DEFAULT;
   }
 
+  function escapeHtml(text) {
+    return String(text).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function gradBadgeSummaryHtml() {
+    const g = L().grad;
+    return g.badges.map(function (badge, i) {
+      return '<li class="gbs-item"><span class="gbs-lv">Lv.' + (i + 1) + '</span>' +
+        '<strong>' + escapeHtml(badge) + '</strong><code>' + escapeHtml(g.terms[i]) + '</code></li>';
+    }).join('');
+  }
+
+  function cardFallbackHtml() {
+    const g = L().grad;
+    return '<div class="card-fallback-inner">' +
+      '<span class="kicker">' + g.fallbackLabel + '</span>' +
+      '<strong class="cb-name">' + escapeHtml(displayName()) + '</strong>' +
+      '<span class="cb-title">★ ' + escapeHtml(funTitle()) + '</span>' +
+      '<span class="cb-stats">' + escapeHtml(g.stats.replace('{n}', String(state.decoyHits))) + '</span>' +
+      '<ul class="cb-badges">' + gradBadgeSummaryHtml() + '</ul>' +
+      '<span class="cb-url">' + escapeHtml(shareUrl()) + '</span>' +
+      '</div>';
+  }
+
   function gradHtml() {
     const g = L().grad;
     return '<section class="grad-card">' +
@@ -1836,7 +1966,13 @@
       '<label class="name-field"><span>' + g.nameLabel + '</span>' +
         '<input id="nickInput" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="' + g.namePh + '" />' +
       '</label>' +
-      '<div class="share-preview"><canvas id="shareCanvas" width="1200" height="900" role="img" aria-label="' + g.kicker + '"></canvas></div>' +
+      '<div class="share-preview">' +
+        '<canvas id="shareCanvas" width="1200" height="900" role="img" aria-label="' + g.kicker + '"></canvas>' +
+        '<div class="card-fallback" id="cardFallback" hidden></div>' +
+      '</div>' +
+      '<div class="grad-badge-summary" aria-label="' + g.badgeListLabel + '">' +
+        '<ul class="grad-badge-list">' + gradBadgeSummaryHtml() + '</ul>' +
+      '</div>' +
       '<div class="share-actions">' +
         '<button type="button" class="btn primary" data-action="save-png">' + icon('download') + '<span>' + g.save + '</span></button>' +
         '<button type="button" class="btn secondary" id="copyShareBtn" data-action="copy-share">' + icon('copy') + '<span>' + g.copy + '</span></button>' +
@@ -1855,6 +1991,23 @@
     const input = el('nickInput');
     if (input) input.value = state.nickname;
     drawShareCard(el('shareCanvas'));
+  }
+
+  function showCardFallback() {
+    const canvas = el('shareCanvas');
+    const fallback = el('cardFallback');
+    if (canvas) canvas.hidden = true;
+    if (fallback) {
+      fallback.hidden = false;
+      fallback.innerHTML = cardFallbackHtml();
+    }
+  }
+
+  function hideCardFallback() {
+    const canvas = el('shareCanvas');
+    const fallback = el('cardFallback');
+    if (canvas) canvas.hidden = false;
+    if (fallback) fallback.hidden = true;
   }
 
   function chars(text) {
@@ -1906,9 +2059,39 @@
   }
 
   function drawShareCard(canvas) {
-    if (!canvas || !canvas.getContext) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    if (!canvas || typeof canvas.getContext !== 'function') {
+      showCardFallback();
+      return false;
+    }
+    let ctx = null;
+    try {
+      ctx = canvas.getContext('2d');
+    } catch (error) {
+      ctx = null;
+    }
+    if (!ctx) {
+      showCardFallback();
+      return false;
+    }
+    ctx.save();
+    try {
+      if (typeof Path2D === 'undefined') throw new Error('Path2D unavailable');
+      drawShareCardOn(ctx);
+      hideCardFallback();
+      return true;
+    } catch (error) {
+      showCardFallback();
+      return false;
+    } finally {
+      try {
+        ctx.restore();
+      } catch (error) {
+        // Ignore a context that cannot be restored.
+      }
+    }
+  }
+
+  function drawShareCardOn(ctx) {
     const g = L().grad;
     const W = 1200;
     const H = 900;
@@ -1916,7 +2099,6 @@
     const MONO = '"SF Mono", "Cascadia Mono", Consolas, monospace';
     const C = { paper: '#f6efe1', card: '#fffaf0', ink: '#1d242c', muted: '#6d675a', line: '#dccfb6', dot: '#dccfb3', coral: '#e0653c', teal: '#0f7a88', gold: '#dca640', green: '#2f9e72' };
 
-    ctx.save();
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = C.paper;
     ctx.fillRect(0, 0, W, H);
@@ -2055,7 +2237,6 @@
     ctx.fillStyle = C.muted;
     ctx.font = '600 19px ' + FONT;
     ctx.fillText('github.com/stablyai/orca  ·  github.com/Pr1p/learn-orca', W - 96, 816);
-    ctx.restore();
   }
 
   function setShareHint(text) {
@@ -2105,30 +2286,80 @@
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
   }
 
+  function dataUrlToArrayBuffer(dataUrl) {
+    const comma = dataUrl.indexOf(',');
+    if (comma < 0) throw new Error('Invalid data URL');
+    const binary = atob(dataUrl.slice(comma + 1));
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes.buffer;
+  }
+
   function savePng() {
     const g = L().grad;
     const canvas = el('shareCanvas');
     if (!canvas) return;
-    drawShareCard(canvas);
+    if (!drawShareCard(canvas)) {
+      setShareHint(g.saveFail);
+      return;
+    }
     let url;
     try {
       url = canvas.toDataURL('image/png');
+      if (typeof url !== 'string' || url.indexOf('data:image/png') !== 0 || url.length < 100) {
+        throw new Error('Empty PNG');
+      }
     } catch (error) {
-      setShareHint(g.saveHint);
+      showCardFallback();
+      setShareHint(g.saveFail);
       return;
     }
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'learn-orca-graduate.png';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setShareHint(inOrca ? g.saved + ' · ' + g.saveHint : g.saved);
+    if (hostMethod('files.saveAs') && orca.files && typeof orca.files.saveAs === 'function') {
+      let data = url;
+      try {
+        data = dataUrlToArrayBuffer(url);
+      } catch (error) {
+        data = url;
+      }
+      let pending;
+      try {
+        pending = orca.files.saveAs({ suggestedName: 'learn-orca-graduate.png', mimeType: 'image/png', data: data });
+      } catch (error) {
+        setShareHint(g.saveFail);
+        return;
+      }
+      Promise.resolve(pending).then(function (result) {
+        if (result && result.status === 'saved') setShareHint(g.savedNative);
+        else if (result && result.status === 'cancelled') setShareHint(g.saveCancelled);
+        else setShareHint(g.saveFail);
+      }, function () {
+        setShareHint(g.saveFail);
+      });
+      return;
+    }
+    try {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'learn-orca-graduate.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setShareHint(g.saved);
+    } catch (error) {
+      setShareHint(g.saveFail);
+    }
+  }
+
+  function shareText() {
+    const g = L().grad;
+    const name = state.nickname.trim();
+    const template = name ? g.shareTextNamed : g.shareText;
+    return template.replace('{title}', funTitle()).replace('{name}', name) + '\n' + shareUrl();
   }
 
   function copyShare() {
     const g = L().grad;
-    const text = g.shareText.replace('{title}', funTitle()) + '\n' + shareUrl();
+    const text = shareText();
     copyText(text).then(function (ok) {
       const btn = el('copyShareBtn');
       if (ok) {
@@ -2478,9 +2709,32 @@
     } else if (action === 'copy-share') {
       copyShare();
     } else if (action === 'star') {
-      // Sandboxed panels may block new windows; hand over the link as well.
-      if (inOrca) {
-        const href = actionEl.getAttribute('href');
+      const href = actionEl.getAttribute('href');
+      if (!href) return;
+      if (hostMethod('shell.openExternal') && orca.shell && typeof orca.shell.openExternal === 'function') {
+        event.preventDefault();
+        let pending;
+        try {
+          pending = orca.shell.openExternal(href);
+        } catch (error) {
+          pending = Promise.reject(error);
+        }
+        Promise.resolve(pending).then(function (result) {
+          if (result && result.opened) return;
+          if (result && result.reason === 'cancelled') {
+            showToast(L().ui.linkCancelled);
+            return;
+          }
+          return copyText(href).then(function (ok) {
+            showToast(ok ? L().ui.linkCopied : href);
+          });
+        }, function () {
+          return copyText(href).then(function (ok) {
+            showToast(ok ? L().ui.linkCopied : href);
+          });
+        });
+      } else if (inOrca) {
+        event.preventDefault();
         copyText(href).then(function (ok) {
           showToast(ok ? L().ui.linkCopied : href);
         });
@@ -2498,24 +2752,43 @@
 
   document.addEventListener('keydown', function (event) {
     const modal = el('locModal');
-    if (!modal) return;
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      closeLocator();
-    } else if (event.key === 'Tab') {
-      // Keep focus inside the dialog while it is open.
-      const items = Array.prototype.filter.call(modal.querySelectorAll('button'), function (b) { return !b.disabled; });
-      if (!items.length) return;
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+    if (modal) {
+      if (event.key === 'Escape') {
         event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
-        event.preventDefault();
-        first.focus();
+        closeLocator();
+      } else if (event.key === 'Tab') {
+        // Keep focus inside the dialog while it is open.
+        const items = Array.prototype.filter.call(modal.querySelectorAll('button'), function (b) { return !b.disabled; });
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+          event.preventDefault();
+          first.focus();
+        }
       }
+      return;
     }
+    const tab = event.target && event.target.closest ? event.target.closest('[role="tab"]') : null;
+    if (!tab || ['ArrowLeft', 'ArrowRight', 'Home', 'End'].indexOf(event.key) < 0) return;
+    const tabs = el('tabs');
+    if (!tabs) return;
+    const tabList = Array.prototype.slice.call(tabs.querySelectorAll('[role="tab"]'));
+    const current = tabList.indexOf(tab);
+    if (current < 0 || !tabList.length) return;
+    let next = current;
+    if (event.key === 'ArrowLeft') next = (current - 1 + tabList.length) % tabList.length;
+    else if (event.key === 'ArrowRight') next = (current + 1) % tabList.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = tabList.length - 1;
+    event.preventDefault();
+    const targetTab = tabList[next].dataset.tab;
+    setTab(targetTab);
+    const freshTab = el('tabs').querySelector('[data-tab="' + targetTab + '"]');
+    if (freshTab) freshTab.focus();
   });
 
   document.addEventListener('input', function (event) {

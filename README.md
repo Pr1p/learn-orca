@@ -17,7 +17,7 @@ Learn Orca 是一个 6 关的互动闯关小游戏，专门给不写代码的人
 
 ### 6 个关卡
 
-| 关卡 | 场景 | 解锁 |
+| 关卡 | 场景 | 学会 |
 | --- | --- | --- |
 | Lv.1 开箱 | 告别黑框，额度撞墙也不慌 | `Chat UI` + 切模型 / 看额度换号 |
 | Lv.2 分桌 | 两份稿子撞车了 | `Worktree` |
@@ -25,6 +25,8 @@ Learn Orca 是一个 6 关的互动闯关小游戏，专门给不写代码的人
 | Lv.4 组队 | 别把所有活塞进一个聊天框 | `Bot` + `Worker` + `Agent Mail` |
 | Lv.5 省心 | 别吵我，也别卡死 | `Automations` + `Needs you` + `NO_REPLY` |
 | Lv.6 遥控 | 人不在电脑前也能点拍板 | `Orca Mobile` + 端到端加密配对 |
+
+6 关可以按任意顺序点开，也可以随时从速查卡重练任何一关。
 
 每关三拍：先看它怎么翻车，再挑一张牌（选错有好笑的失败），最后看修好的动画、拿徽章、揭晓真实术语和一句人话总结。
 
@@ -48,7 +50,7 @@ Learn Orca 是一个 6 关的互动闯关小游戏，专门给不写代码的人
 2. 在 Orca 右侧边栏打开 **Learn Orca**。
 3. 面板不申请任何权限、不发任何网络请求，会自动跟随 Orca 的主题颜色。
 
-进度、昵称和语言只存在本机 `localStorage`（包在 `try/catch` 里，沙箱禁用存储时就从头开始，不会报错）。
+进度、昵称和语言只存在本机 `localStorage`（键名 `learn-orca:v2`，会自动迁移旧版 `learn-orca-v1` 记录；沙箱禁用存储时改用内存兜底并显示一条不打扰的提示，不会报错）。
 
 ---
 
@@ -63,7 +65,7 @@ It ships as two identical things:
 
 ### The six quests
 
-| Quest | Scene | Unlocks |
+| Quest | Scene | Teaches |
 | --- | --- | --- |
 | Lv.1 Start | Ditch the Black Box & Swap Models | `Chat UI` + model & quota switch |
 | Lv.2 Desks | Two Drafts Collide | `Worktree` |
@@ -71,6 +73,8 @@ It ships as two identical things:
 | Lv.4 Crew | One Captain, Quiet Crew | `Bot` + `Worker` + `Agent Mail` |
 | Lv.5 Quiet | Quiet & Unblocked | `Automations` + `Needs you` + `NO_REPLY` |
 | Lv.6 Remote | Approve from the Couch | `Orca Mobile` + end-to-end encrypted pairing |
+
+All six quests are playable in any order, and any quest can be practiced again from the cheat sheet.
 
 Every quest has three beats: watch it break, pick a card (the wrong one fails in a funny, realistic way), then see the fix, earn a badge, and learn the real term with a one-line takeaway.
 
@@ -94,7 +98,13 @@ Clear all six quests to claim a diploma. Your title depends on how many decoy ca
 2. Open **Learn Orca** from Orca's right sidebar.
 3. The panel asks for no permissions, makes no network requests, and follows Orca's theme colors.
 
-Progress, nickname, and language live only in this device's `localStorage`, wrapped in `try/catch`, so sandboxes that block storage simply start fresh.
+Progress, nickname, and language live only in this device's `localStorage` under `learn-orca:v2` (older `learn-orca-v1` saves migrate automatically). Storage access is wrapped in `try/catch`, with an in-memory fallback and a subtle notice when a sandbox blocks storage.
+
+### Desktop panel vs web version
+
+- **Star links**: in the Orca desktop panel they go through `orca.shell.openExternal(url)` on the click path, with a clipboard-copy fallback if the host declines or the call fails. On the web they stay normal `target="_blank"` links.
+- **Graduation PNG**: in the desktop panel it uses `orca.files.saveAs({ suggestedName: 'learn-orca-graduate.png', mimeType: 'image/png', data })` and reports saved, cancelled, or failed honestly. On the web (or hosts without `files.saveAs`) it uses the `<a download>` path. If Canvas 2D or `Path2D` is unavailable, the graduation view falls back to a text diploma and a compact badge summary.
+- **Social preview**: `panel/og-card.png` (also mirrored to `docs/og-card.png`) is the static 1200×630 Open Graph image referenced by `panel/index.html`.
 
 ---
 
@@ -102,15 +112,21 @@ Progress, nickname, and language live only in this device's `localStorage`, wrap
 
 ```sh
 node --check panel/app.js     # syntax check
-node scripts/sync-web.mjs     # mirror panel/ into docs/
+node --check scripts/sync-web.mjs
+node --check tests/smoke.mjs
+node scripts/sync-web.mjs     # mirror panel/ into docs/ and verify SHA-256
+node scripts/sync-web.mjs --check  # fail on any drift between panel/ and docs/
+node tests/smoke.mjs          # static, sync, policy, and headless-browser smoke suite
 orca plugin validate .        # manifest + folder check
 orca plugin check .           # validate and render the panel once
-orca plugin shot <plugin-id> --width 380 --out preview-panel.png
+orca plugin shot local.learn-orca --width 380 --out preview-panel.png  # refresh preview-panel.png
 ```
 
-- `panel/index.html`, `panel/styles.css`, `panel/app.js`: the game, zero dependencies.
-- `docs/`: generated mirror of `panel/`. Edit `panel/`, then run `node scripts/sync-web.mjs`.
-- `scripts/sync-web.mjs`: tiny zero-dependency copy script.
+- `panel/index.html`, `panel/styles.css`, `panel/app.js`, `panel/og-card.png`: source of truth, zero dependencies.
+- `docs/`: generated mirror of `panel/` (including `index.html`, `styles.css`, `app.js`, `og-card.png`). Do not edit `docs/` by hand; edit `panel/`, then run `node scripts/sync-web.mjs`.
+- `scripts/sync-web.mjs`: zero-dependency copy script with post-copy SHA-256 verification and `--check` mode.
+- `tests/smoke.mjs`: zero-npm-dependency smoke test. Runs sync/policy/static checks and, when Chrome or Edge is available, drives the panel headlessly over CDP through all six quests, practice flows, modal accessibility, timer cancellation, storage-denied boot, Canvas export, language/theme toggles, and narrow/wide overflow checks.
+- `preview-panel.png`: refreshed with `orca plugin shot local.learn-orca --width 380 --out preview-panel.png` after visible UI changes.
 
 ## License
 
